@@ -40,3 +40,6 @@ body:not(.case-loaded) .case-index,body:not(.case-loaded) .case-heading,body:not
 .case-tech-logo i{display:block;line-height:1}
 @media(max-width:1050px){.case-mark:has(img){display:none}}
 @media(max-width:720px){.case-hero:has(.case-mark img){padding-top:95px}.case-hero:has(.case-mark img) .case-index{margin-bottom:36px}.case-hero:has(.case-mark img) .case-mark{display:grid;width:86px;height:86px;margin:0 0 32px 4px}.case-hero:has(.case-mark img) .case-mark img{padding:12px}}
+
+/* Remove decorative numbering and keep the case footer stable */
+.case-facts{counter-reset:none}.case-facts div:before{content:none;display:none}.case-built li{grid-template-columns:minmax(0,1fr)}.case-built li span{display:none}.case-next-count{display:none}.case-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;min-height:76px;padding:20px var(--pad);box-sizing:border-box}.case-footer>*{min-width:0}.case-footer a{justify-self:end;white-space:nowrap}@media(max-width:720px){.case-footer{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:18px}.case-footer span{font-size:8px}.case-footer a{font-size:8px}}
