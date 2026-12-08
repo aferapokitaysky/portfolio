@@ -31,7 +31,7 @@ const technologyIcons = {
 
 const projects = {
   taskhunt: {
-    title: 'TaskHunt', type: 'MARKETPLACE', year: '2025', image: 'assets/taskhunt-og.jpg', visualClass: 'taskhunt',
+    title: 'TaskHunt', type: 'MARKETPLACE', year: '2026', image: 'assets/taskhunt-og.jpg', visualClass: 'taskhunt',
     liveUrl: 'https://taskhunt.lol', repoUrl: 'https://github.com/aferapokitaysky/taskhuntweb', next: 'sho-events',
     summary: localized('Clients and freelancers manage orders, milestones, file handoff, chat and NOWPayments escrow in one place. The platform also includes payment tracking and tools for handling disputes.', 'Фриланс-платформа, где заказчик и фрилансер работают в одном потоке: заказы, этапы, чат и крипто-эскроу через NOWPayments.', 'Фриланс-платформа, де замовник і фрилансер працюють в одному потоці: замовлення, етапи, чат і крипто-ескроу через NOWPayments.'),
     role: localized('Full-stack: client, API, data and deployment', 'Full-stack: клиент, API, данные и деплой', 'Full-stack: клієнт, API, дані та деплой'),
@@ -54,7 +54,7 @@ const projects = {
     ]
   },
   'sho-events': {
-    title: 'SHO Events', type: 'EVENT WEBSITE', year: '2025', image: 'assets/shoeven-og.jpg', visualClass: 'sho',
+    title: 'SHO Events', type: 'EVENT WEBSITE', year: '2026', image: 'assets/shoeven-og.jpg', visualClass: 'sho',
     liveUrl: 'https://shoevents.org', repoUrl: 'https://github.com/aferapokitaysky/sho-events', next: 'anonymous-creo',
     summary: localized('A three-language website for a Bratislava event agency. It has separate pages for services and event formats, plus a contact API that delivers enquiries to the team.', 'Мультиязычный сайт премиального event-агентства с собственным набором SVG-иконок и небольшим API для доставки заявок.', 'Багатомовний сайт преміального event-агентства з власним набором SVG-іконок і невеликим API для доставки заявок.'),
     role: localized('Frontend, forms API and deployment', 'Фронтенд, API форм и деплой', 'Фронтенд, API форм і деплой'),
@@ -76,7 +76,7 @@ const projects = {
     ]
   },
   'anonymous-creo': {
-    title: 'Anonymous Creo', type: 'TELEGRAM MINI APP', year: '2025', image: 'assets/anoncreo-logo.png', visualClass: 'creo',
+    title: 'Anonymous Creo', type: 'TELEGRAM MINI APP', year: 'PRIVATE', image: 'assets/anoncreo-logo.png', visualClass: 'creo',
     liveUrl: 'https://t.me/anoncreo_bot', repoUrl: null, next: 'slate-capital',
     summary: localized('A Telegram Mini App for ordering advertising images and short videos. Customers place a brief, pay from their balance and follow the job; managers work from a separate order queue.', 'Telegram Mini App для продакшена рекламных креативов под арбитраж трафика — заказ, оплата и выдача материалов в одном боте.', 'Telegram Mini App, який виробляє рекламні креативи на замовлення для команд арбітражу трафіку — замовлення, оплата та видача матеріалів в одному боті.'),
     role: localized('Full-stack Mini App development', 'Full-stack разработка Mini App', 'Full-stack розробка Mini App'),
@@ -99,7 +99,7 @@ const projects = {
     ]
   },
   'slate-capital': {
-    title: 'Slate Capital', type: 'FINANCE WEBSITE', year: '2025', image: 'assets/slate-og.png', visualClass: 'slate',
+    title: 'Slate Capital', type: 'FINANCE WEBSITE', year: '2026', image: 'assets/slate-og.png', visualClass: 'slate',
     liveUrl: 'https://slate-capital.com', repoUrl: 'https://github.com/aferapokitaysky/slate-capital-site', next: 'player',
     summary: localized('A bilingual trading-education website with an admin for updating offer cards. Editors can preview changes before publishing, and shared links get the right title and image for each language.', 'Лендинг для обучения трейдингу с админ-панелью, live preview 1-в-1 и корректными превью ссылок для мессенджеров и поисковиков на каждом языке.', 'Лендинг для навчання трейдингу з адмін-панеллю, live preview 1-в-1 і коректними прев’ю посилань для месенджерів і пошукових систем на кожній мові.'),
     role: localized('Website, admin panel, API and deployment', 'Сайт, админка, API и деплой', 'Сайт, адмінка, API і деплой'),
@@ -122,7 +122,7 @@ const projects = {
     ]
   },
   player: {
-    title: 'Aferapokitaysky Player', type: 'DESKTOP APPLICATION', year: '2024–26', image: 'assets/logo.png', visualClass: 'player',
+    title: 'Aferapokitaysky Player', type: 'DESKTOP APPLICATION', year: '2026', image: 'assets/logo.png', visualClass: 'player',
     liveUrl: 'https://aferapokitaysky.app', repoUrl: 'https://github.com/aferapokitaysky/music-player', next: 'taskhunt',
     summary: localized('A native music player for macOS with a compact notch mini-player, media keys and terminal controls. The Windows interface is a separate Tauri prototype.', 'Нативный медиаплеер для macOS в стиле glassmorphism с мини-плеером под вырезом экрана и терминальным режимом, плюс экспериментальный Windows-интерфейс на Tauri.', 'Нативний медіаплеєр для macOS у стилі glassmorphism з міні-плеєром під вирізом екрана і терміналним режимом, плюс експериментальний Windows-інтерфейс на Tauri.'),
     role: localized('Desktop UI, native integration and builds', 'Desktop UI, нативная интеграция и сборка', 'Desktop UI, нативна інтеграція та збірка'),
@@ -145,7 +145,7 @@ const projects = {
     ]
   },
   'kpk-alert': {
-    title: 'KGTA Alert', type: localized('CAMPUS ALERT SYSTEM', 'СИСТЕМА ОПОВЕЩЕНИЯ', 'СИСТЕМА ОПОВІЩЕННЯ'), year: '2025–26', image: 'assets/kpk-logo-512.png', visualClass: 'alert', logo: 'assets/kpk-logo-512.png',
+    title: 'KGTA Alert', type: localized('CAMPUS ALERT SYSTEM', 'СИСТЕМА ОПОВЕЩЕНИЯ', 'СИСТЕМА ОПОВІЩЕННЯ'), year: '2026', image: 'assets/kpk-logo-512.png', visualClass: 'alert', logo: 'assets/kpk-logo-512.png',
     liveUrl: null, repoUrl: 'https://github.com/aferapokitaysky/kpk-alert', next: 'taskhunt', internal: true,
     summary: localized('An announcement system for Kremenchuk College. Operators send messages to each building; Windows services beside the audio equipment report when a command arrives and playback starts.', 'Система оповещения для Кременчугского колледжа. Оператор отправляет объявление в нужный корпус, а Windows-служба рядом с аудиооборудованием подтверждает получение команды и начало воспроизведения.', 'Система оповіщення для Кременчуцького коледжу. Оператор надсилає оголошення до потрібного корпусу, а Windows-служба біля аудіообладнання підтверджує отримання команди й початок відтворення.'),
     role: localized('Full-stack system development', 'Разработка системы целиком', 'Розробка системи повного циклу'),
