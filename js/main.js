@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cursorLabel.textContent = '';
         element.style.transform = '';
       });
-      if (element.matches('.button, .header-cta, .contact-links a, .contact-links button, .project-actions a')) {
+      if (element.matches('.button, .header-cta, .project-actions a')) {
         element.addEventListener('pointermove', (event) => {
           const rect = element.getBoundingClientRect();
           const x = (event.clientX - rect.left - rect.width / 2) * .08;
@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const copyLabel = { en: ['Copy', 'Copied'], ru: ['Копировать', 'Скопировано'], uk: ['Копіювати', 'Скопійовано'] };
   const discordButton = document.getElementById('copy-discord');
-  discordButton.addEventListener('click', async () => {
+  if (discordButton) discordButton.addEventListener('click', async () => {
     const label = discordButton.querySelector('i');
     try {
       await navigator.clipboard.writeText('office.cia.gov');
