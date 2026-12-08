@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     builtList.replaceChildren();
     project.built.forEach((item, index) => {
       const row = document.createElement('li');
-      row.innerHTML = `<span>${String(index + 1).padStart(2, '0')}</span><p>${pick(item)}</p>`;
+      row.innerHTML = `<p>${pick(item)}</p>`;
       builtList.appendChild(row);
     });
 
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     byId('case-next-title').textContent = nextProject.title;
     byId('case-next-link').href = `project.html?project=${project.next}`;
     const projectKeys = Object.keys(projects);
-    byId('case-next-count').textContent = `${String(projectKeys.indexOf(project.next) + 1).padStart(2, '0')} / ${String(projectKeys.length).padStart(2, '0')}`;
+    byId('case-next-count').textContent = '';
     const nextImage = byId('case-next-image');
     nextImage.src = nextProject.image;
     nextImage.alt = `${nextProject.title} preview`;
