@@ -147,7 +147,7 @@ const projects = {
     ]
   },
   loupe: {
-    title: 'Loupe', type: localized('WINDOWS NETWORK INSPECTOR', 'СЕТЕВОЙ АНАЛИЗАТОР ДЛЯ WINDOWS', 'МЕРЕЖЕВИЙ АНАЛІЗАТОР ДЛЯ WINDOWS'), year: '2026', image: 'assets/loupe/proxy.png', visualClass: 'loupe', logo: 'assets/loupe/mark.png',
+    title: 'Loupe', type: localized('WINDOWS NETWORK INSPECTOR', 'СЕТЕВОЙ АНАЛИЗАТОР ДЛЯ WINDOWS', 'МЕРЕЖЕВИЙ АНАЛІЗАТОР ДЛЯ WINDOWS'), year: '2026', image: 'assets/loupe/proxy.png', visualClass: 'loupe', logo: 'assets/loupe/icon.png',
     liveUrl: null, repoUrl: 'https://github.com/aferapokitaysky/Loupe', next: 'kpk-alert',
     summary: localized('A Windows network inspector that links captured traffic to domains and local processes, with a separate HTTP(S) debugging proxy.', 'Сетевой анализатор для Windows, который связывает трафик с доменами и локальными процессами. Для HTTP(S)-отладки предусмотрен отдельный прокси.', 'Мережевий аналізатор для Windows, що пов’язує трафік із доменами й локальними процесами. Для HTTP(S)-налагодження передбачено окремий проксі.'),
     role: localized('C# application and C++ packet-capture layer', 'Приложение на C# и слой захвата пакетов на C++', 'Застосунок на C# і рівень захоплення пакетів на C++'),
