@@ -51,7 +51,7 @@ test('Loupe card, detail route, images and sitemap entry are connected', () => {
   assert.match(indexHtml, /src="assets\/loupe\/banner\.png" alt="Loupe logo"/);
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/packets.png')));
   const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
-  assert.match(styles, /project-grid \.project-loupe \.project-media\{height:auto;min-height:0;aspect-ratio:1;background:transparent\}/);
-  assert.match(styles, /project-loupe \.project-media img\{object-fit:cover;object-position:center/);
+  assert.match(styles, /project-grid \.project-loupe \.project-media\{height:auto;min-height:0;aspect-ratio:1;background:#000\}/);
+  assert.match(styles, /project-loupe \.project-media img\{object-fit:contain;object-position:center/);
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /project=loupe/);
 });
