@@ -94,8 +94,8 @@ html:lang(ru) .project h3{letter-spacing:-.045em}
 @media(max-width:760px){.work.section{padding-top:85px;padding-bottom:85px}.work .section-intro{margin-bottom:42px}.project-featured .project-media,.project-grid .project-media{height:300px}.project-featured .project-copy,.project-grid .project-copy{min-height:345px;padding:22px}.project h3{margin-top:28px}.project-media:after{inset:10px}}
 .project-grid .project-kpk{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-right:0}
 .project-grid .project-loupe{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-right:0}
-.project-grid .project-loupe .project-media{height:auto;min-height:0;aspect-ratio:1;background:transparent}
-.project-grid .project-loupe .project-media img{object-fit:cover;object-position:center;padding:0;filter:none}
+.project-grid .project-loupe .project-media{height:auto;min-height:0;aspect-ratio:1;background:#000}
+.project-grid .project-loupe .project-media img{object-fit:contain;object-position:center;padding:0;filter:none}
 .project-loupe .project-copy{min-height:420px}
 .project-grid .project-kpk .project-media{height:100%;min-height:420px}
 .project-kpk .kpk-brand{background:#eef3f6}
