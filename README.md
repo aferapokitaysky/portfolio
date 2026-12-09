@@ -13,9 +13,11 @@ The site is a static project with no build step:
 - `assets/` — project images, logos, portrait and favicon;
 - `sitemap.xml`, `robots.txt` — search indexing.
 
-The selected work includes TaskHunt, SHO Events, Anonymous Creo, Slate Capital, Aferapokitaysky Player and KGTA Alert. KGTA Alert is an internal campus system; automatic alerts are disabled by default and require approval of the sources, scenarios and audio equipment setup. Its Windows edge service can keep local playback running without the central server; the operator PWA still requires a server connection.
+The selected work includes TaskHunt, SHO Events, Anonymous Creo, Slate Capital, Aferapokitaysky Player, KGTA Alert and Loupe. Loupe is a Windows network inspector with Npcap-backed packet capture, process attribution and an explicit local HTTP(S) debugging proxy. KGTA Alert is an internal campus system; automatic alerts are disabled by default and require approval of the sources, scenarios and audio equipment setup. Its Windows edge service can keep local playback running without the central server; the operator PWA still requires a server connection.
 
 The KGTA Alert mark in `assets/kpk-logo-512.png` is taken from the project's `Watcher.Api/wwwroot/images` assets.
+
+Loupe's mark and interface previews in `assets/loupe/` are from the [Loupe repository](https://github.com/aferapokitaysky/Loupe).
 
 ## Local preview
 
