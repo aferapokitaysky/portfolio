@@ -16,4 +16,4 @@ jobs:
       - run: node --check js/main.js
       - run: node --check js/project.js
       - run: node --test
-      - run: xmllint --noout sitemap.xml
+      - run: python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"
