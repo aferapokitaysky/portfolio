@@ -47,11 +47,11 @@ test('Loupe card, detail route, images and sitemap entry are connected', () => {
   assert.ok(fs.existsSync(path.join(root, loupe.image)));
   assert.ok(fs.existsSync(path.join(root, loupe.logo)));
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/icon.png')));
-  assert.ok(fs.existsSync(path.join(root, 'assets/loupe/wordmark.png')));
-  assert.match(indexHtml, /class="loupe-lockup-mark" src="assets\/loupe\/icon\.png"/);
-  assert.match(indexHtml, /class="loupe-lockup-wordmark" src="assets\/loupe\/wordmark\.png"/);
+  assert.ok(fs.existsSync(path.join(root, 'assets/loupe/banner.png')));
+  assert.match(indexHtml, /src="assets\/loupe\/banner\.png" alt="Loupe logo"/);
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/packets.png')));
   const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
-  assert.match(styles, /project-grid \.project-loupe \.project-media\{height:auto;min-height:0;aspect-ratio:1;background:#0b4f75/);
+  assert.match(styles, /project-grid \.project-loupe \.project-media\{height:auto;min-height:0;aspect-ratio:1;background:transparent\}/);
+  assert.match(styles, /project-loupe \.project-media img\{object-fit:fill/);
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /project=loupe/);
 });
