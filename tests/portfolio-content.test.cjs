@@ -46,6 +46,9 @@ test('Loupe card, detail route, images and sitemap entry are connected', () => {
   assert.equal(loupe.repoUrl, 'https://github.com/aferapokitaysky/Loupe');
   assert.ok(fs.existsSync(path.join(root, loupe.image)));
   assert.ok(fs.existsSync(path.join(root, loupe.logo)));
+  assert.ok(fs.existsSync(path.join(root, 'assets/loupe/banner.png')));
+  assert.match(indexHtml, /src="assets\/loupe\/banner\.png" alt="Loupe logo on dark brand banner"/);
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/packets.png')));
+  assert.match(fs.readFileSync(path.join(root, 'css/style.css'), 'utf8'), /project-loupe \.project-media img\{object-fit:contain/);
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /project=loupe/);
 });
