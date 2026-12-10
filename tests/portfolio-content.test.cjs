@@ -12,10 +12,10 @@ const projects = vm.runInNewContext(`${projectSource}; projects`, {
 });
 
 test('header navigation keeps the requested section order', () => {
-  const navigation = indexHtml.match(/<nav class="nav"[^>]*>(.*?)<\/nav>/)?.[1];
+  const navigation = indexHtml.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(navigation, 'main navigation exists');
   const sectionIds = [...navigation.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(sectionIds, ['work', 'stack', 'security-work', 'about']);
+  assert.deepEqual(sectionIds, ['work', 'stack', 'security', 'about']);
 });
 
 test('project routes and localized copy are complete', () => {
@@ -42,16 +42,43 @@ test('project routes and localized copy are complete', () => {
 test('Loupe card, detail route, images and sitemap entry are connected', () => {
   const loupe = projects.loupe;
   assert.ok(loupe, 'Loupe case exists');
-  assert.match(indexHtml, /project=loupe/);
+  assert.match(indexHtml, /project-loupe\.html/);
   assert.equal(loupe.repoUrl, 'https://github.com/aferapokitaysky/Loupe');
   assert.ok(fs.existsSync(path.join(root, loupe.image)));
   assert.ok(fs.existsSync(path.join(root, loupe.logo)));
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/icon.png')));
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/banner.png')));
-  assert.match(indexHtml, /src="assets\/loupe\/banner\.png" alt="Loupe logo"/);
+  assert.match(indexHtml, /src="assets\/loupe\/banner\.png" alt="Loupe"/);
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/packets.png')));
-  const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
-  assert.match(styles, /project-grid \.project-loupe \.project-media\{height:auto;min-height:0;aspect-ratio:1;background:#000\}/);
-  assert.match(styles, /project-loupe \.project-media img\{object-fit:contain;object-position:center/);
-  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /project=loupe/);
+  const styles = fs.readFileSync(path.join(root, 'css/preview.css'), 'utf8');
+  assert.match(styles, /\.image-loupe\{background:#050707\}/);
+  assert.match(styles, /\.image-loupe img\{padding:0;object-fit:contain\}/);
+  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /project-loupe\.html/);
+});
+
+test('each case exposes its own metadata before JavaScript runs', () => {
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  for (const [slug, project] of Object.entries(projects)) {
+    const route = `project-${slug}.html`;
+    const page = fs.readFileSync(path.join(root, route), 'utf8');
+    const canonical = `https://portfolio.aferapokitaysky.app/${route}`;
+    assert.match(indexHtml, new RegExp(`href="${route}"`));
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${route} is in the sitemap`);
+    assert.ok(page.includes(`<title>${project.title} — ptrkxlord</title>`), `${route} has its own title`);
+    assert.ok(page.includes(`href="${canonical}" id="canonical-link"`), `${route} has its own canonical`);
+    assert.ok(page.includes(`content="${canonical}"`), `${route} has its own OG URL`);
+    assert.ok(page.includes(`data-project="${slug}"`), `${route} renders the correct project`);
+    assert.ok(page.includes(`<h1 id="case-title">${project.title}</h1>`), `${route} has a static heading`);
+    assert.ok(page.includes(`https://portfolio.aferapokitaysky.app/${project.image}`), `${route} has its own OG image`);
+  }
+});
+
+test('the home social image is a full-size PNG and matches the metadata', () => {
+  const image = fs.readFileSync(path.join(root, 'assets/og-banner.png'));
+  assert.equal(image.subarray(1, 4).toString(), 'PNG');
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
+  assert.match(indexHtml, /property="og:image" content="https:\/\/portfolio\.aferapokitaysky\.app\/assets\/og-banner\.png"/);
+  assert.match(indexHtml, /name="twitter:image" content="https:\/\/portfolio\.aferapokitaysky\.app\/assets\/og-banner\.png"/);
+  assert.match(fs.readFileSync(path.join(root, 'assets/og-banner.html'), 'utf8'), /font-family: Apropal/);
 });

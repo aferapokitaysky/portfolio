@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: 22
       - run: node --check js/main.js
+      - run: node --check js/preview.js
       - run: node --check js/project.js
+      - run: node scripts/generate-case-pages.cjs --check
       - run: node --test
       - run: python -c "import xml.etree.ElementTree as ET; ET.parse('sitemap.xml')"

@@ -5,11 +5,14 @@ Personal trilingual portfolio published at [portfolio.aferapokitaysky.app](https
 The site is a static project with no build step:
 
 - `index.html` — content, SEO metadata and EN/RU/UA text;
-- `project.html` — shared project-detail page selected through the `project` query parameter;
-- `css/style.css` — responsive layout, 3D technology reel and interaction styles;
-- `css/project.css` — project-page layout, cardboard technology cards and motion;
-- `js/main.js` — language switching, scroll effects, custom cursor, GitHub data and canvas background;
+- `project.html` — shared case-page template and a fallback for old `?project=` links;
+- `project-*.html` — static case pages with per-project social and search metadata;
+- `css/preview.css`, `css/glass.css` — responsive layout, typography and glass surfaces;
+- `css/project.css`, `css/preview-case.css` — project-page layout and styling;
+- `js/preview.js` — language switching, certificates and scroll interactions;
 - `js/project.js` — trilingual project data, navigation and detail-page rendering;
+- `scripts/generate-case-pages.cjs` — regenerates static case pages from the template and project data;
+- `assets/og-banner.html`, `assets/og-waves.png` — source artwork for the generated social banner;
 - `assets/` — project images, logos, portrait and favicon;
 - `sitemap.xml`, `robots.txt` — search indexing.
 
@@ -26,6 +29,8 @@ python3 -m http.server 8000
 ```
 
 Open `http://localhost:8000`.
+
+After changing case content or the shared template, run `node scripts/generate-case-pages.cjs --write` and commit the generated pages. CI checks that they stay in sync.
 
 ## Deployment
 

@@ -1,0 +1,72 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const template = fs.readFileSync(path.join(root, 'project.html'), 'utf8');
+const projectSource = fs.readFileSync(path.join(root, 'js/project.js'), 'utf8');
+const projects = vm.runInNewContext(`${projectSource}; projects`, {
+  document: { addEventListener() {} }
+});
+const siteUrl = 'https://portfolio.aferapokitaysky.app';
+const mode = process.argv[2];
+
+if (mode !== '--write' && mode !== '--check') {
+  throw new Error('Use --write to generate case pages or --check to verify them.');
+}
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[character]);
+const english = (value) => typeof value === 'string' ? value : value.en;
+
+function replaceOne(html, pattern, replacement) {
+  if (!pattern.test(html)) throw new Error(`Template field not found: ${pattern}`);
+  return html.replace(pattern, () => replacement);
+}
+
+function replaceMeta(html, id, value) {
+  const pattern = new RegExp(`(<meta id="${id}"[^>]*content=")[^"]*(">)`);
+  if (!pattern.test(html)) throw new Error(`Meta field not found: ${id}`);
+  return html.replace(pattern, (_, before, after) => `${before}${escapeHtml(value)}${after}`);
+}
+
+function renderCase(slug, project) {
+  const url = `${siteUrl}/project-${slug}.html`;
+  const image = `${siteUrl}/${project.image}`;
+  const description = english(project.summary);
+  const title = `${project.title} — ptrkxlord`;
+  const structuredData = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CreativeWork',
+    name: project.title, description, url, image,
+    author: { '@type': 'Person', name: 'Danylo Korovaynyy', url: `${siteUrl}/` }
+  }).replace(/</g, '\\u003c');
+
+  let html = template;
+  html = replaceOne(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  html = replaceOne(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeHtml(description)}">`);
+  html = replaceOne(html, /<link rel="canonical" href="[^"]*" id="canonical-link">/, `<link rel="canonical" href="${url}" id="canonical-link">`);
+  for (const [id, value] of Object.entries({
+    'og-title': title, 'og-description': description, 'og-image': image,
+    'og-url': url, 'twitter-title': title, 'twitter-description': description,
+    'twitter-image': image
+  })) html = replaceMeta(html, id, value);
+  html = replaceOne(html, /<script type="application\/ld\+json" id="project-jsonld">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="project-jsonld">${structuredData}</script>`);
+  html = replaceOne(html, /<body>/, `<body data-project="${slug}">`);
+  html = replaceOne(html, /<span id="case-type">[^<]*<\/span>/, `<span id="case-type">${escapeHtml(english(project.type))}</span>`);
+  html = replaceOne(html, /<b id="case-year">[^<]*<\/b>/, `<b id="case-year">${escapeHtml(project.year)}</b>`);
+  html = replaceOne(html, /<h1 id="case-title">[^<]*<\/h1>/, `<h1 id="case-title">${escapeHtml(project.title)}</h1>`);
+  html = replaceOne(html, /<p class="case-summary" id="case-summary"><\/p>/, `<p class="case-summary" id="case-summary">${escapeHtml(description)}</p>`);
+  html = replaceOne(html, /<img id="case-image" src="[^"]*" alt="[^"]*">/, `<img id="case-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview">`);
+  return html;
+}
+
+for (const [slug, project] of Object.entries(projects)) {
+  const file = path.join(root, `project-${slug}.html`);
+  const html = renderCase(slug, project);
+  if (mode === '--write') {
+    fs.writeFileSync(file, html);
+  } else if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== html) {
+    throw new Error(`${path.basename(file)} is missing or out of date. Run: node scripts/generate-case-pages.cjs --write`);
+  }
+}

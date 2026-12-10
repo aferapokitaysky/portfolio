@@ -1,34 +1,16 @@
 const localized = (en, ru, uk) => ({ en, ru, uk });
 
 const technologyIcons = {
-  'TypeScript': 'devicon-typescript-plain colored',
-  'JavaScript': 'devicon-javascript-plain colored',
-  'React': 'devicon-react-original colored',
-  'Next.js': 'devicon-nextjs-plain',
-  'Node.js': 'devicon-nodejs-plain colored',
-  'NestJS': 'devicon-nestjs-original colored',
-  'Fastify': 'devicon-fastify-plain',
-  'Express': 'devicon-express-original',
-  'Vite': 'devicon-vitejs-plain colored',
-  'Tailwind CSS': 'devicon-tailwindcss-original colored',
-  'PostgreSQL': 'devicon-postgresql-plain colored',
-  'Prisma': 'devicon-prisma-original',
-  'Redis': 'devicon-redis-plain colored',
-  'Docker': 'devicon-docker-plain colored',
-  'Nginx': 'devicon-nginx-original colored',
-  'Telegram API': { img: 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/telegram.svg', alt: 'Telegram logo' },
-  'Swift': 'devicon-swift-plain colored',
-  'AppKit': 'devicon-apple-original',
-  'Tauri': 'devicon-tauri-plain colored',
-  'Svelte': 'devicon-svelte-plain colored',
-  'ffmpeg': { img: 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/ffmpeg.svg', alt: 'FFmpeg logo' },
-  '.NET': 'devicon-dotnetcore-plain colored',
-  'ASP.NET Core': 'devicon-dotnetcore-plain colored',
-  'SQLite': 'devicon-sqlite-plain colored',
-  'C#': { img: 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/csharp.svg', alt: 'C# logo' },
-  'C++': 'devicon-cplusplus-plain colored',
-  '.NET 8': 'devicon-dotnetcore-plain colored',
-  'Google OAuth': { img: 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/google.svg', alt: 'Google logo' }
+  'TypeScript': 'typescript', 'JavaScript': 'javascript', 'React': 'react',
+  'Next.js': 'nextdotjs', 'Node.js': 'nodedotjs', 'NestJS': 'nestjs',
+  'Fastify': 'fastify', 'Express': 'express', 'Vite': 'vite',
+  'Tailwind CSS': 'tailwindcss', 'PostgreSQL': 'postgresql', 'Prisma': 'prisma',
+  'Redis': 'redis', 'Docker': 'docker', 'Nginx': 'nginx',
+  'Telegram API': 'telegram', 'Swift': 'swift', 'AppKit': 'apple',
+  'Tauri': 'tauri', 'Svelte': 'svelte', 'ffmpeg': 'ffmpeg',
+  '.NET': 'dotnet', 'ASP.NET Core': 'dotnet', 'SQLite': 'sqlite',
+  'C#': 'csharp', 'C++': 'cplusplus', '.NET 8': 'dotnet',
+  'Google OAuth': 'google'
 };
 
 const projects = {
@@ -78,7 +60,7 @@ const projects = {
     ]
   },
   'anonymous-creo': {
-    title: 'Anonymous Creo', type: 'TELEGRAM MINI APP', year: 'PRIVATE', image: 'assets/anoncreo-logo.png', visualClass: 'creo',
+    title: 'Anonymous Creo', type: 'TELEGRAM MINI APP', year: 'PRIVATE', image: 'assets/anoncreo-logo.png', visualClass: 'creo', logo: 'assets/anoncreo-logo.png',
     liveUrl: 'https://t.me/anoncreo_bot', repoUrl: null, next: 'slate-capital',
     summary: localized('A Telegram Mini App for ordering advertising images and short videos. Customers place a brief, pay from their balance and follow the job; managers work from a separate order queue.', 'Telegram Mini App для продакшена рекламных креативов под арбитраж трафика — заказ, оплата и выдача материалов в одном боте.', 'Telegram Mini App, який виробляє рекламні креативи на замовлення для команд арбітражу трафіку — замовлення, оплата та видача матеріалів в одному боті.'),
     role: localized('Full-stack Mini App development', 'Full-stack разработка Mini App', 'Full-stack розробка Mini App'),
@@ -124,7 +106,7 @@ const projects = {
     ]
   },
   player: {
-    title: 'Aferapokitaysky Player', type: 'DESKTOP APPLICATION', year: '2026', image: 'assets/logo.png', visualClass: 'player',
+    title: 'Aferapokitaysky Player', type: 'DESKTOP APPLICATION', year: '2026', image: 'assets/logo.png', visualClass: 'player', logo: 'assets/logo.png',
     liveUrl: 'https://aferapokitaysky.app', repoUrl: 'https://github.com/aferapokitaysky/music-player', next: 'loupe',
     summary: localized('A native music player for macOS with a compact notch mini-player, media keys and terminal controls. The Windows interface is a separate Tauri prototype.', 'Нативный медиаплеер для macOS в стиле glassmorphism с мини-плеером под вырезом экрана и терминальным режимом, плюс экспериментальный Windows-интерфейс на Tauri.', 'Нативний медіаплеєр для macOS у стилі glassmorphism з міні-плеєром під вирізом екрана і терміналним режимом, плюс експериментальний Windows-інтерфейс на Tauri.'),
     role: localized('Desktop UI, native integration and builds', 'Desktop UI, нативная интеграция и сборка', 'Desktop UI, нативна інтеграція та збірка'),
@@ -200,21 +182,35 @@ const copy = {
   role: localized('Role', 'Роль', 'Роль'), scope: localized('Scope', 'Объём', 'Обсяг'), status: localized('Status', 'Статус', 'Статус'), inside: localized('Inside the project', 'О проекте', 'Про проєкт'),
   task: localized('The task', 'Задача', 'Задача'), built: localized('What I built', 'Что сделано', 'Що зроблено'), technology: localized('Technology', 'Технологии', 'Технології'),
   stackHeading: localized('Tools used in this project.', 'Инструменты, использованные в проекте.', 'Інструменти, використані в проєкті.'), stackBody: localized('Only the technologies that had a clear job in the product.', 'Только технологии, у которых была конкретная задача в продукте.', 'Лише технології, які мали конкретне завдання в продукті.'),
-  notes: localized('Implementation notes', 'Детали реализации', 'Деталі реалізації'), next: localized('Next project', 'Следующий проект', 'Наступний проєкт'), contact: localized('Contact', 'Связаться', 'Зв’язатися'),
+  notes: localized('Implementation notes', 'Детали реализации', 'Деталі реалізації'), next: localized('Another project', 'Другой проект', 'Інший проєкт'), nextAction: localized('View case', 'Открыть кейс', 'Відкрити кейс'), contact: localized('Contact', 'Связаться', 'Зв’язатися'),
   github: localized('Source on GitHub', 'Код на GitHub', 'Код на GitHub'), detailsUnavailable: localized('Private project', 'Закрытый проект', 'Закритий проєкт'), projectTool: localized('PROJECT TOOL', 'ТЕХНОЛОГИЯ ПРОЕКТА', 'ТЕХНОЛОГІЯ ПРОЄКТУ')
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  const key = new URLSearchParams(window.location.search).get('project') || 'taskhunt';
-  const project = projects[key] || projects.taskhunt;
-  let language = localStorage.getItem('portfolio-language') || 'en';
+  const requestedKey = document.body.dataset.project || new URLSearchParams(window.location.search).get('project');
+  const key = Object.hasOwn(projects, requestedKey) ? requestedKey : 'taskhunt';
+  const project = projects[key];
+  let language = 'en';
+  try {
+    language = localStorage.getItem('portfolio-language') || 'en';
+  } catch {
+    // Локальная страница остаётся доступной, даже если браузер блокирует хранилище.
+  }
   const pick = (value) => typeof value === 'string' ? value : (value[language] || value.en);
   const byId = (id) => document.getElementById(id);
+
+  const saveLanguage = (selected) => {
+    try {
+      localStorage.setItem('portfolio-language', selected);
+    } catch {
+      // Переключение языка не должно зависеть от сохранения настройки.
+    }
+  };
 
   const render = () => {
     document.documentElement.lang = language;
     const pageTitle = `${project.title} — ptrkxlord`;
-    const pageUrl = `https://portfolio.aferapokitaysky.app/project.html?project=${key}`;
+    const pageUrl = `https://portfolio.aferapokitaysky.app/project-${key}.html`;
     const pageImage = `https://portfolio.aferapokitaysky.app/${project.image}`;
     document.title = pageTitle;
     document.querySelector('meta[name="description"]').content = pick(project.summary);
@@ -231,7 +227,11 @@ document.addEventListener('DOMContentLoaded', () => {
       url: pageUrl, image: pageImage, author: { '@type': 'Person', name: 'ptrkxlord', url: 'https://portfolio.aferapokitaysky.app/' }
     });
     document.querySelectorAll('[data-copy]').forEach((element) => { element.textContent = pick(copy[element.dataset.copy]); });
-    langButtons.forEach((button) => button.classList.toggle('active', button.dataset.lang === language));
+    langButtons.forEach((button) => {
+      const active = button.dataset.lang === language;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
     byId('case-title').textContent = project.title;
     byId('case-type').textContent = pick(project.type);
     byId('case-year').textContent = project.year;
@@ -281,14 +281,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const techGrid = byId('case-tech-grid');
     techGrid.replaceChildren();
     project.tech.forEach((technology) => {
-      const card = document.createElement('article');
+      const card = document.createElement('div');
       card.className = 'case-tech-card';
-      card.tabIndex = 0;
-      const icon = technologyIcons[technology] || 'devicon-devicon-plain';
-      const iconMarkup = typeof icon === 'string'
-        ? `<i class="${icon}" aria-hidden="true"></i>`
-        : `<img src="${icon.img}" alt="${icon.alt}">`;
-      card.innerHTML = `<div class="case-tech-logo">${iconMarkup}</div><b>${technology}</b><small>${pick(copy.projectTool)}</small>`;
+      const slug = technologyIcons[technology];
+      if (slug) {
+        const icon = document.createElement('img');
+        icon.src = `assets/icons/${slug}.svg`;
+        icon.alt = '';
+        icon.loading = 'lazy';
+        icon.setAttribute('aria-hidden', 'true');
+        card.appendChild(icon);
+      }
+      const name = document.createElement('span');
+      name.textContent = technology;
+      card.appendChild(name);
       techGrid.appendChild(card);
     });
 
@@ -302,13 +308,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const nextProject = projects[project.next];
     byId('case-next-title').textContent = nextProject.title;
-    byId('case-next-link').href = `project.html?project=${project.next}`;
-    const projectKeys = Object.keys(projects);
-    byId('case-next-count').textContent = '';
+    byId('case-next-link').href = `project-${project.next}.html`;
     const nextImage = byId('case-next-image');
-    nextImage.src = nextProject.image;
-    nextImage.alt = `${nextProject.title} preview`;
-    nextImage.closest('.case-next-thumb').className = `case-next-thumb ${nextProject.visualClass}`;
+    nextImage.src = nextProject.logo || nextProject.image;
+    nextImage.alt = `${nextProject.title} ${nextProject.logo ? 'logo' : 'preview'}`;
+    nextImage.closest('.case-next-thumb').className = `case-next-thumb ${nextProject.visualClass}${nextProject.logo ? ' has-logo' : ''}`;
   };
 
   const createLink = (href, label, className, cursorLabel) => {
@@ -327,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       if (button.dataset.lang === language) return;
       language = button.dataset.lang;
-      localStorage.setItem('portfolio-language', language);
+      saveLanguage(language);
       render();
       registerReveals();
     });
@@ -384,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
   render();
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealObserver = reducedMotion ? null : new IntersectionObserver((entries) => {
+  const revealObserver = reducedMotion || !('IntersectionObserver' in window) ? null : new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in-view');
