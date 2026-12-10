@@ -178,7 +178,7 @@ const projects = {
 };
 
 const copy = {
-  back: localized('Projects', 'Проекты', 'Проєкти'), open: localized('Open site', 'Открыть сайт', 'Відкрити сайт'), projectFile: localized('Project file', 'Карточка проекта', 'Картка проєкту'),
+  back: localized('Home', 'На главную', 'На головну'), open: localized('Open site', 'Открыть сайт', 'Відкрити сайт'), projectFile: localized('Project file', 'Карточка проекта', 'Картка проєкту'),
   role: localized('Role', 'Роль', 'Роль'), scope: localized('Scope', 'Объём', 'Обсяг'), status: localized('Status', 'Статус', 'Статус'), inside: localized('Inside the project', 'О проекте', 'Про проєкт'),
   task: localized('The task', 'Задача', 'Задача'), built: localized('What I built', 'Что сделано', 'Що зроблено'), technology: localized('Technology', 'Технологии', 'Технології'),
   stackHeading: localized('Tools used in this project.', 'Инструменты, использованные в проекте.', 'Інструменти, використані в проєкті.'), stackBody: localized('Only the technologies that had a clear job in the product.', 'Только технологии, у которых была конкретная задача в продукте.', 'Лише технології, які мали конкретне завдання в продукті.'),
