@@ -8,6 +8,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'css/preview.css'), 'utf8');
 const caseHtml = fs.readFileSync(path.join(root, 'project.html'), 'utf8');
 const caseCss = fs.readFileSync(path.join(root, 'css/preview-case.css'), 'utf8');
+const baseCaseCss = fs.readFileSync(path.join(root, 'css/project.css'), 'utf8');
 const glassCss = fs.readFileSync(path.join(root, 'css/glass.css'), 'utf8');
 const previewScript = fs.readFileSync(path.join(root, 'js/preview.js'), 'utf8');
 const projectScript = fs.readFileSync(path.join(root, 'js/project.js'), 'utf8');
@@ -99,7 +100,7 @@ test('glass panels and the next case navigation stay consistent across pages', (
   assert.match(projectScript, /nextProject\.logo \? ' has-logo' : ''/);
   assert.match(caseCss, /\.case-next-thumb\.has-logo img,\.case-next a:hover \.case-next-thumb\.has-logo img\{object-fit:contain/);
   assert.match(caseCss, /\.case-next-thumb\.has-logo\{max-height:320px/);
-  assert.match(caseHtml, /js\/project\.js\?v=1\.2\.4/);
+  assert.match(caseHtml, /js\/project\.js\?v=1\.2\.5/);
 });
 
 test('certificate showcase switches between all four verified credentials', () => {
@@ -152,9 +153,9 @@ test('stack categories and contact priority match the displayed content', () => 
   assert.match(html, /<a class="contact-channel" href="mailto:emoclxn481@gmail\.com"/);
 });
 
-test('the local project pages use the same theme and return to the preview', () => {
+test('the local project pages use the same theme and return to the home page', () => {
   assert.match(caseHtml, /css\/preview-case\.css/);
-  assert.match(caseHtml, /href="index\.html#work"/);
+  assert.match(caseHtml, /class="case-back" href="index\.html#top"/);
   assert.match(caseHtml, /href="index\.html#contact"/);
   assert.match(caseHtml, /<ul id="case-built-list"><\/ul>/);
   assert.match(projectScript, /button\.setAttribute\('aria-pressed', String\(active\)\)/);
@@ -172,7 +173,9 @@ test('the local project pages use the same theme and return to the preview', () 
   assert.match(caseCss, /prefers-reduced-motion:reduce/);
   assert.match(html, /css\/preview\.css\?v=22/);
   assert.match(html, /js\/preview\.js\?v=4/);
-  assert.match(caseHtml, /css\/preview-case\.css\?v=12/);
+  assert.match(caseHtml, /css\/preview-case\.css\?v=13/);
+  assert.match(caseHtml, /css\/project\.css\?v=1\.1\.7/);
+  assert.match(caseHtml, /js\/project\.js\?v=1\.2\.5/);
   assert.match(css, /background:url\('\.\.\/assets\/cert-waves-green\.svg'\) 0 50%\/1440px 100% repeat-x/);
   assert.match(caseCss, /background:url\('\.\.\/assets\/cert-waves-green\.svg'\) 0 50%\/1440px 100% repeat-x/);
   assert.match(css, /hero-arrive/);
@@ -181,6 +184,13 @@ test('the local project pages use the same theme and return to the preview', () 
   assert.match(css, /\.stack-tool img\{filter:none/);
   assert.ok(fs.existsSync(path.join(root, 'assets/brand-mark.svg')));
   assert.match(html, /assets\/brand-mark\.svg/);
+});
+
+test('mobile case header keeps the home link visible without a floating logo', () => {
+  assert.match(projectScript, /back: localized\('Home', 'На главную', 'На головну'\)/);
+  assert.match(caseCss, /\.case-header\{position:fixed;z-index:80;/);
+  assert.match(caseCss, /@media\(max-width:720px\)\{\.case-header\{grid-template-columns:minmax\(0,1fr\) auto\}\.case-wordmark\{display:none\}\.case-back\{display:inline-flex/);
+  assert.doesNotMatch(baseCaseCss, /\.case-hero:has\(\.case-mark img\) \.case-mark\{display:grid/);
 });
 
 test('all local navigation anchors resolve to a unique section', () => {
