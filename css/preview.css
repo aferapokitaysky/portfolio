@@ -24,7 +24,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--forest);outline-off
 .certificate-switcher{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .certificate-switcher button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:70px;padding:8px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--ink);text-align:left;font-size:10px;line-height:1.25;cursor:pointer;transition:background .2s,border-color .2s}
 .certificate-switcher button:hover{background:#eaf0e5}.certificate-switcher button[aria-pressed="true"]{border-color:var(--line);background:#eaf0e5;font-weight:700}
-.cert-swatch{width:22px;height:7px;border-radius:10px}.cert-green{background:#72bc45}.cert-blue{background:#1da9d9}.cert-centri{background:#1857a6}.cert-claude{background:#da785a}
+.cert-swatch{width:22px;height:7px;border-radius:10px}.cert-green{background:#72bc45}.cert-cyan{background:#00add4}.cert-blue{background:#1da9d9}.cert-centri{background:#1857a6}.cert-claude{background:#da785a}
+.credential-stage[data-active-certificate="junior-cybersecurity"]{--certificate-accent:#00add4;--certificate-waves:url('../assets/cert-waves-blue.svg')}
 .credential-stage[data-active-certificate="ethical-hacker"]{--certificate-accent:#1da9d9;--certificate-waves:url('../assets/cert-waves-blue.svg')}
 .credential-stage[data-active-certificate="forensics"]{--certificate-accent:#1857a6;--certificate-waves:url('../assets/cert-waves-centri.svg')}
 .credential-stage[data-active-certificate="ai-fluency"]{--certificate-accent:#da785a;--certificate-waves:url('../assets/cert-waves-claude.svg')}
@@ -70,6 +71,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--forest);outline-off
 .credential{--certificate-waves:url('../assets/cert-waves-green.svg');display:flex;flex-direction:column;gap:17px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--white);text-decoration:none;transition:border-color .25s,transform .25s,box-shadow .25s}
 .credential:hover{transform:translateY(-4px);border-color:var(--forest);box-shadow:5px 5px 0 rgba(24,74,49,.14)}
 .credential[data-credential="ethical-hacker"]{--certificate-waves:url('../assets/cert-waves-blue.svg')}
+.credential[data-credential="junior-cybersecurity"]{--certificate-waves:url('../assets/cert-waves-blue.svg')}
 .credential[data-credential="forensics"]{--certificate-waves:url('../assets/cert-waves-centri.svg')}
 .credential[data-credential="ai-fluency"]{--certificate-waves:url('../assets/cert-waves-claude.svg')}
 .credential-media{display:grid;place-items:center;width:100%;height:180px;overflow:hidden;border-radius:4px;background:var(--certificate-waves) 0 45%/900px 112% repeat-x;animation:certificate-flow 10s ease-in-out infinite}

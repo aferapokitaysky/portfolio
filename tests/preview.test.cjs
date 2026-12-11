@@ -117,6 +117,8 @@ test('certificate showcase switches between all five verified credentials', () =
   assert.match(html, /Junior Cybersecurity Analyst Career Path/);
   assert.match(html, /931dc900-4c0d-485c-9cfc-d1d644aea320/);
   assert.match(html, /images\/441578ec-c0f3-46cc-95fc-86b27e90cf4f\/image\.png/);
+  assert.match(html, /data-certificate="junior-cybersecurity"[^>]*>[\s\S]*?cert-cyan/);
+  assert.match(css, /\.credential-stage\[data-active-certificate="junior-cybersecurity"\]\{--certificate-accent:#00add4;--certificate-waves:url\('\.\.\/assets\/cert-waves-blue\.svg'\)\}/);
   assert.match(previewScript, /setAttribute\('aria-pressed'/);
   assert.match(previewScript, /certificateImageLink\.href = certificate\.url/);
   assert.match(previewScript, /setTimeout\(\(\) => \{[\s\S]*?selectCertificate[\s\S]*?\}, 5000\)/);
