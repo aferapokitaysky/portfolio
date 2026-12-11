@@ -270,6 +270,10 @@ main,
   height: 100%;
   object-fit: contain;
 }
+.case-visual.creo img {
+  object-fit: contain;
+  transform: none;
+}
 .case-visual.player img,
 .case-visual.alert img {
   width: min(65%, 520px);
@@ -495,7 +499,6 @@ main,
 .case-next-thumb.has-logo img {
   width: 78%;
   height: 78%;
-  filter: grayscale(1) brightness(0);
 }
 .case-next-copy {
   display: grid;
