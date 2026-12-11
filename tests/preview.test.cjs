@@ -41,7 +41,7 @@ test('hero and projects use short, direct headings', () => {
   assert.match(html, /data-en="Hello World" data-ru="Hello World" data-uk="Hello World">Hello World<\/h1>/);
   assert.match(html, /data-en="My projects" data-ru="Мои проекты"/);
   assert.match(html, /family=Onest/);
-  assert.match(html, /css\/preview\.css\?v=25/);
+  assert.match(html, /css\/preview\.css\?v=26/);
   assert.match(html, /family=IBM\+Plex\+Sans:wght@400;500/);
   assert.match(css, /\.hero-lead\{margin-top:33px;font-family:'IBM Plex Sans',var\(--sans\);font-size:19px/);
   assert.doesNotMatch(html, /Ищу первую штатную роль, открыт к проектам|Делаю интерфейс\. И всё, что за ним\.|Клиентские задачи, собственные продукты и инструменты/);
@@ -205,7 +205,7 @@ test('the local project pages use the same theme and return to the home page', (
   assert.match(projectScript, /reducedMotion \|\| !\('IntersectionObserver' in window\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(caseCss, /prefers-reduced-motion:reduce/);
-  assert.match(html, /css\/preview\.css\?v=25/);
+  assert.match(html, /css\/preview\.css\?v=26/);
   assert.match(html, /js\/preview\.js\?v=5/);
   assert.match(caseHtml, /css\/preview-case\.css\?v=16/);
   assert.match(caseHtml, /css\/project\.css\?v=1\.1\.7/);
