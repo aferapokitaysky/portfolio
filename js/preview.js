@@ -69,33 +69,64 @@
   };
   const certificateStage = document.querySelector('.credential-stage');
   const certificateImage = document.getElementById('featured-certificate-image');
+  const certificateImageLink = document.getElementById('featured-certificate-image-link');
   const certificateIssuer = document.getElementById('featured-certificate-issuer');
   const certificateTitle = document.getElementById('featured-certificate-title');
   const certificateLink = document.getElementById('featured-certificate-link');
-  document.querySelectorAll('[data-certificate]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const certificate = certificates[button.dataset.certificate];
-      if (!certificate) return;
-      certificateStage.dataset.activeCertificate = button.dataset.certificate;
-      certificateImage.src = certificate.image;
-      certificateImage.alt = certificate.alt;
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && certificateImage.animate) {
-        certificateImage.animate(
-          [
-            { opacity: 0.4, transform: 'translateY(8px) scale(.985)' },
-            { opacity: 1, transform: 'translateY(0) scale(1)' },
-          ],
-          { duration: 260, easing: 'cubic-bezier(.2,.72,.25,1)' },
-        );
-      }
-      certificateIssuer.textContent = certificate.issuer;
-      certificateTitle.textContent = certificate.title;
-      certificateLink.href = certificate.url;
-      document.querySelectorAll('[data-certificate]').forEach((option) => {
-        option.setAttribute('aria-pressed', String(option === button));
-      });
+  const certificateButtons = [...document.querySelectorAll('[data-certificate]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  let certificateVisible = false;
+  let certificateTimer;
+  const scheduleCertificate = () => {
+    clearTimeout(certificateTimer);
+    if (reducedMotion || !certificateVisible || document.hidden || (canHover && certificateStage.matches(':hover')) || certificateStage.querySelector(':focus-visible')) return;
+    certificateTimer = setTimeout(() => {
+      const current = certificateButtons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
+      selectCertificate(certificateButtons[(current + 1) % certificateButtons.length].dataset.certificate);
+    }, 5000);
+  };
+  const selectCertificate = (key) => {
+    const certificate = certificates[key];
+    if (!certificate) return;
+    certificateStage.dataset.activeCertificate = key;
+    certificateImage.src = certificate.image;
+    certificateImage.alt = certificate.alt;
+    if (!reducedMotion && certificateImage.animate) {
+      certificateImage.animate(
+        [
+          { opacity: 0.4, transform: 'translateY(8px) scale(.985)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+        ],
+        { duration: 260, easing: 'cubic-bezier(.2,.72,.25,1)' },
+      );
+    }
+    certificateIssuer.textContent = certificate.issuer;
+    certificateTitle.textContent = certificate.title;
+    certificateLink.href = certificate.url;
+    certificateImageLink.href = certificate.url;
+    certificateButtons.forEach((option) => {
+      option.setAttribute('aria-pressed', String(option.dataset.certificate === key));
     });
+    scheduleCertificate();
+  };
+  certificateButtons.forEach((button) => {
+    button.addEventListener('click', () => selectCertificate(button.dataset.certificate));
   });
+  certificateStage.addEventListener('pointerenter', scheduleCertificate);
+  certificateStage.addEventListener('pointerleave', scheduleCertificate);
+  certificateStage.addEventListener('focusin', scheduleCertificate);
+  certificateStage.addEventListener('focusout', () => setTimeout(scheduleCertificate, 0));
+  document.addEventListener('visibilitychange', scheduleCertificate);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      certificateVisible = entry.isIntersecting;
+      scheduleCertificate();
+    }, { threshold: .2 }).observe(certificateStage);
+  } else {
+    certificateVisible = true;
+    scheduleCertificate();
+  }
 
   const progress = document.querySelector('.progress');
   const links = [...document.querySelectorAll('.nav a')];
