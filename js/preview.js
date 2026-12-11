@@ -38,6 +38,13 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const certificates = {
+    'junior-cybersecurity': {
+      issuer: 'Cisco Networking Academy',
+      title: 'Junior Cybersecurity Analyst Career Path',
+      image: 'https://images.credly.com/size/680x680/images/441578ec-c0f3-46cc-95fc-86b27e90cf4f/image.png',
+      alt: 'Cisco Junior Cybersecurity Analyst Career Path badge',
+      url: 'https://www.credly.com/earner/earned/badge/931dc900-4c0d-485c-9cfc-d1d644aea320',
+    },
     cybersecurity: {
       issuer: 'Cisco Networking Academy',
       title: 'Introduction to Cybersecurity',

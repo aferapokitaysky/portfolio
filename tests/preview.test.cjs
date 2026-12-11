@@ -103,14 +103,20 @@ test('glass panels and the next case navigation stay consistent across pages', (
   assert.match(caseHtml, /js\/project\.js\?v=1\.2\.5/);
 });
 
-test('certificate showcase switches between all four verified credentials', () => {
+test('certificate showcase switches between all five verified credentials', () => {
   assert.match(css, /@supports \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\.credential-stage\{[^}]*background:linear-gradient\(135deg,rgba\(255,255,255,\.48\),rgba\(245,251,242,\.3\)\)[^}]*backdrop-filter:blur\(30px\)/);
-  for (const certificate of ['cybersecurity', 'ethical-hacker', 'forensics', 'ai-fluency']) {
+  for (const certificate of ['junior-cybersecurity', 'cybersecurity', 'ethical-hacker', 'forensics', 'ai-fluency']) {
     assert.match(html, new RegExp(`data-certificate="${certificate}"`));
     assert.match(previewScript, new RegExp(`${certificate}:|['"]${certificate}['"]:`));
   }
   assert.match(html, /id="featured-certificate-image"/);
   assert.match(html, /<a class="certificate-image" id="featured-certificate-image-link"[^>]+><img id="featured-certificate-image"/);
+  assert.match(html, /data-active-certificate="cybersecurity"/);
+  assert.ok(html.indexOf('data-certificate="cybersecurity"') < html.indexOf('data-certificate="junior-cybersecurity"'));
+  assert.ok(html.indexOf('data-certificate="junior-cybersecurity"') < html.indexOf('data-certificate="ethical-hacker"'));
+  assert.match(html, /Junior Cybersecurity Analyst Career Path/);
+  assert.match(html, /931dc900-4c0d-485c-9cfc-d1d644aea320/);
+  assert.match(html, /images\/441578ec-c0f3-46cc-95fc-86b27e90cf4f\/image\.png/);
   assert.match(previewScript, /setAttribute\('aria-pressed'/);
   assert.match(previewScript, /certificateImageLink\.href = certificate\.url/);
   assert.match(previewScript, /setTimeout\(\(\) => \{[\s\S]*?selectCertificate[\s\S]*?\}, 5000\)/);
@@ -126,9 +132,11 @@ test('certificate showcase switches between all four verified credentials', () =
   }
   assert.match(css, /\.certificate-image\{[^}]*animation:certificate-flow/);
   assert.match(css, /\.certificate-image\{[^}]*certificate-flow 10s/);
-  for (const certificate of ['cybersecurity', 'ethical-hacker', 'forensics', 'ai-fluency']) {
+  for (const certificate of ['junior-cybersecurity', 'cybersecurity', 'ethical-hacker', 'forensics', 'ai-fluency']) {
     assert.match(html, new RegExp(`data-credential="${certificate}"`));
   }
+  assert.match(css, /\.certificate-switcher\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.certificate-switcher\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
   assert.match(css, /\.credential-media\{[^}]*certificate-flow 10s/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{\.site-flow\{animation-duration:90s\}/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{\.site-flow\{animation-duration:90s\}\.certificate-image,\.credential-media\{animation:none\}/);
