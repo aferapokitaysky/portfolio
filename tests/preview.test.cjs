@@ -41,7 +41,7 @@ test('hero and projects use short, direct headings', () => {
   assert.match(html, /data-en="Hello World" data-ru="Hello World" data-uk="Hello World">Hello World<\/h1>/);
   assert.match(html, /data-en="My projects" data-ru="Мои проекты"/);
   assert.match(html, /family=Onest/);
-  assert.match(html, /css\/preview\.css\?v=23/);
+  assert.match(html, /css\/preview\.css\?v=25/);
   assert.match(html, /family=IBM\+Plex\+Sans:wght@400;500/);
   assert.match(css, /\.hero-lead\{margin-top:33px;font-family:'IBM Plex Sans',var\(--sans\);font-size:19px/);
   assert.doesNotMatch(html, /Ищу первую штатную роль, открыт к проектам|Делаю интерфейс\. И всё, что за ним\.|Клиентские задачи, собственные продукты и инструменты/);
@@ -75,8 +75,8 @@ test('next project is a split preview link with a clear action', () => {
   assert.match(caseCss, /prefers-reduced-motion:reduce\)\{\.case-next i\{transition:none\}/);
 });
 
-test('project copy and security intro use glass while Slate Capital media fills its frame', () => {
-  assert.match(css, /\.project-image\[href="project-slate-capital\.html"\] img\{padding:0;object-fit:cover/);
+test('project copy and security intro use glass while Slate Capital media remains fully visible', () => {
+  assert.match(css, /\.project-image\[href="project-slate-capital\.html"\] img\{padding:0;object-fit:contain/);
   assert.match(css, /\.project-copy\{background:linear-gradient\(135deg,rgba\(255,255,255,\.5\)/);
   assert.match(css, /\.security \.section-head>p\{position:relative;isolation:isolate/);
   assert.match(css, /\.security \.section-head>p:after\{[^}]*radial-gradient\(circle,rgba\(24,74,49,\.18\) 1px/);
@@ -137,10 +137,19 @@ test('certificate showcase switches between all four verified credentials', () =
 test('project artwork is fully visible and case fact cards do not shift on hover', () => {
   assert.match(css, /\.project-image\[href="project-taskhunt\.html"\] img\{object-fit:contain\}/);
   assert.match(caseCss, /\.case-visual\.creo img\{object-fit:contain\}/);
-  assert.match(caseCss, /\.case-visual\.creo:hover img\{transform:none/);
+  assert.match(css, /\.project-image img\{[^}]*object-fit:contain/);
+  assert.match(css, /\.project-image\{display:flex;align-items:center;justify-content:center/);
+  assert.match(css, /\.about-image img\{[^}]*height:auto/);
+  assert.match(html, /src="assets\/avatar\.jpg" alt="Danylo Korovaynyy" width="736" height="981"/);
+  assert.match(caseCss, /\.case-visual\{display:flex;align-items:center;justify-content:center/);
+  assert.match(caseCss, /\.case-visual img\{object-fit:contain\}/);
+  assert.match(caseCss, /\.case-visual:hover img,\.case-visual\.player:hover img\{transform:none/);
+  assert.match(caseCss, /\.case-next-thumb img,\.case-next a:hover \.case-next-thumb img\{[^}]*object-fit:contain/);
+  assert.doesNotMatch(css, /object-fit:cover/);
+  assert.doesNotMatch(caseCss, /object-fit:cover/);
   assert.match(caseCss, /\.case-facts div:hover\{padding-left:23px/);
   assert.match(caseCss, /@media\(max-width:700px\)\{\.case-facts div:hover\{padding-left:16px\}\}/);
-  assert.match(caseHtml, /css\/preview-case\.css\?v=14/);
+  assert.match(caseHtml, /css\/preview-case\.css\?v=16/);
 });
 
 test('stack and contact channels use local brand marks and correct destinations', () => {
@@ -186,9 +195,9 @@ test('the local project pages use the same theme and return to the home page', (
   assert.match(projectScript, /reducedMotion \|\| !\('IntersectionObserver' in window\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(caseCss, /prefers-reduced-motion:reduce/);
-  assert.match(html, /css\/preview\.css\?v=23/);
+  assert.match(html, /css\/preview\.css\?v=25/);
   assert.match(html, /js\/preview\.js\?v=5/);
-  assert.match(caseHtml, /css\/preview-case\.css\?v=14/);
+  assert.match(caseHtml, /css\/preview-case\.css\?v=16/);
   assert.match(caseHtml, /css\/project\.css\?v=1\.1\.7/);
   assert.match(caseHtml, /js\/project\.js\?v=1\.2\.5/);
   assert.match(css, /background:url\('\.\.\/assets\/cert-waves-green\.svg'\) 0 50%\/1440px 100% repeat-x/);
