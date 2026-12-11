@@ -78,5 +78,8 @@ test('the home social image is a full-size PNG and matches the metadata', () => 
   assert.equal(image.readUInt32BE(16), 1200);
   assert.equal(image.readUInt32BE(20), 630);
   assert.ok(indexHtml.includes('https://portfolio.aferapokitaysky.app/assets/og-banner.png'));
-  assert.match(fs.readFileSync(path.join(root, 'assets/og-banner.html'), 'utf8'), /IBM Plex Sans Condensed/);
+  const bannerSource = fs.readFileSync(path.join(root, 'assets/og-banner.html'), 'utf8');
+  assert.match(bannerSource, /IBM Plex Sans Condensed/);
+  assert.match(bannerSource, /color: #000/);
+  assert.match(indexHtml, /og-banner\.png\?v=2/);
 });

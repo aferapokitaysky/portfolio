@@ -107,7 +107,7 @@ main,
   height: 34px;
   padding: 5px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #000;
 }
 .case-header .nav,
 .case-header .header-end {

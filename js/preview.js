@@ -45,6 +45,8 @@
   updateProgress();
 
   if ('IntersectionObserver' in window) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) document.documentElement.classList.add('has-reveal');
     const reveal = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -52,7 +54,10 @@
         observer.unobserve(entry.target);
       });
     }, { threshold: .08 });
-    document.querySelectorAll('.reveal').forEach((element) => reveal.observe(element));
+    document.querySelectorAll('.reveal').forEach((element) => {
+      if (reduceMotion) element.classList.add('visible');
+      else reveal.observe(element);
+    });
 
     const sections = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

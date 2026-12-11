@@ -151,7 +151,7 @@ const run = async () => {
         assert.ok(metrics.caseHeader.cursorReady, `${name}: custom cursor did not initialize`);
       }
       if (name === "case-loupe-mobile") {
-        assert.notEqual(metrics.caseHeader.logoFilter, "none", `${name}: next-project logo was not recolored`);
+        assert.equal(metrics.caseHeader.logoFilter, "none", `${name}: next-project artwork was recolored`);
       }
     }
     await delay(220);

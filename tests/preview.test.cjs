@@ -64,8 +64,8 @@ test("translations and contact priority are preserved", () => {
 test("the original cloth scene is the full-page backdrop with a still fallback", () => {
   for (const page of [home, caseTemplate]) {
     assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
-    assert.match(page, /js\/gestalt-scenes\.js/);
     assert.match(page, /js\/gestalt-init\.js/);
+    assert.doesNotMatch(page, /<script src="js\/gestalt-scenes\.js/);
   }
   for (const css of [homeCss, caseCss]) {
     assert.match(css, /\.site-flow\{position:fixed;inset:0;[^}]*z-index:0/);
@@ -82,6 +82,11 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   assert.ok(
     fs.existsSync(path.join(root, "assets/gestalt/cloth-still-small.webp")),
   );
+  assert.match(sceneInit, /video\.preload = "none"/);
+  assert.match(sceneInit, /requestIdleCallback/);
+  assert.match(sceneInit, /navigator\.connection\?\.saveData === true/);
+  assert.match(sceneInit, /cloth-cover\.mp4\?v=2/);
+  assert.ok(sceneInit.indexOf('video.preload = "none"') < sceneInit.indexOf('video.src ='));
 });
 
 test("orb scene is isolated and pauses outside the viewport", () => {
@@ -92,11 +97,28 @@ test("orb scene is isolated and pauses outside the viewport", () => {
     /\.contact-orbs canvas\{display:block;width:100%;height:100%/,
   );
   assert.match(sceneInit, /new IntersectionObserver/);
-  assert.match(sceneInit, /scene\.setActive\(entry\.isIntersecting\)/);
-  assert.match(sceneInit, /querySelector\("\.contact"\)\?\.addEventListener\("click"/);
+  assert.match(sceneInit, /import\("\.\/gestalt-scenes\.js\?v=3"\)/);
+  assert.match(sceneInit, /scene\?\.setActive\(isNearViewport && !document\.hidden\)/);
+  assert.match(sceneInit, /querySelector\("\.contact"\)[\s\S]*?addEventListener\("click"/);
   assert.match(sceneBuilder, /pulseAt\(e\)\{if\(!a\|\|e\.button!==0\)return/);
   assert.ok(fs.existsSync(path.join(root, "assets/gestalt/orb-drift.bin")));
   assert.doesNotMatch(home, /orb-label|01 \/ SYSTEMS/);
+});
+
+test("major homepage blocks reveal on entry and remain visible without motion", () => {
+  assert.match(home, /class="hero-inner reveal"/);
+  assert.match(home, /class="stack-group reveal"/);
+  assert.match(home, /class="research-item reveal"/);
+  assert.match(homeCss, /html\.has-reveal \.reveal:not\(\.visible\)\{opacity:0/);
+  assert.match(homeCss, /prefers-reduced-motion:reduce/);
+});
+
+test("C# and brand marks use the black and white palette", () => {
+  const csharpIcon = read("assets/icons/csharp.svg");
+  assert.match(csharpIcon, /fill="#000000"/);
+  assert.doesNotMatch(csharpIcon, /#9B4F96|#68217A/);
+  assert.match(homeCss, /\.identity img\{[^}]*background:#000/);
+  assert.match(caseCss, /\.case-header \.identity img\{[^}]*background:#000/);
 });
 
 test("certificates stay visible and open an accessible verification dialog", () => {
