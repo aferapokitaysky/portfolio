@@ -147,7 +147,8 @@ test("case pages share the typography and provide a visible home link", () => {
     /back: localized\('Home', 'На главную', 'На головну'\)/,
   );
   assert.match(caseCss, /\.case-header\{position:relative;top:0;z-index:80;display:grid/);
-  assert.match(caseCss, /\.case-next-thumb\.has-logo img\{[^}]*filter:grayscale\(1\)brightness\(0\)/);
+  assert.match(caseCss, /\.case-next-thumb\.has-logo img\{[^}]*width:78%/);
+  assert.doesNotMatch(caseCss, /filter:grayscale\(1\)brightness\(0\)/);
   assert.doesNotMatch(
     caseTemplate,
     /css\/project\.css|css\/glass\.css|case-cursor/,
