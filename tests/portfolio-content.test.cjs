@@ -51,8 +51,7 @@ test('Loupe card, detail route, images and sitemap entry are connected', () => {
   assert.match(indexHtml, /src="assets\/loupe\/banner\.png" alt="Loupe"/);
   assert.ok(fs.existsSync(path.join(root, 'assets/loupe/packets.png')));
   const styles = fs.readFileSync(path.join(root, 'css/preview.css'), 'utf8');
-  assert.match(styles, /\.image-loupe\{background:#050707\}/);
-  assert.match(styles, /\.image-loupe img\{padding:0;object-fit:contain\}/);
+  assert.match(styles, /\.project-image img\s*\{[^}]*object-fit:\s*contain/);
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /project-loupe\.html/);
 });
 
@@ -80,5 +79,5 @@ test('the home social image is a full-size PNG and matches the metadata', () => 
   assert.equal(image.readUInt32BE(20), 630);
   assert.match(indexHtml, /property="og:image" content="https:\/\/portfolio\.aferapokitaysky\.app\/assets\/og-banner\.png"/);
   assert.match(indexHtml, /name="twitter:image" content="https:\/\/portfolio\.aferapokitaysky\.app\/assets\/og-banner\.png"/);
-  assert.match(fs.readFileSync(path.join(root, 'assets/og-banner.html'), 'utf8'), /font-family: Apropal/);
+  assert.match(fs.readFileSync(path.join(root, 'assets/og-banner.html'), 'utf8'), /IBM Plex Sans Condensed/);
 });

@@ -4,59 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1200">
   <title>Portfolio social banner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
   <style>
-    @font-face {
-      font-family: Apropal;
-      src: url('fonts/Apropal-Bold.woff') format('woff');
-      font-weight: 400;
-    }
-
     * { box-sizing: border-box; }
     html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
-    body { background: #e9f3e4 url('og-waves.png') center / cover no-repeat; }
-    .badge {
-      position: absolute;
-      top: 55px;
-      left: 66px;
-      width: 970px;
-      height: 480px;
-      overflow: hidden;
-      border: 13px solid #75bd50;
-      border-radius: 54px;
-      background: #e9f4e3;
-      box-shadow: 17px 19px 0 rgba(20, 73, 45, .22);
-    }
-    .label {
-      margin: 33px 42px 0;
-      color: #29593a;
-      font: 700 20px/1 'IBM Plex Mono', monospace;
-    }
-    h1 {
-      margin: 30px 42px 0;
-      color: #123d26;
-      font: 400 110px/.91 Apropal, sans-serif;
-      letter-spacing: 0;
-      white-space: nowrap;
-    }
+    body { position: relative; background: #e8e9e5 url('gestalt-background-poster.jpg') center / cover no-repeat; color: #171b19; }
+    body::before { content: ""; position: absolute; inset: 0; background: rgba(239,240,236,.34); }
+    main { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 1100px; height: 530px; margin: 50px; padding: 34px 40px; border: 1px solid rgba(255,255,255,.85); border-radius: 5px; background: rgba(247,248,245,.76); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 600 18px 'IBM Plex Mono', monospace; text-transform: uppercase; }
+    header { padding-bottom: 20px; border-bottom: 1px solid rgba(23,27,25,.34); }
+    footer { padding-top: 20px; border-top: 1px solid rgba(23,27,25,.34); }
+    h1 { max-width: 990px; margin: 0; font: 700 112px/.87 'IBM Plex Sans Condensed', sans-serif; text-transform: uppercase; }
     h1 span { display: block; }
-    .role {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 105px;
-      padding: 30px 42px;
-      background: #174b31;
-      color: #fff;
-      font: 600 37px/1.2 system-ui, sans-serif;
-    }
   </style>
 </head>
 <body>
-  <main class="badge">
-    <p class="label">PTRKXLORD</p>
+  <main>
+    <header><span>PTRKXLORD / 2026</span><span>Portfolio</span></header>
     <h1><span>Danylo</span><span>Korovaynyy</span></h1>
-    <div class="role">Full-stack developer</div>
+    <footer><span>Full-stack development</span><span>Web / Desktop / Security</span></footer>
   </main>
 </body>
 </html>

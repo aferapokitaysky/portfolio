@@ -1,0 +1,63 @@
+DANYLO
+                                                                                          CONTACT
+
+
+
+KOROVAINYI
+                                                                                           +380 98 909 6169
+
+                                                                                           korovaynyydanilo@gmail.com
+
+                                                                                           portfolio.aferapokitaysky.app
+
+                                                                                           github.com/aferapokitaysky
+
+JUNIOR FULL-STACK DEVELOPER                                                                linkedin.com/in/данил-
+
+                                                                                           коровайний-763551412/
+Junior Full-Stack Developer with hands-on experience building end-to-
+end web applications. Work across frontend and backend with
+TypeScript, React, Next.js, Node.js, and PostgreSQL.
+                                                                                          TECHNICAL STACK
+Use AI coding assistants to speed up development while
+                                                                                          FRONTEND
+independently reviewing, understanding, and validating the resulting                             React
+code.                                                                                            Next.js
+                                                                                                 TypeScript
+Seeking a Junior Full-Stack Developer role to contribute to production                           JavaScript
+applications and grow within an experienced engineering team.                                    HTML / CSS
+                                                                                                 Tailwind CSS
+
+                                                                                           BACKEND
+PROJECTS                                                                                         Node.js
+                                                                                                 NestJS
+                                                                                                 Fastify
+   TASKHUNT - FREELANCE MARKETPLACE
+                                                                                                 Express
+        Built a full-stack marketplace that connects clients and freelancers.                    REST API
+                                                                                                 WebSocket
+        Implemented role-based access, job workflows, and real-time messaging.
+        Added NOWPayments integration with escrow-style transaction logic.
+        Stack: Next.js, NestJS, PostgreSQL, Prisma, Redis, WebSocket, Docker               DATA
+                                                                                                 PostgreSQL
+                                                                                                 SQL
+                                                                                                 Prisma ORM
+   SHO EVENTS - EVENT WEBSITE                                                                    Redis
+
+        Built a multilingual event website with a responsive interface.
+        Added SEO metadata, contact forms, and server-side validation.                     TOOLS
+        Sent structured lead notifications to Telegram with rate limiting.                       Git
+                                                                                                 GitHub
+        Stack: React, TypeScript, Vite, Express, Tailwind CSS, Telegram Bot API
+                                                                                                 Docker
+                                                                                                 Nginx
+                                                                                                 Linux
+                                                                                                 Telegram Bot API
+
+   ANONYMOUS CREO - TELEGRAM MINI APP
+        Built a Telegram Mini App for managing creative-studio orders.
+        Implemented Telegram authentication, user roles, and balance logic.               LANGUAGES
+        Added referral, payment, and background media-processing flows.                         Ukrainian - Native
+        Stack: TypeScript, Fastify, PostgreSQL, Prisma, Redis, Telegraf, ffmpeg, Docker         Russian - Native
+                                                                                                English - B2
+

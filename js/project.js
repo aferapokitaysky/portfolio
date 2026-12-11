@@ -343,47 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
     progress.style.transform = `scaleX(${scrollLimit > 0 ? window.scrollY / scrollLimit : 0})`;
   }, { passive: true });
 
-  const cursor = byId('case-cursor');
-  const magnetSelector = '.case-action, .case-live, .case-next a, .case-back, .case-wordmark';
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cursorLabel = cursor.querySelector('.case-cursor-label');
-    window.addEventListener('pointermove', (event) => {
-      cursor.style.left = `${event.clientX}px`;
-      cursor.style.top = `${event.clientY}px`;
-      cursor.classList.add('visible');
-    });
-    document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('visible'));
-    document.addEventListener('pointerdown', () => cursor.classList.add('click'));
-    document.addEventListener('pointerup', () => cursor.classList.remove('click'));
-    document.addEventListener('pointerover', (event) => {
-      const techCard = event.target.closest('.case-tech-card');
-      const interactive = event.target.closest('a, button, [data-cursor]');
-      cursor.classList.toggle('tech', Boolean(techCard));
-      if (techCard) { cursorLabel.textContent = ''; return; }
-      cursor.classList.toggle('hot', Boolean(interactive));
-      cursorLabel.textContent = interactive ? (interactive.dataset.cursor || (interactive.tagName === 'A' ? 'Open' : 'Select')) : '';
-    });
-    document.addEventListener('pointerout', (event) => {
-      if (event.target.closest('.case-tech-card')) cursor.classList.remove('tech');
-      if (event.target.closest('a, button, [data-cursor]')) {
-        cursor.classList.remove('hot');
-        cursorLabel.textContent = '';
-      }
-    });
-    document.addEventListener('pointermove', (event) => {
-      const magnet = event.target.closest(magnetSelector);
-      if (!magnet) return;
-      const rect = magnet.getBoundingClientRect();
-      const x = (event.clientX - rect.left - rect.width / 2) * .08;
-      const y = (event.clientY - rect.top - rect.height / 2) * .08;
-      magnet.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    document.addEventListener('pointerout', (event) => {
-      const magnet = event.target.closest(magnetSelector);
-      if (magnet) magnet.style.transform = '';
-    });
-  }
-
   byId('case-year-current').textContent = new Date().getFullYear();
   render();
 
