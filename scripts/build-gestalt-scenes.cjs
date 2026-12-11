@@ -49,26 +49,25 @@ function copyAndAdapt(directory = "") {
           recording,
         );
       }
-      code = code.replaceAll('"/assets/cloth-still.webp?v=6"', "clothPoster");
+      code = code.replaceAll('"/assets/cloth-still.webp?v=6"', '"assets/gestalt/cloth-still-small.webp"');
       code = code.replaceAll(
         '"/assets/cloth-still-small.webp?v=6"',
-        "clothPoster",
+        '"assets/gestalt/cloth-still-small.webp"',
       );
-      code = code.replaceAll('"/assets/cloth-light.mp4?v=6"', "clothVideo");
-      code = code.replaceAll('"/assets/cloth-small.mp4?v=6"', "clothVideo");
+      code = code.replaceAll('"/assets/cloth-light.mp4?v=6"', '"assets/gestalt/cloth-small.mp4"');
+      code = code.replaceAll('"/assets/cloth-small.mp4?v=6"', '"assets/gestalt/cloth-small.mp4"');
+      code = code.replace(
+        'r.muted=!0,r.playsInline=!0,r.loop=!0',
+        'r.muted=!0,r.playsInline=!0,r.loop=!0,r.preload="auto",r.setAttribute("webkit-playsinline",""),r.setAttribute("playsinline","")',
+      );
+      code = code.replace(
+        'K=Math.min(devicePixelRatio,3,Math.sqrt((o?24e5:3e5)/(i*m)),(o?2400:720)/Math.max(i,m))',
+        'K=Math.min(devicePixelRatio,1.75,Math.sqrt((o?16e5:3e5)/(i*m)),(o?1920:720)/Math.max(i,m))',
+      );
       code = code.replace(
         'n.setAttribute("data-painted","")',
         'n.setAttribute("data-painted",""),n.dataset.frame=String(i)',
       );
-      const poster = fs
-        .readFileSync(path.join(root, "assets/gestalt/cloth-still-small.webp"))
-        .toString("base64");
-      const video = fs
-        .readFileSync(path.join(root, "assets/gestalt/cloth-small.mp4"))
-        .toString("base64");
-      code =
-        `const clothPoster="data:image/webp;base64,${poster}";const clothVideo="data:video/mp4;base64,${video}";` +
-        code;
     }
     fs.writeFileSync(path.join(to, entry.name), code);
   }

@@ -7,8 +7,7 @@
     scenes
       .cloth(clothCanvas)
       .then((scene) => scene.setActive(true))
-      .catch((error) => {
-        document.body.insertAdjacentHTML('beforeend', `<pre style="position:fixed;inset:90px auto auto 0;z-index:9999;background:red;color:white">${error.message}</pre>`);
+      .catch(() => {
         clothCanvas.parentElement.classList.add("scene-fallback");
       });
   }

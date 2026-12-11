@@ -82,21 +82,20 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   );
 });
 
-test("orb scene is isolated and pauses outside the viewport", () => {
-  assert.match(home, /<canvas id="security-orbs"><\/canvas>/);
-  assert.match(home, /class="orb-panel portrait"/);
-  assert.match(
-    homeCss,
-    /\.orb-panel canvas\{display:block;width:100%;height:100%/,
-  );
-  assert.match(sceneInit, /new IntersectionObserver/);
-  assert.match(sceneInit, /scene\.setActive\(entry\.isIntersecting\)/);
-  assert.ok(fs.existsSync(path.join(root, "assets/gestalt/orb-drift.bin")));
+test("orb typography engine forms section titles and responds to language changes", () => {
+  assert.match(home, /js\/orb-typography\.js/);
+  assert.match(home, /data-orb-slot/);
+  assert.ok(fs.existsSync(path.join(root, "js/orb-typography.js")));
+  const orbScript = read("js/orb-typography.js");
+  assert.match(orbScript, /drawArraysInstanced/);
+  assert.match(orbScript, /portfolio:langchange/);
+  assert.match(homeScript, /portfolio:langchange/);
   assert.doesNotMatch(home, /orb-label|01 \/ SYSTEMS/);
 });
 
-test("certificate selectors retain order, links and automatic rotation", () => {
-  const order = [...home.matchAll(/data-certificate="([^"]+)"/g)].map(
+test("hero removes certificates while catalog retains order and original previews", () => {
+  assert.doesNotMatch(home, /credential-stage|certificate-switcher/);
+  const order = [...home.matchAll(/data-credential="([^"]+)"/g)].map(
     (match) => match[1],
   );
   assert.deepEqual(order, [
@@ -106,15 +105,19 @@ test("certificate selectors retain order, links and automatic rotation", () => {
     "forensics",
     "ai-fluency",
   ]);
-  for (const id of order) {
-    assert.ok(home.includes(`data-credential="${id}"`));
-    assert.match(homeScript, new RegExp(`(?:'|")?${id}(?:'|")?:`));
-  }
-  assert.match(homeScript, /certificateImageLink\.href = certificate\.url/);
-  assert.match(homeScript, /setAttribute\('aria-pressed'/);
-  assert.match(homeScript, /}, 5000\)/);
-  assert.match(homeCss, /\.certificate-switcher button\[aria-pressed="true"\]/);
-  assert.doesNotMatch(homeCss, /cert-waves/);
+  assert.match(home, /id="catalog-stage"/);
+  assert.match(homeScript, /activateCatalogRow/);
+  assert.doesNotMatch(homeCss, /backdrop-filter|cert-waves/);
+});
+
+test("custom cursor, research archive, and social logos are integrated", () => {
+  assert.match(home, /js\/cursor\.js/);
+  assert.ok(fs.existsSync(path.join(root, "js/cursor.js")));
+  assert.match(home, /class="archive-entry"/);
+  const githubUses = [...home.matchAll(/assets\/icons\/github\.svg/g)].length;
+  const linkedinUses = [...home.matchAll(/assets\/icons\/linkedin\.svg/g)].length;
+  assert.ok(githubUses >= 3, `expected github logo in hero, about and contact (got ${githubUses})`);
+  assert.ok(linkedinUses >= 3, `expected linkedin logo in hero, about and contact (got ${linkedinUses})`);
 });
 
 test("project and case artwork are not cropped", () => {
