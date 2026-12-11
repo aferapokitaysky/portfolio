@@ -145,6 +145,8 @@ test("certificates stay visible and open an accessible verification dialog", () 
 test("project and case artwork are not cropped", () => {
   assert.match(homeCss, /\.project-image img\{[^}]*object-fit:contain/);
   assert.match(caseCss, /\.case-visual img\{[^}]*object-fit:contain/);
+  assert.match(caseCss, /\.case-visual\{[^}]*grid-template:minmax\(0,1fr\)\s*\/\s*minmax\(0,1fr\)/);
+  assert.match(caseCss, /\.case-visual img\{[^}]*min-height:0/);
   assert.match(caseCss, /\.case-next-thumb img\{[^}]*object-fit:contain/);
   assert.match(home, /src="assets\/avatar\.jpg"\s+alt="Danylo Korovaynyy"/);
   assert.match(homeCss, /@media\(max-width:680px\)/);
