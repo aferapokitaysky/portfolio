@@ -19,56 +19,19 @@ function copyAndAdapt(directory = "") {
     }
     let code = fs.readFileSync(path.join(source, relative), "utf8");
     if (relative === "orbs.js") {
-      const recording = fs
-        .readFileSync(path.join(root, "assets/gestalt/orb-drift.bin"))
-        .toString("base64");
       code = code.replace(
-        '"/assets/orb-drift.bin"',
-        `"data:application/octet-stream;base64,${recording}"`,
+        'M=await fetch("/assets/orb-drift.bin");if(!M.ok)throw Error("Unable to load the orb drift recording");const y=await M.arrayBuffer(),',
+        'y=Uint8Array.from(atob(window.__orbDrift),c=>c.charCodeAt(0)).buffer,',
       );
+      if (!code.includes("window.__orbDrift")) throw new Error("Orb recording path changed");
       code = code.replace(
         /if\(R\)try\{const\{workerPacking:e\}=await import\("\.\/orbs\/worker-client\.js"\);r=await e\(y,h,\(\)=>\{[\s\S]*?\}\)\}catch\{\}r\?\?=z\(new Int8Array\(y\),h\)/,
         "r=z(new Int8Array(y),h)",
       );
-      if (code.includes("worker-client.js"))
-        throw new Error("Orb worker path changed");
-    }
-    if (relative === "cloth/scene.js") {
-      code = code.replace(
-        "`/assets/cloth-${e}.bin?v=${C.contactVersion}`",
-        "`data:application/octet-stream;base64,${window.__clothContact[e]}`",
-      );
-      if (!code.includes("window.__clothContact[e]"))
-        throw new Error("Cloth recording path changed");
-      for (const name of ["contact", "contact-still"]) {
-        const recording = fs
-          .readFileSync(path.join(root, `assets/gestalt/cloth-${name}.bin`))
-          .toString("base64");
-        fs.writeFileSync(
-          path.join(temporary, `cloth-${name}.base64`),
-          recording,
-        );
-      }
-      code = code.replaceAll('"/assets/cloth-still.webp?v=6"', "clothPoster");
-      code = code.replaceAll(
-        '"/assets/cloth-still-small.webp?v=6"',
-        "clothPoster",
-      );
-      code = code.replaceAll('"/assets/cloth-light.mp4?v=6"', "clothVideo");
-      code = code.replaceAll('"/assets/cloth-small.mp4?v=6"', "clothVideo");
-      code = code.replace(
-        'n.setAttribute("data-painted","")',
-        'n.setAttribute("data-painted",""),n.dataset.frame=String(i)',
-      );
-      const poster = fs
-        .readFileSync(path.join(root, "assets/gestalt/cloth-still-small.webp"))
-        .toString("base64");
-      const video = fs
-        .readFileSync(path.join(root, "assets/gestalt/cloth-small.mp4"))
-        .toString("base64");
-      code =
-        `const clothPoster="data:image/webp;base64,${poster}";const clothVideo="data:video/mp4;base64,${video}";` +
-        code;
+      if (code.includes("worker-client.js")) throw new Error("Orb worker path changed");
+      const sceneApi = "{element:i,setActive(e){e!==a&&(a=e,f())},printTo(e,t){n&&(u(P,!1,!0),e.drawImage(i,t.left,t.top,t.width,t.height))}}";
+      if (!code.includes(sceneApi)) throw new Error("Orb scene API changed");
+      code = code.replace(sceneApi, "{element:i,setActive(e){e!==a&&(a=e,f())},pulseAt(e){if(!a||e.button!==0)return;const{u:t,v:s}=E(e);if(d.matches&&r.settlePulse){r.settlePulse(t,s);return}if(r.pulseAt(t,s),d.matches){for(let m=0;m<32;m++)r.advance();r.clearInput(),u(1,!0)}},printTo(e,t){n&&(u(P,!1,!0),e.drawImage(i,t.left,t.top,t.width,t.height))}}");
     }
     fs.writeFileSync(path.join(to, entry.name), code);
   }
@@ -76,25 +39,16 @@ function copyAndAdapt(directory = "") {
 
 try {
   copyAndAdapt();
-  const contacts = ["contact", "contact-still"]
-    .map(
-      (name) =>
-        `${JSON.stringify(name)}:${JSON.stringify(fs.readFileSync(path.join(temporary, `cloth-${name}.base64`), "utf8"))}`,
-    )
-    .join(",");
-  const entry = `window.__clothContact={${contacts}};\nimport {createScene as cloth} from './cloth/scene.js';\nimport {createScene as orbs} from './orbs.js';\nwindow.portfolioScenes={cloth,orbs};\n`;
-  fs.writeFileSync(path.join(temporary, "entry.js"), entry);
+  const recording = fs.readFileSync(path.join(root, "assets/gestalt/orb-drift.bin")).toString("base64");
+  fs.writeFileSync(
+    path.join(temporary, "entry.js"),
+    `window.__orbDrift=${JSON.stringify(recording)};\nimport {createScene as orbs} from './orbs.js';\nwindow.portfolioScenes={orbs};\n`,
+  );
   execFileSync(
     "npx",
     [
-      "--yes",
-      "esbuild@0.28.2",
-      path.join(temporary, "entry.js"),
-      "--bundle",
-      "--minify",
-      "--format=iife",
-      "--platform=browser",
-      "--target=es2020",
+      "--yes", "esbuild@0.28.2", path.join(temporary, "entry.js"),
+      "--bundle", "--minify", "--format=iife", "--platform=browser", "--target=es2020",
       `--outfile=${path.join(root, "js/gestalt-scenes.js")}`,
     ],
     { stdio: "inherit" },

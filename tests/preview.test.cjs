@@ -11,8 +11,10 @@ const homeCss = compactCss("css/preview.css");
 const caseTemplate = read("project.html");
 const caseCss = compactCss("css/preview-case.css");
 const homeScript = read("js/preview.js");
+const certificateScript = read("js/certificates.js");
 const caseScript = read("js/project.js");
 const sceneInit = read("js/gestalt-init.js");
+const sceneBuilder = read("scripts/build-gestalt-scenes.cjs");
 
 test("home routes, security reports and local assets remain connected", () => {
   for (const slug of [
@@ -37,7 +39,7 @@ test("home routes, security reports and local assets remain connected", () => {
   }
   assert.match(
     home,
-    /<link rel="canonical" href="https:\/\/portfolio\.aferapokitaysky\.app\/">/,
+    /<link rel="canonical" href="https:\/\/portfolio\.aferapokitaysky\.app\/"\s*\/>/,
   );
 });
 
@@ -51,7 +53,7 @@ test("translations and contact priority are preserved", () => {
   assert.match(home, /Проще всего написать мне в Telegram/);
   assert.match(
     home,
-    /<a class="contact-primary" href="https:\/\/t\.me\/cia0x"/,
+    /class="contact-primary"[\s\S]*?href="https:\/\/t\.me\/cia0x"/,
   );
   assert.match(
     home,
@@ -61,7 +63,7 @@ test("translations and contact priority are preserved", () => {
 
 test("the original cloth scene is the full-page backdrop with a still fallback", () => {
   for (const page of [home, caseTemplate]) {
-    assert.match(page, /class="site-flow portrait"[^>]*><canvas><\/canvas>/);
+    assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
     assert.match(page, /js\/gestalt-scenes\.js/);
     assert.match(page, /js\/gestalt-init\.js/);
   }
@@ -84,19 +86,21 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
 
 test("orb scene is isolated and pauses outside the viewport", () => {
   assert.match(home, /<canvas id="security-orbs"><\/canvas>/);
-  assert.match(home, /class="orb-panel portrait"/);
+  assert.match(home, /class="contact-orbs portrait"/);
   assert.match(
     homeCss,
-    /\.orb-panel canvas\{display:block;width:100%;height:100%/,
+    /\.contact-orbs canvas\{display:block;width:100%;height:100%/,
   );
   assert.match(sceneInit, /new IntersectionObserver/);
   assert.match(sceneInit, /scene\.setActive\(entry\.isIntersecting\)/);
+  assert.match(sceneInit, /querySelector\("\.contact"\)\?\.addEventListener\("click"/);
+  assert.match(sceneBuilder, /pulseAt\(e\)\{if\(!a\|\|e\.button!==0\)return/);
   assert.ok(fs.existsSync(path.join(root, "assets/gestalt/orb-drift.bin")));
   assert.doesNotMatch(home, /orb-label|01 \/ SYSTEMS/);
 });
 
-test("certificate selectors retain order, links and automatic rotation", () => {
-  const order = [...home.matchAll(/data-certificate="([^"]+)"/g)].map(
+test("certificates stay visible and open an accessible verification dialog", () => {
+  const order = [...home.matchAll(/data-credential="([^"]+)"/g)].map(
     (match) => match[1],
   );
   assert.deepEqual(order, [
@@ -107,13 +111,12 @@ test("certificate selectors retain order, links and automatic rotation", () => {
     "ai-fluency",
   ]);
   for (const id of order) {
-    assert.ok(home.includes(`data-credential="${id}"`));
-    assert.match(homeScript, new RegExp(`(?:'|")?${id}(?:'|")?:`));
+    assert.match(home, new RegExp(`data-credential="${id}"[\\s\\S]*?credential-media`));
+    assert.match(certificateScript, /showModal\(\)/);
   }
-  assert.match(homeScript, /certificateImageLink\.href = certificate\.url/);
-  assert.match(homeScript, /setAttribute\('aria-pressed'/);
-  assert.match(homeScript, /}, 5000\)/);
-  assert.match(homeCss, /\.certificate-switcher button\[aria-pressed="true"\]/);
+  assert.match(home, /<dialog class="certificate-dialog"/);
+  assert.match(certificateScript, /certificate-dialog-link/);
+  assert.match(homeCss, /\.credentials-list\{display:grid/);
   assert.doesNotMatch(homeCss, /cert-waves/);
 });
 
@@ -121,7 +124,7 @@ test("project and case artwork are not cropped", () => {
   assert.match(homeCss, /\.project-image img\{[^}]*object-fit:contain/);
   assert.match(caseCss, /\.case-visual img\{[^}]*object-fit:contain/);
   assert.match(caseCss, /\.case-next-thumb img\{[^}]*object-fit:contain/);
-  assert.match(home, /src="assets\/avatar\.jpg" alt="Danylo Korovaynyy"/);
+  assert.match(home, /src="assets\/avatar\.jpg"\s+alt="Danylo Korovaynyy"/);
   assert.match(homeCss, /@media\(max-width:680px\)/);
   assert.match(caseCss, /@media\(max-width:600px\)/);
 });
@@ -129,13 +132,22 @@ test("project and case artwork are not cropped", () => {
 test("case pages share the typography and provide a visible home link", () => {
   assert.match(home, /family=IBM\+Plex\+Sans\+Condensed/);
   assert.match(caseTemplate, /family=IBM\+Plex\+Sans\+Condensed/);
-  assert.match(caseTemplate, /class="case-back" href="index\.html#top"/);
+  assert.match(caseTemplate, /class="case-header header"/);
+  for (const section of ["work", "stack", "security", "about"]) {
+    assert.ok(caseTemplate.includes(`index.html#${section}`));
+  }
+  assert.match(caseTemplate, /class="case-return" href="index\.html#top"/);
+  assert.match(caseScript, /return: localized\('Back to portfolio', 'Вернуться', 'Повернутися'\)/);
+  assert.match(caseTemplate, /<script src="js\/cursor\.js"><\/script>/);
+  assert.doesNotMatch(caseTemplate, /id="case-live"/);
+  assert.match(caseScript, /nextImage\.closest\('\.case-next-thumb'\)\.className/);
   assert.match(caseTemplate, /href="index\.html#contact"/);
   assert.match(
     caseScript,
     /back: localized\('Home', 'На главную', 'На головну'\)/,
   );
-  assert.match(caseCss, /\.case-header\{position:sticky;top:0;z-index:80/);
+  assert.match(caseCss, /\.case-header\{position:relative;top:0;z-index:80;display:grid/);
+  assert.match(caseCss, /\.case-next-thumb\.has-logo img\{[^}]*filter:grayscale\(1\)brightness\(0\)/);
   assert.doesNotMatch(
     caseTemplate,
     /css\/project\.css|css\/glass\.css|case-cursor/,

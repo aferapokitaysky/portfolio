@@ -114,38 +114,52 @@ const run = async () => {
         right: Math.round(element.getBoundingClientRect().right)
       })),
       videoTime: document.querySelector('video')?.currentTime,
-      clothPainted: document.querySelector('.site-flow canvas')?.hasAttribute('data-painted'),
-      clothFrame: document.querySelector('.site-flow canvas')?.dataset.frame,
-      clothError: document.querySelector('.site-flow canvas')?.dataset.sceneError,
+      videoReady: document.querySelector('.cloth-video')?.readyState,
       orbError: document.querySelector('#security-orbs')?.dataset.sceneError,
       widths: {
         html: document.documentElement.clientWidth,
         body: document.body.clientWidth,
         bodyScroll: document.body.scrollWidth,
         flow: document.querySelector('.site-flow')?.clientWidth,
-        canvas: document.querySelector('.site-flow canvas')?.clientWidth
+        video: document.querySelector('.cloth-video')?.clientWidth
       },
       oversized: [...document.querySelectorAll('body *')].filter((element) => element.scrollWidth > element.clientWidth + 2 && element.clientWidth > 0).slice(0, 8).map((element) => ({ tag: element.tagName, className: typeof element.className === 'string' ? element.className : '', text: element.textContent.trim().slice(0, 40), width: element.clientWidth, scroll: element.scrollWidth })),
       imageFit: getComputedStyle(document.querySelector('.project-image img, #case-image')).objectFit,
       imageLoaded: document.querySelector('.project-image img, #case-image').naturalWidth > 0,
-      canvasWidth: document.querySelector('#security-orbs')?.width
+      canvasWidth: document.querySelector('#security-orbs')?.width,
+      caseHeader: (() => {
+        const header = document.querySelector('.case-header');
+        if (!header) return null;
+        return {
+          links: header.querySelectorAll('.nav a').length,
+          grid: getComputedStyle(header).gridTemplateColumns,
+          cursorReady: Boolean(document.querySelector('.custom-cursor')),
+          nextThumbClass: document.querySelector('.case-next-thumb')?.className || '',
+          logoFilter: getComputedStyle(document.querySelector('.case-next-thumb.has-logo img') || document.body).filter
+        };
+      })()
     }))()`);
     process.stdout.write(`${name}: ${JSON.stringify(metrics)}\n`);
     assert.equal(metrics.viewport, width, `${name}: layout viewport expanded`);
     assert.equal(metrics.scrollWidth, width, `${name}: horizontal overflow`);
     assert.equal(metrics.imageFit, "contain", `${name}: artwork is cropped`);
     assert.ok(metrics.imageLoaded, `${name}: artwork did not load`);
-    assert.ok(metrics.clothPainted, `${name}: cloth scene did not paint`);
-    assert.ok(
-      Number(metrics.clothFrame) >= 0,
-      `${name}: cloth frame is missing`,
-    );
+    assert.ok(metrics.videoReady >= 2, `${name}: cloth video did not load`);
+    if (name.startsWith("case-")) {
+      assert.equal(metrics.caseHeader.links, 4, `${name}: home navigation is incomplete`);
+      if (name === "case-desktop") {
+        assert.ok(metrics.caseHeader.cursorReady, `${name}: custom cursor did not initialize`);
+      }
+      if (name === "case-loupe-mobile") {
+        assert.notEqual(metrics.caseHeader.logoFilter, "none", `${name}: next-project logo was not recolored`);
+      }
+    }
     await delay(220);
     const laterVideoTime = await evaluate(
-      "document.querySelector('.site-flow canvas').dataset.frame",
+      "document.querySelector('.cloth-video').currentTime",
     );
     assert.ok(
-      Number(laterVideoTime) > Number(metrics.clothFrame),
+      Number(laterVideoTime) > Number(metrics.videoTime),
       `${name}: cloth recording is frozen`,
     );
     const screenshot = await send("Page.captureScreenshot", {
@@ -157,17 +171,35 @@ const run = async () => {
       Buffer.from(screenshot.data, "base64"),
     );
     if (file === "index.html") {
+      await evaluate(
+        `window.scrollTo(0, document.querySelector('#credentials').getBoundingClientRect().top + scrollY - 50)`,
+      );
+      await delay(750);
+      const certificates = await evaluate(`(() => ({
+        count: document.querySelectorAll('.credential').length,
+        imagesVisible: [...document.querySelectorAll('.credential-media img')].every(image => getComputedStyle(image.parentElement).opacity !== '0' && image.getBoundingClientRect().height > 60),
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      }))()`);
+      assert.equal(certificates.count, 5);
+      assert.ok(certificates.imagesVisible, `${name}: certificate images are hidden`);
+      assert.ok(!certificates.overflow, `${name}: certificate layout overflows`);
+      const certificatesShot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+      fs.writeFileSync(`/tmp/portfolio-${name}-certificates.png`, Buffer.from(certificatesShot.data, "base64"));
       const selected = await evaluate(`(() => {
-        document.querySelector('[data-certificate="junior-cybersecurity"]').click();
+        document.querySelector('[data-credential="junior-cybersecurity"]').click();
         return {
-          title: document.querySelector('#featured-certificate-title').textContent,
-          link: document.querySelector('#featured-certificate-image-link').href
+          open: document.querySelector('#certificate-dialog').open,
+          title: document.querySelector('#certificate-dialog-title').textContent,
+          link: document.querySelector('#certificate-dialog-link').href
         };
       })()`);
+      assert.ok(selected.open, `${name}: certificate dialog did not open`);
       assert.equal(selected.title, "Junior Cybersecurity Analyst Career Path");
       assert.ok(selected.link.includes("931dc900-4c0d-485c-9cfc-d1d644aea320"));
+      await evaluate("document.querySelector('.certificate-close').click()");
+      assert.ok(!(await evaluate("document.querySelector('#certificate-dialog').open")));
       await evaluate(
-        `window.scrollTo(0, document.querySelector('.orb-panel').getBoundingClientRect().top + scrollY - 120)`,
+        `window.scrollTo(0, document.querySelector('#contact').getBoundingClientRect().top + scrollY - 50)`,
       );
       await delay(700);
       assert.ok(
@@ -181,7 +213,7 @@ const run = async () => {
         captureBeyondViewport: false,
       });
       fs.writeFileSync(
-        `/tmp/portfolio-${name}-orbs.png`,
+        `/tmp/portfolio-${name}-contact.png`,
         Buffer.from(orbScreenshot.data, "base64"),
       );
     }
