@@ -123,7 +123,6 @@ html.has-custom-cursor summary {
   overflow: hidden;
   background: #f2f3f0;
   pointer-events: none;
-  contain: strict;
 }
 
 .site-flow canvas {

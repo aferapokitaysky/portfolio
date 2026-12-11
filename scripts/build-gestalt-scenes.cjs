@@ -33,6 +33,10 @@ function copyAndAdapt(directory = "") {
       if (code.includes("worker-client.js"))
         throw new Error("Orb worker path changed");
     }
+    if (relative === "cloth/playback.js") {
+      code =
+        'const O=60;function T(t,{url:b},_R,m){t.disableRemotePlayback=!0;t.muted=!0;t.defaultMuted=!0;t.loop=!0;t.playsInline=!0;t.preload="auto";t.setAttribute("webkit-playsinline","");t.setAttribute("playsinline","");t.addEventListener("error",m,{once:!0});t.src=b;try{t.load()}catch{}}export{O as playbackFps,T as startLoop};';
+    }
     if (relative === "cloth/scene.js") {
       code = code.replace(
         "`/assets/cloth-${e}.bin?v=${C.contactVersion}`",
@@ -57,8 +61,12 @@ function copyAndAdapt(directory = "") {
       code = code.replaceAll('"/assets/cloth-light.mp4?v=6"', '"assets/gestalt/cloth-small.mp4"');
       code = code.replaceAll('"/assets/cloth-small.mp4?v=6"', '"assets/gestalt/cloth-small.mp4"');
       code = code.replace(
+        'const T=typeof r.requestVideoFrameCallback=="function";',
+        'const T=!/^((?!chrome|android).)*safari/i.test(navigator.userAgent)&&typeof r.requestVideoFrameCallback=="function";',
+      );
+      code = code.replace(
         'r.muted=!0,r.playsInline=!0,r.loop=!0',
-        'r.muted=!0,r.playsInline=!0,r.loop=!0,r.preload="auto",r.setAttribute("webkit-playsinline",""),r.setAttribute("playsinline","")',
+        'r.muted=!0,r.defaultMuted=!0,r.playsInline=!0,r.loop=!0,r.preload="auto",r.setAttribute("webkit-playsinline",""),r.setAttribute("playsinline","")',
       );
       code = code.replace(
         'K=Math.min(devicePixelRatio,3,Math.sqrt((o?24e5:3e5)/(i*m)),(o?2400:720)/Math.max(i,m))',
