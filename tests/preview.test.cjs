@@ -85,7 +85,13 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   assert.match(sceneInit, /video\.preload = "none"/);
   assert.match(sceneInit, /requestIdleCallback/);
   assert.match(sceneInit, /navigator\.connection\?\.saveData === true/);
-  assert.match(sceneInit, /cloth-cover\.mp4\?v=2/);
+  assert.ok(
+    fs.statSync(path.join(root, "assets/gestalt/cloth-cover.mp4")).size >
+      4_000_000,
+  );
+  assert.match(sceneInit, /cloth-cover\.mp4\?v=3/);
+  assert.match(sceneInit, /window\.addEventListener\("blur"/);
+  assert.match(sceneInit, /window\.addEventListener\("focus"/);
   assert.ok(sceneInit.indexOf('video.preload = "none"') < sceneInit.indexOf('video.src ='));
 });
 

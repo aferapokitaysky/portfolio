@@ -17,10 +17,11 @@
       video.playsInline = true;
       video.preload = "none";
       video.setAttribute("aria-hidden", "true");
-      video.src = "assets/gestalt/cloth-cover.mp4?v=2";
+      video.src = "assets/gestalt/cloth-cover.mp4?v=3";
       cloth.append(video);
+      let hasWindowFocus = document.hasFocus();
       const playVideo = () => {
-        if (document.hidden) {
+        if (document.hidden || !hasWindowFocus) {
           video.pause();
           return;
         }
@@ -28,12 +29,26 @@
           if (error?.name !== "AbortError") video.remove();
         });
       };
-      document.addEventListener("visibilitychange", playVideo);
-      if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(playVideo, { timeout: 1500 });
-      } else {
-        window.setTimeout(playVideo, 400);
-      }
+      const schedulePlayback = () => {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(playVideo, { timeout: 1500 });
+        } else {
+          window.setTimeout(playVideo, 400);
+        }
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) video.pause();
+        else schedulePlayback();
+      });
+      window.addEventListener("blur", () => {
+        hasWindowFocus = false;
+        video.pause();
+      });
+      window.addEventListener("focus", () => {
+        hasWindowFocus = true;
+        schedulePlayback();
+      });
+      schedulePlayback();
     }
   }
 
