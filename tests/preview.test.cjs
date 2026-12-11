@@ -41,7 +41,7 @@ test('hero and projects use short, direct headings', () => {
   assert.match(html, /data-en="Hello World" data-ru="Hello World" data-uk="Hello World">Hello World<\/h1>/);
   assert.match(html, /data-en="My projects" data-ru="Мои проекты"/);
   assert.match(html, /family=Onest/);
-  assert.match(html, /css\/preview\.css\?v=22/);
+  assert.match(html, /css\/preview\.css\?v=23/);
   assert.match(html, /family=IBM\+Plex\+Sans:wght@400;500/);
   assert.match(css, /\.hero-lead\{margin-top:33px;font-family:'IBM Plex Sans',var\(--sans\);font-size:19px/);
   assert.doesNotMatch(html, /Ищу первую штатную роль, открыт к проектам|Делаю интерфейс\. И всё, что за ним\.|Клиентские задачи, собственные продукты и инструменты/);
@@ -110,7 +110,13 @@ test('certificate showcase switches between all four verified credentials', () =
     assert.match(previewScript, new RegExp(`${certificate}:|['"]${certificate}['"]:`));
   }
   assert.match(html, /id="featured-certificate-image"/);
+  assert.match(html, /<a class="certificate-image" id="featured-certificate-image-link"[^>]+><img id="featured-certificate-image"/);
   assert.match(previewScript, /setAttribute\('aria-pressed'/);
+  assert.match(previewScript, /certificateImageLink\.href = certificate\.url/);
+  assert.match(previewScript, /setTimeout\(\(\) => \{[\s\S]*?selectCertificate[\s\S]*?\}, 5000\)/);
+  assert.match(previewScript, /document\.hidden/);
+  assert.match(previewScript, /certificateStage\.matches\(':hover'\)/);
+  assert.match(previewScript, /certificateStage\.querySelector\(':focus-visible'\)/);
   assert.match(previewScript, /certificateImage\.animate/);
   assert.match(previewScript, /prefers-reduced-motion: reduce/);
   assert.doesNotMatch(html, /class="wave /);
@@ -126,6 +132,15 @@ test('certificate showcase switches between all four verified credentials', () =
   assert.match(css, /\.credential-media\{[^}]*certificate-flow 10s/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{\.site-flow\{animation-duration:90s\}/);
   assert.match(css, /prefers-reduced-motion:reduce\)\{\.site-flow\{animation-duration:90s\}\.certificate-image,\.credential-media\{animation:none\}/);
+});
+
+test('project artwork is fully visible and case fact cards do not shift on hover', () => {
+  assert.match(css, /\.project-image\[href="project-taskhunt\.html"\] img\{object-fit:contain\}/);
+  assert.match(caseCss, /\.case-visual\.creo img\{object-fit:contain\}/);
+  assert.match(caseCss, /\.case-visual\.creo:hover img\{transform:none/);
+  assert.match(caseCss, /\.case-facts div:hover\{padding-left:23px/);
+  assert.match(caseCss, /@media\(max-width:700px\)\{\.case-facts div:hover\{padding-left:16px\}\}/);
+  assert.match(caseHtml, /css\/preview-case\.css\?v=14/);
 });
 
 test('stack and contact channels use local brand marks and correct destinations', () => {
@@ -171,9 +186,9 @@ test('the local project pages use the same theme and return to the home page', (
   assert.match(projectScript, /reducedMotion \|\| !\('IntersectionObserver' in window\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(caseCss, /prefers-reduced-motion:reduce/);
-  assert.match(html, /css\/preview\.css\?v=22/);
-  assert.match(html, /js\/preview\.js\?v=4/);
-  assert.match(caseHtml, /css\/preview-case\.css\?v=13/);
+  assert.match(html, /css\/preview\.css\?v=23/);
+  assert.match(html, /js\/preview\.js\?v=5/);
+  assert.match(caseHtml, /css\/preview-case\.css\?v=14/);
   assert.match(caseHtml, /css\/project\.css\?v=1\.1\.7/);
   assert.match(caseHtml, /js\/project\.js\?v=1\.2\.5/);
   assert.match(css, /background:url\('\.\.\/assets\/cert-waves-green\.svg'\) 0 50%\/1440px 100% repeat-x/);
