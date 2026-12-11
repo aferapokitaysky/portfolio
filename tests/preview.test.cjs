@@ -82,7 +82,12 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   );
 });
 
-test("orb typography engine forms section titles and responds to language changes", () => {
+test("orb typography engine and original Gestalt orbs panel are both active", () => {
+  assert.match(home, /<canvas id="security-orbs"><\/canvas>/);
+  assert.match(home, /class="orb-panel portrait"/);
+  assert.match(homeCss, /\.orb-panel canvas\{display:block;width:100%;height:100%/);
+  assert.match(sceneInit, /new IntersectionObserver/);
+  assert.match(sceneInit, /scene\.setActive\(entry\.isIntersecting\)/);
   assert.match(home, /js\/orb-typography\.js/);
   assert.match(home, /data-orb-slot/);
   assert.ok(fs.existsSync(path.join(root, "js/orb-typography.js")));
