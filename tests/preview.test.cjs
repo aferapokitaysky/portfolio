@@ -64,7 +64,7 @@ test("translations and contact priority are preserved", () => {
 test("the original cloth scene is the full-page backdrop with a still fallback", () => {
   for (const page of [home, caseTemplate]) {
     assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
-    assert.match(page, /js\/gestalt-init\.js/);
+    assert.match(page, /js\/gestalt-init\.js\?v=4/);
     assert.doesNotMatch(page, /<script src="js\/gestalt-scenes\.js/);
   }
   for (const css of [homeCss, caseCss]) {
