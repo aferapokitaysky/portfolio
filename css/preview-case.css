@@ -272,6 +272,7 @@ main,
 }
 .case-visual.creo img {
   object-fit: contain;
+  object-position: center;
   transform: none;
 }
 .case-visual.player img,
