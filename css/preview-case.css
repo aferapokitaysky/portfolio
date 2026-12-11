@@ -14,7 +14,6 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
 }
 body {
   margin: 0;
@@ -590,9 +589,6 @@ main,
   }
 }
 @media (max-width: 600px) {
-  html {
-    scroll-padding-top: 65px;
-  }
   .case-header {
     gap: 8px;
     padding: 8px var(--pad);

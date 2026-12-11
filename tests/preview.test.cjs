@@ -44,6 +44,7 @@ test("home routes, security reports and local assets remain connected", () => {
 });
 
 test("translations and contact priority are preserved", () => {
+  assert.match(home, /js\/preview\.js\?v=7/);
   for (const tag of home.matchAll(/<[^>]+data-en="[^"]+"[^>]*>/g)) {
     assert.match(tag[0], /data-ru="[^"]+"/);
     assert.match(tag[0], /data-uk="[^"]+"/);
@@ -51,6 +52,9 @@ test("translations and contact priority are preserved", () => {
   assert.match(home, /Ищу первую junior-позицию/);
   assert.match(home, /Также изучаю кибербезопасность/);
   assert.match(home, /Проще всего написать мне в Telegram/);
+  assert.match(home, /class="certificate-close"[^>]+data-en-label="Close"[^>]*><span aria-hidden="true">×<\/span>/);
+  assert.doesNotMatch(home, /class="certificate-close"[^>]+data-en="/);
+  assert.match(homeScript, /element\.setAttribute\('aria-label', element\.dataset\[`\$\{selected\}Label`\]\)/);
   assert.match(
     home,
     /class="contact-primary"[\s\S]*?href="https:\/\/t\.me\/cia0x"/,
@@ -183,6 +187,17 @@ test("case pages share the typography and provide a visible home link", () => {
     caseTemplate,
     /css\/project\.css|css\/glass\.css|case-cursor/,
   );
+});
+
+test("top navigation anchors align sections to the viewport start", () => {
+  assert.match(homeCss, /html\{scroll-behavior:smooth/);
+  assert.match(caseCss, /html\{scroll-behavior:smooth/);
+  assert.doesNotMatch(homeCss, /scroll-padding-top/);
+  assert.doesNotMatch(caseCss, /scroll-padding-top/);
+  for (const section of ["work", "stack", "security", "about"]) {
+    assert.match(home, new RegExp(`id="${section}"`));
+    assert.ok(caseTemplate.includes(`index.html#${section}`));
+  }
 });
 
 test("all local anchors and technology icons resolve", () => {

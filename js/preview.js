@@ -14,6 +14,9 @@
     document.querySelectorAll('[data-en][data-ru][data-uk]').forEach((element) => {
       element.textContent = element.dataset[selected];
     });
+    document.querySelectorAll('[data-en-label][data-ru-label][data-uk-label]').forEach((element) => {
+      element.setAttribute('aria-label', element.dataset[`${selected}Label`]);
+    });
     buttons.forEach((button) => {
       const active = button.dataset.lang === selected;
       button.classList.toggle('active', active);
