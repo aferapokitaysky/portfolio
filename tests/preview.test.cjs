@@ -69,7 +69,7 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   const clothInit = sceneInit.slice(0, sceneInit.indexOf('const orbCanvas'));
   for (const page of [home, caseTemplate]) {
     assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
-    assert.match(page, /js\/gestalt-init\.js\?v=7/);
+    assert.match(page, /js\/gestalt-init\.js\?v=8/);
     assert.doesNotMatch(page, /<script src="js\/gestalt-scenes\.js/);
   }
   for (const css of [homeCss, caseCss]) {
