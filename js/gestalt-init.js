@@ -21,9 +21,10 @@
       video.setAttribute("aria-hidden", "true");
       video.src = "assets/gestalt/cloth-cover.mp4?v=3";
       cloth.append(video);
-      let hasWindowFocus = document.hasFocus();
+      let playbackPending = false;
+      let waitingForInteraction = false;
       const retryAfterInteraction = () => {
-        hasWindowFocus = true;
+        waitingForInteraction = false;
         playVideo();
       };
       const removeInteractionRetries = () => {
@@ -33,52 +34,75 @@
       video.addEventListener(
         "error",
         () => {
+          playbackPending = false;
           removeInteractionRetries();
           video.remove();
         },
         { once: true },
       );
-      const playVideo = () => {
-        if (document.hidden || !hasWindowFocus) {
-          video.pause();
+      const handlePlaybackError = (error) => {
+        playbackPending = false;
+        if (error?.name === "AbortError") return;
+        if (error?.name === "NotAllowedError") {
+          waitingForInteraction = true;
+          document.addEventListener("pointerdown", retryAfterInteraction, {
+            once: true,
+            passive: true,
+          });
+          document.addEventListener("keydown", retryAfterInteraction, {
+            once: true,
+          });
           return;
         }
-        video.play().catch((error) => {
-          if (error?.name === "AbortError") return;
-          if (error?.name === "NotAllowedError") {
-            document.addEventListener("pointerdown", retryAfterInteraction, {
-              once: true,
-              passive: true,
-            });
-            document.addEventListener("keydown", retryAfterInteraction, {
-              once: true,
-            });
-            return;
-          }
-          removeInteractionRetries();
-          video.remove();
-        });
+        removeInteractionRetries();
+        video.remove();
       };
-      video.addEventListener("playing", removeInteractionRetries);
+      const playVideo = () => {
+        if (
+          document.hidden ||
+          playbackPending ||
+          waitingForInteraction ||
+          !video.paused
+        ) {
+          return;
+        }
+        playbackPending = true;
+        video.play().catch(handlePlaybackError);
+      };
       const schedulePlayback = () => {
+        if (
+          document.hidden ||
+          playbackPending ||
+          waitingForInteraction ||
+          !video.paused
+        ) {
+          return;
+        }
         if ("requestIdleCallback" in window) {
           window.requestIdleCallback(playVideo, { timeout: 1500 });
         } else {
           window.setTimeout(playVideo, 400);
         }
       };
+      video.addEventListener("playing", () => {
+        playbackPending = false;
+        removeInteractionRetries();
+      });
+      video.addEventListener("pause", () => {
+        playbackPending = false;
+        schedulePlayback();
+      });
+      video.addEventListener("ended", () => {
+        if (document.hidden) return;
+        video.currentTime = 0;
+        schedulePlayback();
+      });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) video.pause();
         else schedulePlayback();
       });
-      window.addEventListener("blur", () => {
-        hasWindowFocus = false;
-        video.pause();
-      });
-      window.addEventListener("focus", () => {
-        hasWindowFocus = true;
-        schedulePlayback();
-      });
+      window.addEventListener("focus", schedulePlayback);
+      window.addEventListener("pageshow", schedulePlayback);
       schedulePlayback();
     }
   }

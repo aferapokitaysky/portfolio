@@ -68,7 +68,7 @@ test("translations and contact priority are preserved", () => {
 test("the original cloth scene is the full-page backdrop with a still fallback", () => {
   for (const page of [home, caseTemplate]) {
     assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
-    assert.match(page, /js\/gestalt-init\.js\?v=5/);
+    assert.match(page, /js\/gestalt-init\.js\?v=6/);
     assert.doesNotMatch(page, /<script src="js\/gestalt-scenes\.js/);
   }
   for (const css of [homeCss, caseCss]) {
@@ -94,9 +94,13 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
       4_000_000,
   );
   assert.match(sceneInit, /cloth-cover\.mp4\?v=3/);
-  assert.match(sceneInit, /window\.addEventListener\("blur"/);
   assert.match(sceneInit, /window\.addEventListener\("focus"/);
+  assert.match(sceneInit, /video\.addEventListener\("pause"/);
+  assert.match(sceneInit, /video\.addEventListener\("ended"/);
+  assert.doesNotMatch(sceneInit, /window\.addEventListener\("blur"/);
   assert.match(sceneInit, /error\?\.name === "NotAllowedError"/);
+  assert.match(sceneInit, /waitingForInteraction = true/);
+  assert.match(sceneInit, /waitingForInteraction = false/);
   assert.match(sceneInit, /addEventListener\("pointerdown", retryAfterInteraction/);
   assert.match(sceneInit, /video\.setAttribute\("playsinline", ""\)/);
   assert.ok(sceneInit.indexOf('video.preload = "none"') < sceneInit.indexOf('video.src ='));
