@@ -101,6 +101,7 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   assert.match(sceneInit, /cloth-cover\.mp4\?v=3/);
   assert.match(clothInit, /video\.addEventListener\("pause"/);
   assert.match(clothInit, /video\.addEventListener\("ended"/);
+  assert.match(clothInit, /const resumePlayback = \(\) => \{\s*waitingForInteraction = false;/);
   assert.match(clothInit, /error\?\.name === "NotAllowedError"/);
   assert.match(clothInit, /addEventListener\("pointerdown", retryAfterInteraction/);
   assert.match(clothInit, /video\.setAttribute\("playsinline", ""\)/);

@@ -51,6 +51,10 @@
     const schedulePlayback = () => {
       window.setTimeout(playVideo, 150);
     };
+    const resumePlayback = () => {
+      waitingForInteraction = false;
+      schedulePlayback();
+    };
 
     video.addEventListener("playing", () => {
       playbackPending = false;
@@ -69,9 +73,9 @@
       playbackPending = false;
       removeInteractionRetries();
     });
-    document.addEventListener("visibilitychange", schedulePlayback);
-    window.addEventListener("focus", schedulePlayback);
-    window.addEventListener("pageshow", schedulePlayback);
+    document.addEventListener("visibilitychange", resumePlayback);
+    window.addEventListener("focus", resumePlayback);
+    window.addEventListener("pageshow", resumePlayback);
     schedulePlayback();
   }
 
