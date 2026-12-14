@@ -15,20 +15,51 @@
       video.loop = true;
       video.muted = true;
       video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
       video.preload = "none";
       video.setAttribute("aria-hidden", "true");
       video.src = "assets/gestalt/cloth-cover.mp4?v=3";
       cloth.append(video);
       let hasWindowFocus = document.hasFocus();
+      const retryAfterInteraction = () => {
+        hasWindowFocus = true;
+        playVideo();
+      };
+      const removeInteractionRetries = () => {
+        document.removeEventListener("pointerdown", retryAfterInteraction);
+        document.removeEventListener("keydown", retryAfterInteraction);
+      };
+      video.addEventListener(
+        "error",
+        () => {
+          removeInteractionRetries();
+          video.remove();
+        },
+        { once: true },
+      );
       const playVideo = () => {
         if (document.hidden || !hasWindowFocus) {
           video.pause();
           return;
         }
         video.play().catch((error) => {
-          if (error?.name !== "AbortError") video.remove();
+          if (error?.name === "AbortError") return;
+          if (error?.name === "NotAllowedError") {
+            document.addEventListener("pointerdown", retryAfterInteraction, {
+              once: true,
+              passive: true,
+            });
+            document.addEventListener("keydown", retryAfterInteraction, {
+              once: true,
+            });
+            return;
+          }
+          removeInteractionRetries();
+          video.remove();
         });
       };
+      video.addEventListener("playing", removeInteractionRetries);
       const schedulePlayback = () => {
         if ("requestIdleCallback" in window) {
           window.requestIdleCallback(playVideo, { timeout: 1500 });
@@ -59,6 +90,7 @@
   let isNearViewport = false;
   let isLoading = false;
   let failed = false;
+  let scrollRecoveryTimer = 0;
 
   const syncSceneActivity = () => {
     scene?.setActive(isNearViewport && !document.hidden);
@@ -90,6 +122,19 @@
     syncSceneActivity();
     if (!document.hidden && isNearViewport) initializeScene();
   });
+  window.addEventListener(
+    "scroll",
+    () => {
+      window.clearTimeout(scrollRecoveryTimer);
+      if (!scene || !isNearViewport || document.hidden) return;
+      scrollRecoveryTimer = window.setTimeout(() => {
+        if (!scene || !isNearViewport || document.hidden) return;
+        scene.setActive(false);
+        scene.setActive(true);
+      }, 240);
+    },
+    { passive: true },
+  );
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       ([entry]) => {

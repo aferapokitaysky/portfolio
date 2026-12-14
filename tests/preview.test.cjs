@@ -68,7 +68,7 @@ test("translations and contact priority are preserved", () => {
 test("the original cloth scene is the full-page backdrop with a still fallback", () => {
   for (const page of [home, caseTemplate]) {
     assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
-    assert.match(page, /js\/gestalt-init\.js\?v=4/);
+    assert.match(page, /js\/gestalt-init\.js\?v=5/);
     assert.doesNotMatch(page, /<script src="js\/gestalt-scenes\.js/);
   }
   for (const css of [homeCss, caseCss]) {
@@ -96,6 +96,9 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   assert.match(sceneInit, /cloth-cover\.mp4\?v=3/);
   assert.match(sceneInit, /window\.addEventListener\("blur"/);
   assert.match(sceneInit, /window\.addEventListener\("focus"/);
+  assert.match(sceneInit, /error\?\.name === "NotAllowedError"/);
+  assert.match(sceneInit, /addEventListener\("pointerdown", retryAfterInteraction/);
+  assert.match(sceneInit, /video\.setAttribute\("playsinline", ""\)/);
   assert.ok(sceneInit.indexOf('video.preload = "none"') < sceneInit.indexOf('video.src ='));
 });
 
@@ -109,6 +112,7 @@ test("orb scene is isolated and pauses outside the viewport", () => {
   assert.match(sceneInit, /new IntersectionObserver/);
   assert.match(sceneInit, /import\("\.\/gestalt-scenes\.js\?v=3"\)/);
   assert.match(sceneInit, /scene\?\.setActive\(isNearViewport && !document\.hidden\)/);
+  assert.match(sceneInit, /window\.addEventListener\([\s\S]*?"scroll"[\s\S]*?scene\.setActive\(false\)[\s\S]*?scene\.setActive\(true\)/);
   assert.match(sceneInit, /querySelector\("\.contact"\)[\s\S]*?addEventListener\("click"/);
   assert.match(sceneBuilder, /pulseAt\(e\)\{if\(!a\|\|e\.button!==0\)return/);
   assert.ok(fs.existsSync(path.join(root, "assets/gestalt/orb-drift.bin")));
