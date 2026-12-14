@@ -66,9 +66,10 @@ test("translations and contact priority are preserved", () => {
 });
 
 test("the original cloth scene is the full-page backdrop with a still fallback", () => {
+  const clothInit = sceneInit.slice(0, sceneInit.indexOf('const orbCanvas'));
   for (const page of [home, caseTemplate]) {
     assert.match(page, /class="site-flow portrait"[\s\S]*?<canvas><\/canvas>/);
-    assert.match(page, /js\/gestalt-init\.js\?v=6/);
+    assert.match(page, /js\/gestalt-init\.js\?v=7/);
     assert.doesNotMatch(page, /<script src="js\/gestalt-scenes\.js/);
   }
   for (const css of [homeCss, caseCss]) {
@@ -86,24 +87,24 @@ test("the original cloth scene is the full-page backdrop with a still fallback",
   assert.ok(
     fs.existsSync(path.join(root, "assets/gestalt/cloth-still-small.webp")),
   );
-  assert.match(sceneInit, /video\.preload = "none"/);
-  assert.match(sceneInit, /requestIdleCallback/);
-  assert.match(sceneInit, /navigator\.connection\?\.saveData === true/);
+  assert.match(clothInit, /video\.autoplay = true/);
+  assert.match(clothInit, /video\.loop = true/);
+  assert.match(clothInit, /video\.muted = true/);
+  assert.match(clothInit, /video\.playsInline = true/);
+  assert.match(clothInit, /video\.preload = "auto"/);
+  assert.doesNotMatch(clothInit, /prefers-reduced-motion|saveData|document\.hidden/);
+  assert.doesNotMatch(clothInit, /video\.pause\(\)/);
   assert.ok(
     fs.statSync(path.join(root, "assets/gestalt/cloth-cover.mp4")).size >
       4_000_000,
   );
   assert.match(sceneInit, /cloth-cover\.mp4\?v=3/);
-  assert.match(sceneInit, /window\.addEventListener\("focus"/);
-  assert.match(sceneInit, /video\.addEventListener\("pause"/);
-  assert.match(sceneInit, /video\.addEventListener\("ended"/);
-  assert.doesNotMatch(sceneInit, /window\.addEventListener\("blur"/);
-  assert.match(sceneInit, /error\?\.name === "NotAllowedError"/);
-  assert.match(sceneInit, /waitingForInteraction = true/);
-  assert.match(sceneInit, /waitingForInteraction = false/);
-  assert.match(sceneInit, /addEventListener\("pointerdown", retryAfterInteraction/);
-  assert.match(sceneInit, /video\.setAttribute\("playsinline", ""\)/);
-  assert.ok(sceneInit.indexOf('video.preload = "none"') < sceneInit.indexOf('video.src ='));
+  assert.match(clothInit, /video\.addEventListener\("pause"/);
+  assert.match(clothInit, /video\.addEventListener\("ended"/);
+  assert.match(clothInit, /error\?\.name === "NotAllowedError"/);
+  assert.match(clothInit, /addEventListener\("pointerdown", retryAfterInteraction/);
+  assert.match(clothInit, /video\.setAttribute\("playsinline", ""\)/);
+  assert.ok(clothInit.indexOf('video.preload = "auto"') < clothInit.indexOf('video.src ='));
 });
 
 test("orb scene is isolated and pauses outside the viewport", () => {

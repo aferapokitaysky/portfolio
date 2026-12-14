@@ -4,107 +4,75 @@
     const cloth = clothCanvas.parentElement;
     cloth.classList.add("scene-fallback");
     clothCanvas.remove();
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const saveData = navigator.connection?.saveData === true;
-    if (!reduceMotion && !saveData) {
-      const video = document.createElement("video");
-      video.className = "cloth-video";
-      video.poster = "assets/gestalt/cloth-cover.webp";
-      video.loop = true;
-      video.muted = true;
-      video.playsInline = true;
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      video.preload = "none";
-      video.setAttribute("aria-hidden", "true");
-      video.src = "assets/gestalt/cloth-cover.mp4?v=3";
-      cloth.append(video);
-      let playbackPending = false;
-      let waitingForInteraction = false;
-      const retryAfterInteraction = () => {
-        waitingForInteraction = false;
-        playVideo();
-      };
-      const removeInteractionRetries = () => {
-        document.removeEventListener("pointerdown", retryAfterInteraction);
-        document.removeEventListener("keydown", retryAfterInteraction);
-      };
-      video.addEventListener(
-        "error",
-        () => {
-          playbackPending = false;
-          removeInteractionRetries();
-          video.remove();
-        },
-        { once: true },
-      );
-      const handlePlaybackError = (error) => {
-        playbackPending = false;
-        if (error?.name === "AbortError") return;
-        if (error?.name === "NotAllowedError") {
-          waitingForInteraction = true;
-          document.addEventListener("pointerdown", retryAfterInteraction, {
-            once: true,
-            passive: true,
-          });
-          document.addEventListener("keydown", retryAfterInteraction, {
-            once: true,
-          });
-          return;
-        }
-        removeInteractionRetries();
-        video.remove();
-      };
-      const playVideo = () => {
-        if (
-          document.hidden ||
-          playbackPending ||
-          waitingForInteraction ||
-          !video.paused
-        ) {
-          return;
-        }
-        playbackPending = true;
-        video.play().catch(handlePlaybackError);
-      };
-      const schedulePlayback = () => {
-        if (
-          document.hidden ||
-          playbackPending ||
-          waitingForInteraction ||
-          !video.paused
-        ) {
-          return;
-        }
-        if ("requestIdleCallback" in window) {
-          window.requestIdleCallback(playVideo, { timeout: 1500 });
-        } else {
-          window.setTimeout(playVideo, 400);
-        }
-      };
-      video.addEventListener("playing", () => {
-        playbackPending = false;
-        removeInteractionRetries();
-      });
-      video.addEventListener("pause", () => {
-        playbackPending = false;
-        schedulePlayback();
-      });
-      video.addEventListener("ended", () => {
-        if (document.hidden) return;
-        video.currentTime = 0;
-        schedulePlayback();
-      });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) video.pause();
-        else schedulePlayback();
-      });
-      window.addEventListener("focus", schedulePlayback);
-      window.addEventListener("pageshow", schedulePlayback);
+    const video = document.createElement("video");
+    video.className = "cloth-video";
+    video.poster = "assets/gestalt/cloth-cover.webp";
+    video.loop = true;
+    video.muted = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("autoplay", "");
+    video.setAttribute("playsinline", "");
+    video.preload = "auto";
+    video.setAttribute("aria-hidden", "true");
+    video.src = "assets/gestalt/cloth-cover.mp4?v=3";
+    cloth.append(video);
+
+    let playbackPending = false;
+    let waitingForInteraction = false;
+    const removeInteractionRetries = () => {
+      document.removeEventListener("pointerdown", retryAfterInteraction);
+      document.removeEventListener("keydown", retryAfterInteraction);
+    };
+    const handlePlaybackError = (error) => {
+      playbackPending = false;
+      if (error?.name === "AbortError") return;
+      if (error?.name === "NotAllowedError") {
+        waitingForInteraction = true;
+        document.addEventListener("pointerdown", retryAfterInteraction, {
+          once: true,
+          passive: true,
+        });
+        document.addEventListener("keydown", retryAfterInteraction, {
+          once: true,
+        });
+      }
+    };
+    const playVideo = () => {
+      if (playbackPending || waitingForInteraction || !video.paused) return;
+      playbackPending = true;
+      video.play().catch(handlePlaybackError);
+    };
+    const retryAfterInteraction = () => {
+      waitingForInteraction = false;
+      playVideo();
+    };
+    const schedulePlayback = () => {
+      window.setTimeout(playVideo, 150);
+    };
+
+    video.addEventListener("playing", () => {
+      playbackPending = false;
+      waitingForInteraction = false;
+      removeInteractionRetries();
+    });
+    video.addEventListener("pause", () => {
+      playbackPending = false;
       schedulePlayback();
-    }
+    });
+    video.addEventListener("ended", () => {
+      video.currentTime = 0;
+      schedulePlayback();
+    });
+    video.addEventListener("error", () => {
+      playbackPending = false;
+      removeInteractionRetries();
+    });
+    document.addEventListener("visibilitychange", schedulePlayback);
+    window.addEventListener("focus", schedulePlayback);
+    window.addEventListener("pageshow", schedulePlayback);
+    schedulePlayback();
   }
 
   const orbCanvas = document.getElementById("security-orbs");
