@@ -481,6 +481,81 @@ const projects = {
       localized('Express endpoints with validation and rate limiting (20 requests per 15 minutes) for the contact and partner forms.', 'Express-эндпоинты с валидацией и rate limit (20 запросов за 15 минут) для форм заявки и партнёрства.', 'Express-ендпоінти з валідацією та rate limit (20 запитів за 15 хвилин) для форм заявки та партнерства.'),
       localized('Structured Telegram notifications for every submission, plus a token-protected endpoint to review stored requests.', 'Структурированные Telegram-уведомления по каждой заявке и защищённый токеном эндпоинт для просмотра сохранённых заявок.', 'Структуровані Telegram-сповіщення про кожну заявку та захищений токеном ендпоінт для перегляду збережених заявок.')
     ],
+    architecture: {
+      "intro": {
+        "en": "A React client and an Express API share a TypeScript repository. The API serves both enquiry forms and the content editor.",
+        "ru": "Клиент React и API Express находятся в одном TypeScript-репозитории. API принимает заявки и обслуживает редактор контента.",
+        "uk": "Клієнт React та API Express містяться в одному TypeScript-репозиторії. API приймає заявки й обслуговує редактор контенту."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Web client",
+            "ru": "Веб-клиент",
+            "uk": "Вебклієнт"
+          },
+          "body": {
+            "en": "React, Vite and Framer Motion handle pages and transitions. Typed content files provide Russian, English and Slovak copy.",
+            "ru": "React, Vite и Framer Motion отвечают за страницы и переходы. Типизированные файлы содержат тексты на русском, английском и словацком.",
+            "uk": "React, Vite та Framer Motion відповідають за сторінки й переходи. Типізовані файли містять тексти російською, англійською та словацькою."
+          }
+        },
+        {
+          "title": {
+            "en": "Express API",
+            "ru": "API Express",
+            "uk": "API Express"
+          },
+          "body": {
+            "en": "Routes handle contact and partner forms, public content and admin editing. Form endpoints validate required fields and limit repeated requests.",
+            "ru": "Маршруты обрабатывают формы контактов и партнёрства, публичный контент и редактирование. Формы проверяют обязательные поля и ограничивают частые запросы.",
+            "uk": "Маршрути обробляють контактні й партнерські форми, публічний контент і редагування. Форми перевіряють обов’язкові поля та обмежують часті запити."
+          }
+        },
+        {
+          "title": {
+            "en": "Storage",
+            "ru": "Хранение данных",
+            "uk": "Зберігання даних"
+          },
+          "body": {
+            "en": "SQLite stores services, formats, portfolio content and contact settings. The submission handler writes enquiries to a separate JSON file.",
+            "ru": "SQLite хранит услуги, форматы, портфолио и контактные настройки. Обработчик заявок записывает обращения в отдельный JSON-файл.",
+            "uk": "SQLite зберігає послуги, формати, портфоліо й контактні налаштування. Обробник заявок записує звернення в окремий JSON-файл."
+          }
+        },
+        {
+          "title": {
+            "en": "Telegram delivery",
+            "ru": "Доставка в Telegram",
+            "uk": "Доставка в Telegram"
+          },
+          "body": {
+            "en": "After saving a submission, the server sends a Telegram notification when configured. A notification failure is logged; the saved enquiry remains available.",
+            "ru": "После сохранения заявки сервер отправляет уведомление в Telegram при настроенной интеграции. Ошибка уведомления записывается в лог, заявка остаётся сохранённой.",
+            "uk": "Після збереження заявки сервер надсилає сповіщення в Telegram за налаштованої інтеграції. Помилка сповіщення потрапляє до журналу, заявка залишається збереженою."
+          }
+        },
+        {
+          "title": {
+            "en": "Content administration",
+            "ru": "Управление контентом",
+            "uk": "Керування контентом"
+          },
+          "body": {
+            "en": "Admin routes manage services, formats, images and contact details. The client uses the same public endpoints to display published content.",
+            "ru": "Административные маршруты управляют услугами, форматами, изображениями и контактами. Клиент получает опубликованный контент через публичные маршруты.",
+            "uk": "Адміністративні маршрути керують послугами, форматами, зображеннями й контактами. Клієнт отримує опублікований контент через публічні маршрути."
+          }
+        }
+      ],
+      "flow": {
+        "en": "A visitor submits a form. Express validates and saves the enquiry, then starts the Telegram notification. The response confirms the saved submission.",
+        "ru": "Посетитель отправляет форму. Express проверяет и сохраняет заявку, затем запускает уведомление в Telegram. Ответ подтверждает сохранение заявки.",
+        "uk": "Відвідувач надсилає форму. Express перевіряє та зберігає заявку, потім запускає сповіщення в Telegram. Відповідь підтверджує збереження заявки."
+      },
+      "source": "https://github.com/aferapokitaysky/sho-events/blob/094c9e9a0ef4c0ade1b068945381e64290f5df98/README.md"
+    },
     tech: ['TypeScript', 'React', 'Vite', 'Express', 'Tailwind CSS', 'Telegram API'],
     notes: [
       { label: 'CONTENT', title: localized('Text is separated from components', 'Тексты отделены от компонентов', 'Тексти відокремлені від компонентів'), body: localized('Each language has its own typed content file that implements one shared interface, so page components hold no translation conditions.', 'Для каждого языка есть отдельный типизированный файл, реализующий общий интерфейс, поэтому в компонентах страниц нет условий для переводов.', 'Для кожної мови є окремий типізований файл, що реалізує спільний інтерфейс, тому в компонентах сторінок немає умов для перекладів.') },
@@ -500,14 +575,88 @@ const projects = {
     built: [
       localized('Telegram-native onboarding via Telegraf, with client and manager roles split from the first session.', 'Онбординг прямо в Telegram через Telegraf с разделением ролей клиента и менеджера с первой сессии.', 'Онбординг прямо в Telegram через Telegraf з розділенням ролей клієнта та менеджера з першої сесії.'),
       localized('An order flow for ad creatives — brief, format and quantity — paid from the in-app balance before work starts.', 'Оформление заказа на креативы — бриф, формат и количество — с оплатой с баланса приложения до начала работы.', 'Оформлення замовлення на креативи — бриф, формат і кількість — з оплатою з балансу застосунку до початку роботи.'),
-      localized('A background ffmpeg pipeline that renders and packages the finished creatives, with live job status in the Mini App.', 'Фоновый пайплайн на ffmpeg, который собирает и упаковывает готовые креативы, со статусом задачи прямо в Mini App.', 'Фоновий пайплайн на ffmpeg, який збирає та пакує готові креативи, зі статусом задачі прямо в Mini App.'),
+      localized('Media uploads use ffmpeg to extract video posters and attempt web compression.', 'При загрузке медиа ffmpeg извлекает постеры видео и пытается сжать файлы для веба.', 'Під час завантаження медіа ffmpeg витягує постери відео й намагається стиснути файли для вебу.'),
       localized('A referral program with attributed sign-ups and balance payouts.', 'Реферальная программа с привязкой регистраций и выплатами на баланс.', 'Реферальна програма з прив’язкою реєстрацій і виплатами на баланс.'),
       localized('A separate manager view of the order queue, balances and uploaded media.', 'Отдельный интерфейс менеджера для очереди заказов, балансов и загруженных материалов.', 'Окремий інтерфейс менеджера для черги замовлень, балансів і завантажених матеріалів.')
     ],
+    architecture: {
+      "intro": {
+        "en": "Anonymous Creo combines a Telegram Mini App, a bot process and a modular Fastify API. PostgreSQL and Redis support the application; Nginx serves the web entry points.",
+        "ru": "Anonymous Creo объединяет Telegram Mini App, процесс бота и модульный API Fastify. PostgreSQL и Redis обслуживают приложение, Nginx принимает веб-запросы.",
+        "uk": "Anonymous Creo поєднує Telegram Mini App, процес бота й модульний API Fastify. PostgreSQL і Redis обслуговують застосунок, Nginx приймає вебзапити."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Mini App and bot",
+            "ru": "Mini App и бот",
+            "uk": "Mini App і бот"
+          },
+          "body": {
+            "en": "The web client runs inside Telegram. Telegraf handles bot interactions and opens the Mini App; Telegram session data identifies the customer.",
+            "ru": "Веб-клиент работает внутри Telegram. Telegraf обрабатывает сообщения бота и открывает Mini App, данные сессии Telegram определяют клиента.",
+            "uk": "Вебклієнт працює в Telegram. Telegraf обробляє взаємодії бота й відкриває Mini App, дані сесії Telegram визначають клієнта."
+          }
+        },
+        {
+          "title": {
+            "en": "Fastify modules",
+            "ru": "Модули Fastify",
+            "uk": "Модулі Fastify"
+          },
+          "body": {
+            "en": "The API separates orders, balances, payments, support, referrals and admin operations into modules. Shared plugins handle authentication and errors.",
+            "ru": "API разделяет заказы, балансы, платежи, поддержку, рефералов и админку на модули. Общие плагины обрабатывают авторизацию и ошибки.",
+            "uk": "API розділяє замовлення, баланси, платежі, підтримку, рефералів і адмінку на модулі. Спільні плагіни обробляють авторизацію та помилки."
+          }
+        },
+        {
+          "title": {
+            "en": "Data layer",
+            "ru": "Слой данных",
+            "uk": "Шар даних"
+          },
+          "body": {
+            "en": "Prisma maps PostgreSQL records for users, orders, balance transactions and support messages. Redis provides caching and distributes chat update signals.",
+            "ru": "Prisma связывает PostgreSQL с записями пользователей, заказов, операций баланса и сообщений поддержки. Redis хранит кеш и распространяет сигналы об обновлении чатов.",
+            "uk": "Prisma пов’язує PostgreSQL із записами користувачів, замовлень, операцій балансу й повідомлень підтримки. Redis зберігає кеш і поширює сигнали про оновлення чатів."
+          }
+        },
+        {
+          "title": {
+            "en": "Live conversations",
+            "ru": "Чаты в реальном времени",
+            "uk": "Чати в реальному часі"
+          },
+          "body": {
+            "en": "Server-sent events notify open clients about chat changes. Clients fetch the updated messages through the authenticated API.",
+            "ru": "Server-sent events уведомляют открытые клиенты об изменениях чата. Клиенты получают новые сообщения через авторизованный API.",
+            "uk": "Server-sent events сповіщають відкриті клієнти про зміни чату. Клієнти отримують нові повідомлення через авторизований API."
+          }
+        },
+        {
+          "title": {
+            "en": "Media and deployment",
+            "ru": "Медиа и развёртывание",
+            "uk": "Медіа й розгортання"
+          },
+          "body": {
+            "en": "Uploads use ffmpeg for video posters and best-effort web compression. Docker Compose runs the API, bot, PostgreSQL, Redis and Nginx.",
+            "ru": "При загрузке ffmpeg создаёт постеры видео и пытается сжать файлы для веба. Docker Compose запускает API, бот, PostgreSQL, Redis и Nginx.",
+            "uk": "Під час завантаження ffmpeg створює постери відео й намагається стиснути файли для вебу. Docker Compose запускає API, бот, PostgreSQL, Redis і Nginx."
+          }
+        }
+      ],
+      "flow": {
+        "en": "The customer opens the Mini App and submits an order. The API stores it in PostgreSQL, updates the balance as applicable and notifies the team through Telegram.",
+        "ru": "Клиент открывает Mini App и отправляет заказ. API сохраняет его в PostgreSQL, при необходимости обновляет баланс и уведомляет команду через Telegram.",
+        "uk": "Клієнт відкриває Mini App і надсилає замовлення. API зберігає його в PostgreSQL, за потреби оновлює баланс і сповіщає команду через Telegram."
+      }
+    },
     tech: ['TypeScript', 'Fastify', 'PostgreSQL', 'Prisma', 'Redis', 'Telegram API', 'ffmpeg', 'Docker'],
     notes: [
       { label: 'ACCESS', title: localized('Telegram is the entry point', 'Telegram — точка входа', 'Telegram — точка входу'), body: localized('The Mini App uses Telegram identity via Telegraf for the first session and maps it to internal roles and permissions.', 'Mini App использует Telegram-профиль через Telegraf при первом входе и связывает его с внутренними ролями и правами.', 'Mini App використовує Telegram-профіль через Telegraf при першому вході та пов’язує його з внутрішніми ролями й правами.') },
-      { label: 'JOBS', title: localized('Media work does not block requests', 'Медиа не блокирует запросы', 'Медіа не блокує запити'), body: localized('Long media operations run in the background while the API returns a job state to the interface.', 'Долгие операции с файлами выполняются в фоне, а API возвращает интерфейсу состояние задачи.', 'Довгі операції з файлами виконуються у фоні, а API повертає інтерфейсу стан задачі.') },
+      { label: 'MEDIA', title: localized('Video previews use ffmpeg', 'Превью видео создаются через ffmpeg', 'Прев’ю відео створюються через ffmpeg'), body: localized('The upload handler extracts a poster and attempts web compression. If compression fails or times out, the original file is retained.', 'При загрузке обработчик извлекает постер и пытается сжать видео для веба. При ошибке или тайм-ауте остаётся исходный файл.', 'Під час завантаження обробник витягує постер і намагається стиснути відео для вебу. У разі помилки чи тайм-ауту залишається вихідний файл.') },
       { label: 'PRODUCT', title: localized('The bot itself is public', 'Сам бот публичный', 'Сам бот публічний'), body: localized('Anonymous Creo runs live as @anoncreo_bot on Telegram — the source and admin screens stay private, but the ordering flow described here is exactly what real users go through.', 'Anonymous Creo работает как @anoncreo_bot в Telegram — исходный код и экраны админки закрыты, а описанный здесь процесс заказа — именно то, через что проходят реальные пользователи.', 'Anonymous Creo працює як @anoncreo_bot у Telegram — вихідний код і екрани адмінки закриті, а описаний тут процес замовлення — саме те, через що проходять реальні користувачі.') }
     ]
   },
@@ -527,6 +676,81 @@ const projects = {
       localized('Express middleware that rewrites Open Graph, Twitter and language meta tags per locale before HTML is sent, so Telegram, Discord and Facebook previews and Google/Yandex indexing stay correct.', 'Express-мидлвар, который подменяет Open Graph, Twitter и языковые метатеги под локаль до отдачи HTML — превью в Telegram, Discord и Facebook и индексация в Google/Яндекс остаются корректными.', 'Express-мідлвар, який підміняє Open Graph, Twitter і мовні метатеги під локаль до відправки HTML — прев’ю в Telegram, Discord і Facebook та індексація в Google/Яндекс залишаються коректними.'),
       localized('JWT + bcrypt admin auth over httpOnly cookies, with PostgreSQL storage that falls back to an in-memory store when the database is unreachable.', 'JWT + bcrypt аутентификация админки через httpOnly cookies и хранение в PostgreSQL с автоматическим переходом на in-memory режим, если база недоступна.', 'JWT + bcrypt автентифікація адмінки через httpOnly cookies і зберігання в PostgreSQL з автоматичним переходом на in-memory режим, якщо база недоступна.')
     ],
+    architecture: {
+      "intro": {
+        "en": "A single Express application serves the public site, admin pages and API. PostgreSQL stores offers and admin accounts.",
+        "ru": "Одно приложение Express обслуживает сайт, админку и API. PostgreSQL хранит предложения и учётные записи администратора.",
+        "uk": "Один застосунок Express обслуговує сайт, адмінку й API. PostgreSQL зберігає пропозиції та облікові записи адміністратора."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Public site",
+            "ru": "Публичный сайт",
+            "uk": "Публічний сайт"
+          },
+          "body": {
+            "en": "HTML, CSS and JavaScript render the bilingual landing and offer cards. The client switches between Russian and English.",
+            "ru": "HTML, CSS и JavaScript показывают двуязычный лендинг и карточки предложений. Клиент переключает русский и английский.",
+            "uk": "HTML, CSS і JavaScript показують двомовний лендинг і картки пропозицій. Клієнт перемикає російську й англійську."
+          }
+        },
+        {
+          "title": {
+            "en": "Admin API",
+            "ru": "API админки",
+            "uk": "API адмінки"
+          },
+          "body": {
+            "en": "Express routes manage offers and authentication. JWT sessions in httpOnly cookies and bcrypt password hashes protect admin actions.",
+            "ru": "Маршруты Express управляют предложениями и входом. JWT-сессии в httpOnly cookies и хеши bcrypt защищают действия администратора.",
+            "uk": "Маршрути Express керують пропозиціями та входом. JWT-сесії в httpOnly cookies і хеші bcrypt захищають дії адміністратора."
+          }
+        },
+        {
+          "title": {
+            "en": "Database",
+            "ru": "База данных",
+            "uk": "База даних"
+          },
+          "body": {
+            "en": "The pg connection pool reads and writes PostgreSQL. If the database is unavailable at startup, the server can use an in-memory store; those changes are temporary.",
+            "ru": "Пул pg читает и записывает PostgreSQL. При недоступности базы на старте сервер может использовать память процесса, где изменения временные.",
+            "uk": "Пул pg читає та записує PostgreSQL. Якщо база недоступна під час запуску, сервер може використовувати пам’ять процесу, де зміни тимчасові."
+          }
+        },
+        {
+          "title": {
+            "en": "Localized metadata",
+            "ru": "Метаданные языков",
+            "uk": "Метадані мов"
+          },
+          "body": {
+            "en": "Express serves localized HTML for /en, replacing title, description and social metadata before sending the page to crawlers.",
+            "ru": "Express отдаёт HTML для /en с переведёнными заголовком, описанием и социальными метатегами до отправки страницы роботам.",
+            "uk": "Express віддає HTML для /en із перекладеними заголовком, описом і соціальними метатегами до надсилання сторінки роботам."
+          }
+        },
+        {
+          "title": {
+            "en": "Deployment",
+            "ru": "Развёртывание",
+            "uk": "Розгортання"
+          },
+          "body": {
+            "en": "Docker Compose runs the application and PostgreSQL. The repository includes an Nginx reverse-proxy configuration.",
+            "ru": "Docker Compose запускает приложение и PostgreSQL. В репозитории есть конфигурация обратного прокси Nginx.",
+            "uk": "Docker Compose запускає застосунок і PostgreSQL. У репозиторії є конфігурація зворотного проксі Nginx."
+          }
+        }
+      ],
+      "flow": {
+        "en": "An editor changes an offer in the admin preview and saves through the API. The public page reads the updated offer from the active store.",
+        "ru": "Редактор меняет предложение в предпросмотре и сохраняет его через API. Публичная страница читает обновлённое предложение из хранилища.",
+        "uk": "Редактор змінює пропозицію в попередньому перегляді та зберігає її через API. Публічна сторінка читає оновлену пропозицію зі сховища."
+      },
+      "source": "https://github.com/aferapokitaysky/slate-capital-site/blob/3a8848a3a6278b9b6b35e06d00d906daaff40fab/README.md"
+    },
     tech: ['JavaScript', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'Nginx'],
     notes: [
       { label: 'EDITOR', title: localized('Preview matches the public card 1:1', 'Превью совпадает с карточкой 1-в-1', 'Прев’ю збігається з карткою 1-в-1'), body: localized('The split-screen editor renders the same card component the site uses and lets the owner switch preview language before saving.', 'Редактор со сплит-экраном использует тот же компонент карточки, что и сайт, и позволяет переключить язык превью до сохранения.', 'Редактор зі спліт-екраном використовує той самий компонент картки, що і сайт, і дозволяє перемкнути мову прев’ю до збереження.') },
@@ -550,6 +774,81 @@ const projects = {
       localized('A terminal UI mode (--cli) that drives playback, search and library navigation entirely from the command line.', 'Терминальный режим (--cli), из которого можно полностью управлять воспроизведением, поиском и библиотекой.', 'Терміналний режим (--cli), з якого можна повністю керувати відтворенням, пошуком і бібліотекою.'),
       localized('An experimental Tauri and Svelte Windows shell that mirrors the interface; playback and visualizer data are still simulated.', 'Экспериментальная Windows-оболочка на Tauri и Svelte, повторяющая интерфейс; воспроизведение и данные визуализатора пока симулируются.', 'Експериментальна Windows-оболонка на Tauri і Svelte, що повторює інтерфейс; відтворення та дані візуалізатора поки що симулюються.')
     ],
+    architecture: {
+      "intro": {
+        "en": "The macOS application uses a Swift view model for playback and library state. A separate Windows prototype uses Tauri and Svelte.",
+        "ru": "В macOS-приложении состояние плеера и библиотеки хранит Swift view model. Отдельный прототип Windows использует Tauri и Svelte.",
+        "uk": "У macOS-застосунку стан плеєра й бібліотеки зберігає Swift view model. Окремий прототип Windows використовує Tauri та Svelte."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Native interface",
+            "ru": "Нативный интерфейс",
+            "uk": "Нативний інтерфейс"
+          },
+          "body": {
+            "en": "SwiftUI renders the library and player controls. AppKit manages desktop windows and the compact notch player.",
+            "ru": "SwiftUI отображает библиотеку и управление плеером. AppKit управляет окнами и компактным плеером у выреза экрана.",
+            "uk": "SwiftUI відображає бібліотеку й керування плеєром. AppKit керує вікнами та компактним плеєром біля вирізу екрана."
+          }
+        },
+        {
+          "title": {
+            "en": "Playback state",
+            "ru": "Состояние воспроизведения",
+            "uk": "Стан відтворення"
+          },
+          "body": {
+            "en": "PlayerViewModel coordinates AVPlayer, the current track, seek, repeat and shuffle. A time observer updates playback progress.",
+            "ru": "PlayerViewModel координирует AVPlayer, текущий трек, перемотку, повтор и перемешивание. Наблюдатель времени обновляет прогресс.",
+            "uk": "PlayerViewModel координує AVPlayer, поточний трек, перемотування, повтор і перемішування. Спостерігач часу оновлює прогрес."
+          }
+        },
+        {
+          "title": {
+            "en": "Library and accounts",
+            "ru": "Библиотека и аккаунты",
+            "uk": "Бібліотека й облікові записи"
+          },
+          "body": {
+            "en": "Local library data is persisted by the app. Spotify and SoundCloud login flows store session credentials in macOS Keychain.",
+            "ru": "Приложение сохраняет локальную библиотеку. Вход в Spotify и SoundCloud сохраняет данные сессии в macOS Keychain.",
+            "uk": "Застосунок зберігає локальну бібліотеку. Вхід у Spotify та SoundCloud зберігає дані сесії в macOS Keychain."
+          }
+        },
+        {
+          "title": {
+            "en": "Terminal and build",
+            "ru": "Терминал и сборка",
+            "uk": "Термінал і збірка"
+          },
+          "body": {
+            "en": "The --cli entry point exposes playback and library controls in a terminal. build.sh compiles Swift sources with swiftc.",
+            "ru": "Режим --cli открывает управление плеером и библиотекой в терминале. build.sh компилирует Swift-код через swiftc.",
+            "uk": "Режим --cli відкриває керування плеєром і бібліотекою в терміналі. build.sh компілює Swift-код через swiftc."
+          }
+        },
+        {
+          "title": {
+            "en": "Windows prototype",
+            "ru": "Прототип Windows",
+            "uk": "Прототип Windows"
+          },
+          "body": {
+            "en": "Svelte communicates with a Rust/Tauri shell through commands. Playback and frequency data are simulated in this prototype.",
+            "ru": "Svelte общается с оболочкой Rust/Tauri через команды. Воспроизведение и частоты в этом прототипе имитируются.",
+            "uk": "Svelte спілкується з оболонкою Rust/Tauri через команди. Відтворення й частоти в цьому прототипі імітуються."
+          }
+        }
+      ],
+      "flow": {
+        "en": "A play action reaches PlayerViewModel, which loads an AVPlayer item. Progress updates flow back to the main and mini-player views.",
+        "ru": "Команда воспроизведения поступает в PlayerViewModel, который загружает элемент AVPlayer. Прогресс возвращается в основной и компактный интерфейсы.",
+        "uk": "Команда відтворення надходить до PlayerViewModel, який завантажує елемент AVPlayer. Прогрес повертається в основний і компактний інтерфейси."
+      },
+      "source": "https://github.com/aferapokitaysky/music-player/blob/7c44fe40eef4348fa0273199e540fc2958f86ba5/README.md"
+    },
     tech: ['Swift', 'AppKit', 'Tauri', 'Svelte', 'TypeScript'],
     notes: [
       { label: 'MACOS', title: localized('Native where system behavior matters', 'Нативно там, где важно поведение системы', 'Нативно там, де важлива поведінка системи'), body: localized('Window materials, media keys, Keychain, the notch mini-player and the terminal UI all use platform APIs instead of a web wrapper.', 'Материалы окон, медиаклавиши, Keychain, мини-плеер под вырезом и терминальный режим используют системные API, а не web-обёртку.', 'Матеріали вікон, медіаклавіші, Keychain, міні-плеєр під вирізом і терміналний режим використовують системні API, а не web-обгортку.') },
@@ -573,6 +872,81 @@ const projects = {
       localized('A local HTTP(S) proxy shows request and response details, supports replay and exports HAR. HTTPS inspection requires the user to install Loupe’s local certificate and route their own traffic through the proxy.', 'Локальный HTTP(S)-прокси показывает запросы и ответы, умеет повторять запросы и экспортировать HAR. Для анализа HTTPS пользователь сам устанавливает локальный сертификат Loupe и направляет через прокси собственный трафик.', 'Локальний HTTP(S)-проксі показує запити й відповіді, уміє повторювати запити та експортувати HAR. Для аналізу HTTPS користувач сам встановлює локальний сертифікат Loupe і скеровує через проксі власний трафік.'),
       localized('Named sessions keep packet captures as standard PCAP files and proxy requests with their bodies, so the capture can also be opened in Wireshark or tcpdump.', 'Именованные сессии сохраняют захват в обычном PCAP и запросы прокси с телами. PCAP можно открыть в Wireshark или tcpdump.', 'Іменовані сесії зберігають захоплення у звичайному PCAP і запити проксі з тілами. PCAP можна відкрити у Wireshark або tcpdump.')
     ],
+    architecture: {
+      "intro": {
+        "en": "Loupe is a Windows desktop application with a native capture engine, managed analysis libraries and a separate HTTP proxy module.",
+        "ru": "Loupe — настольное приложение Windows с нативным захватом, управляемыми библиотеками анализа и отдельным модулем HTTP-прокси.",
+        "uk": "Loupe — настільний застосунок Windows із нативним захопленням, керованими бібліотеками аналізу й окремим модулем HTTP-проксі."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Native capture",
+            "ru": "Нативный захват",
+            "uk": "Нативне захоплення"
+          },
+          "body": {
+            "en": "C++ wraps Npcap capture and BPF filtering behind a C ABI. Loupe.Capture connects it to C# and maps Windows sockets to processes.",
+            "ru": "C++ оборачивает захват Npcap и фильтры BPF в C ABI. Loupe.Capture связывает его с C# и сопоставляет сокеты Windows с процессами.",
+            "uk": "C++ обгортає захоплення Npcap і фільтри BPF у C ABI. Loupe.Capture пов’язує його з C# і зіставляє сокети Windows із процесами."
+          }
+        },
+        {
+          "title": {
+            "en": "Packet analysis",
+            "ru": "Анализ пакетов",
+            "uk": "Аналіз пакетів"
+          },
+          "body": {
+            "en": "Loupe.Core parses protocol fields, reconstructs TCP streams and learns host names from observed DNS, TLS and HTTP data.",
+            "ru": "Loupe.Core разбирает поля протоколов, собирает TCP-потоки и извлекает имена хостов из наблюдаемых DNS, TLS и HTTP.",
+            "uk": "Loupe.Core розбирає поля протоколів, збирає TCP-потоки й дістає імена хостів зі спостережуваних DNS, TLS та HTTP."
+          }
+        },
+        {
+          "title": {
+            "en": "HTTP proxy",
+            "ru": "HTTP-прокси",
+            "uk": "HTTP-проксі"
+          },
+          "body": {
+            "en": "Loupe.Proxy handles explicitly routed HTTP(S) traffic, local certificates and request replay. HTTPS inspection requires installing the local CA and configuring routing.",
+            "ru": "Loupe.Proxy обрабатывает явно направленный HTTP(S)-трафик, локальные сертификаты и повтор запросов. Для анализа HTTPS нужно установить локальный CA и настроить маршрутизацию.",
+            "uk": "Loupe.Proxy обробляє явно спрямований HTTP(S)-трафік, локальні сертифікати й повтор запитів. Для аналізу HTTPS треба встановити локальний CA та налаштувати маршрутизацію."
+          }
+        },
+        {
+          "title": {
+            "en": "Desktop UI",
+            "ru": "Интерфейс",
+            "uk": "Інтерфейс"
+          },
+          "body": {
+            "en": "WPF views bind to C# view models for packet lists, host groups, proxy requests and saved sessions.",
+            "ru": "Представления WPF связаны с C# view models для списков пакетов, групп хостов, прокси-запросов и сессий.",
+            "uk": "Представлення WPF пов’язані з C# view models для списків пакетів, груп хостів, проксі-запитів і сесій."
+          }
+        },
+        {
+          "title": {
+            "en": "Portable sessions",
+            "ru": "Переносимые сессии",
+            "uk": "Переносні сесії"
+          },
+          "body": {
+            "en": "Capture files use classic PCAP. Proxy sessions can export HTTP exchanges to HAR for other debugging tools.",
+            "ru": "Захват сохраняется в классическом PCAP. Сессии прокси экспортируют HTTP-обмены в HAR для других инструментов отладки.",
+            "uk": "Захоплення зберігається у класичному PCAP. Сесії проксі експортують HTTP-обміни в HAR для інших інструментів налагодження."
+          }
+        }
+      ],
+      "flow": {
+        "en": "Npcap delivers frames to the capture layer. Core parses and groups them, then the WPF interface displays packet and host rows.",
+        "ru": "Npcap передаёт кадры слою захвата. Core разбирает и группирует их, затем WPF показывает пакеты и хосты.",
+        "uk": "Npcap передає кадри шару захоплення. Core розбирає та групує їх, потім WPF показує пакети й хости."
+      },
+      "source": "https://github.com/aferapokitaysky/Loupe/blob/7b7a27eebf0ae3d8474935785338c4f1c5eac256/README.md"
+    },
     tech: ['C#', '.NET 8', 'C++', 'WPF', 'Npcap'],
     notes: [
       { label: 'CAPTURE', title: localized('Names come from the capture itself', 'Домен определяется по самому трафику', 'Домен визначається із самого трафіку'), body: localized('Loupe reads DNS answers, TLS SNI and HTTP Host fields. It does not issue a reverse lookup for every address, which could expose the capture to an external resolver.', 'Loupe использует DNS-ответы, TLS SNI и HTTP Host. Обратные запросы для каждого адреса не выполняются: они могли бы раскрыть данные захвата внешнему DNS-серверу.', 'Loupe використовує DNS-відповіді, TLS SNI та HTTP Host. Зворотні запити для кожної адреси не виконуються: вони могли б розкрити дані захоплення зовнішньому DNS-серверу.') },
@@ -596,6 +970,81 @@ const projects = {
       localized('A delivery flow that distinguishes server acceptance, receipt by the device and playback acknowledgement.', 'Статусы отдельно показывают принятие команды сервером, получение устройством и подтверждение воспроизведения.', 'Статуси окремо показують прийняття команди сервером, отримання пристроєм і підтвердження відтворення.'),
       localized('PostgreSQL for shared system data, plus an audit log for operator and device activity.', 'PostgreSQL для общих данных системы и журнал действий операторов и устройств.', 'PostgreSQL для спільних даних системи та журнал дій операторів і пристроїв.')
     ],
+    architecture: {
+      "intro": {
+        "en": "Watcher runs centrally while Windows Edge Agents operate beside the audio equipment. The operator PWA communicates with Watcher over HTTPS.",
+        "ru": "Watcher работает централизованно, Windows Edge Agent — рядом с аудиооборудованием. Операторская PWA обращается к Watcher по HTTPS.",
+        "uk": "Watcher працює централізовано, Windows Edge Agent — біля аудіообладнання. Операторська PWA звертається до Watcher через HTTPS."
+      },
+      "cards": [
+        {
+          "title": {
+            "en": "Watcher API",
+            "ru": "API Watcher",
+            "uk": "API Watcher"
+          },
+          "body": {
+            "en": "ASP.NET Core handles sessions, roles, locations, scenarios and commands. Domain rules and PostgreSQL infrastructure live in separate .NET projects.",
+            "ru": "ASP.NET Core управляет сессиями, ролями, корпусами, сценариями и командами. Доменные правила и инфраструктура PostgreSQL вынесены в отдельные .NET-проекты.",
+            "uk": "ASP.NET Core керує сесіями, ролями, корпусами, сценаріями й командами. Доменні правила та інфраструктуру PostgreSQL винесено в окремі .NET-проєкти."
+          }
+        },
+        {
+          "title": {
+            "en": "Operator PWA",
+            "ru": "Пульт оператора",
+            "uk": "Пульт оператора"
+          },
+          "body": {
+            "en": "React and TypeScript display permitted scenarios and delivery history. The server checks permissions for each operation.",
+            "ru": "React и TypeScript показывают разрешённые сценарии и историю доставки. Сервер проверяет права на каждую операцию.",
+            "uk": "React і TypeScript показують дозволені сценарії та історію доставки. Сервер перевіряє права на кожну операцію."
+          }
+        },
+        {
+          "title": {
+            "en": "Edge Agent",
+            "ru": "Edge Agent",
+            "uk": "Edge Agent"
+          },
+          "body": {
+            "en": "A Windows service receives commands over an authenticated connection and records local state in SQLite. Playback and receipt are reported separately.",
+            "ru": "Windows-служба получает команды по аутентифицированному соединению и хранит локальное состояние в SQLite. Получение и воспроизведение подтверждаются отдельно.",
+            "uk": "Windows-служба отримує команди через автентифіковане з’єднання й зберігає локальний стан у SQLite. Отримання та відтворення підтверджуються окремо."
+          }
+        },
+        {
+          "title": {
+            "en": "Delivery and audit",
+            "ru": "Доставка и аудит",
+            "uk": "Доставка й аудит"
+          },
+          "body": {
+            "en": "PostgreSQL stores commands, target deliveries and audit events. A background worker materializes deliveries from the outbox and another sends due commands to connected nodes.",
+            "ru": "PostgreSQL хранит команды, доставки по узлам и аудит. Фоновый обработчик создаёт записи доставки из outbox, другой отправляет готовые команды подключённым узлам.",
+            "uk": "PostgreSQL зберігає команди, доставки за вузлами й аудит. Фоновий обробник створює записи доставки з outbox, інший надсилає готові команди підключеним вузлам."
+          }
+        },
+        {
+          "title": {
+            "en": "Connection and limits",
+            "ru": "Соединение и ограничения",
+            "uk": "З’єднання й обмеження"
+          },
+          "body": {
+            "en": "Nodes use WSS and HTTPS with mTLS. Automatic dispatch is disabled by default; the documentation records remaining device onboarding and audio hardware checks.",
+            "ru": "Узлы используют WSS и HTTPS с mTLS. Автоматическая отправка по умолчанию выключена; документация отмечает оставшиеся задачи подключения устройств и проверки аудиооборудования.",
+            "uk": "Вузли використовують WSS і HTTPS з mTLS. Автоматичне надсилання типово вимкнене, документація фіксує решту завдань підключення пристроїв і перевірки аудіообладнання."
+          }
+        }
+      ],
+      "flow": {
+        "en": "Watcher records an approved command and its outbox entry. Delivery workers send it to the target node, which reports receipt and playback as separate events.",
+        "ru": "Watcher записывает разрешённую команду и outbox. Обработчики доставки отправляют её целевому узлу, который отдельно сообщает о получении и воспроизведении.",
+        "uk": "Watcher записує дозволену команду й outbox. Обробники доставки надсилають її цільовому вузлу, який окремо повідомляє про отримання та відтворення."
+      },
+      "source": "https://github.com/aferapokitaysky/kpk-alert/blob/950e4a2caf3f826f5f78b1d6f76f1193ce497514/docs/architecture.md"
+    },
     tech: ['C#', 'ASP.NET Core', 'React', 'TypeScript', 'PostgreSQL', 'SQLite', 'Docker', 'Google OAuth'],
     notes: [
       { label: localized('DELIVERY', 'ДОСТАВКА', 'ДОСТАВКА'), title: localized('A sent command is not a played announcement', 'Отправленная команда — ещё не объявление', 'Надіслана команда — це ще не оголошення'), body: localized('The operator sees separate server, device and playback states. If the audio node does not acknowledge playback, the command remains unconfirmed.', 'Пульт отдельно показывает статус сервера, устройства и воспроизведения. Без подтверждения аудиоузла команда остаётся неподтверждённой.', 'Пульт окремо показує статус сервера, пристрою та відтворення. Без підтвердження аудіовузла команда залишається непідтвердженою.') },
@@ -729,7 +1178,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (architecture) {
       byId('architecture-intro').textContent = pick(architecture.intro);
       byId('architecture-flow').textContent = pick(architecture.flow);
-      byId('architecture-source').href = architecture.source;
+      const source = byId('architecture-source');
+      source.hidden = !architecture.source;
+      if (architecture.source) source.href = architecture.source;
       const grid = byId('architecture-grid');
       grid.replaceChildren();
       architecture.cards.forEach((component) => {

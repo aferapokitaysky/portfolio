@@ -703,6 +703,9 @@ main,
   margin-left: auto;
   margin-right: auto;
 }
+.architecture-source[hidden] {
+  display: none;
+}
 .architecture-intro {
   max-width: 900px;
   margin: 0 0 30px;

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/preview-case.css?v=28">
+  <link rel="stylesheet" href="css/preview-case.css?v=29">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 </head>
 <body data-project="kpk-alert">
@@ -73,15 +73,21 @@
       </div>
     </section>
 
-    <section class="case-section case-architecture" id="case-architecture" hidden>
-      <div class="case-section-label"><span data-copy="architecture">Architecture</span><i></i></div>
-      <p class="architecture-intro" id="architecture-intro"></p>
-      <div class="architecture-grid" id="architecture-grid"></div>
-      <div class="architecture-flow">
-        <h3 data-copy="dataFlow">Data flow</h3>
-        <p id="architecture-flow"></p>
+    <section class="case-section case-architecture" id="case-architecture">
+      <div class="case-section-label"><span data-copy="architecture">System architecture</span><i></i></div>
+      <p class="architecture-intro" id="architecture-intro">Watcher runs centrally while Windows Edge Agents operate beside the audio equipment. The operator PWA communicates with Watcher over HTTPS.</p>
+      <div class="architecture-grid" id="architecture-grid">
+        <article><h3>Watcher API</h3><p>ASP.NET Core handles sessions, roles, locations, scenarios and commands. Domain rules and PostgreSQL infrastructure live in separate .NET projects.</p></article>
+        <article><h3>Operator PWA</h3><p>React and TypeScript display permitted scenarios and delivery history. The server checks permissions for each operation.</p></article>
+        <article><h3>Edge Agent</h3><p>A Windows service receives commands over an authenticated connection and records local state in SQLite. Playback and receipt are reported separately.</p></article>
+        <article><h3>Delivery and audit</h3><p>PostgreSQL stores commands, target deliveries and audit events. A background worker materializes deliveries from the outbox and another sends due commands to connected nodes.</p></article>
+        <article><h3>Connection and limits</h3><p>Nodes use WSS and HTTPS with mTLS. Automatic dispatch is disabled by default; the documentation records remaining device onboarding and audio hardware checks.</p></article>
       </div>
-      <a class="architecture-source" id="architecture-source" href="#" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
+      <div class="architecture-flow">
+        <h3 data-copy="dataFlow">How data moves</h3>
+        <p id="architecture-flow">Watcher records an approved command and its outbox entry. Delivery workers send it to the target node, which reports receipt and playback as separate events.</p>
+      </div>
+      <a class="architecture-source" id="architecture-source" href="https://github.com/aferapokitaysky/kpk-alert/blob/950e4a2caf3f826f5f78b1d6f76f1193ce497514/docs/architecture.md" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
     </section>
 
     <section class="case-section case-technology">
@@ -109,7 +115,7 @@
   </main>
 
   <footer class="case-footer"><span>© <span id="case-year-current"></span> ptrkxlord</span><a href="index.html#contact" data-copy="contact" data-cursor="Contact">Contact</a></footer>
-  <script src="js/project.js?v=1.4.1"></script>
+  <script src="js/project.js?v=1.4.2"></script>
   <script src="js/cursor.js?v=2"></script>
   <script src="js/gestalt-init.js?v=8"></script>
 </body>

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/preview-case.css?v=28">
+  <link rel="stylesheet" href="css/preview-case.css?v=29">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 </head>
 <body data-project="sho-events">
@@ -73,15 +73,21 @@
       </div>
     </section>
 
-    <section class="case-section case-architecture" id="case-architecture" hidden>
-      <div class="case-section-label"><span data-copy="architecture">Architecture</span><i></i></div>
-      <p class="architecture-intro" id="architecture-intro"></p>
-      <div class="architecture-grid" id="architecture-grid"></div>
-      <div class="architecture-flow">
-        <h3 data-copy="dataFlow">Data flow</h3>
-        <p id="architecture-flow"></p>
+    <section class="case-section case-architecture" id="case-architecture">
+      <div class="case-section-label"><span data-copy="architecture">System architecture</span><i></i></div>
+      <p class="architecture-intro" id="architecture-intro">A React client and an Express API share a TypeScript repository. The API serves both enquiry forms and the content editor.</p>
+      <div class="architecture-grid" id="architecture-grid">
+        <article><h3>Web client</h3><p>React, Vite and Framer Motion handle pages and transitions. Typed content files provide Russian, English and Slovak copy.</p></article>
+        <article><h3>Express API</h3><p>Routes handle contact and partner forms, public content and admin editing. Form endpoints validate required fields and limit repeated requests.</p></article>
+        <article><h3>Storage</h3><p>SQLite stores services, formats, portfolio content and contact settings. The submission handler writes enquiries to a separate JSON file.</p></article>
+        <article><h3>Telegram delivery</h3><p>After saving a submission, the server sends a Telegram notification when configured. A notification failure is logged; the saved enquiry remains available.</p></article>
+        <article><h3>Content administration</h3><p>Admin routes manage services, formats, images and contact details. The client uses the same public endpoints to display published content.</p></article>
       </div>
-      <a class="architecture-source" id="architecture-source" href="#" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
+      <div class="architecture-flow">
+        <h3 data-copy="dataFlow">How data moves</h3>
+        <p id="architecture-flow">A visitor submits a form. Express validates and saves the enquiry, then starts the Telegram notification. The response confirms the saved submission.</p>
+      </div>
+      <a class="architecture-source" id="architecture-source" href="https://github.com/aferapokitaysky/sho-events/blob/094c9e9a0ef4c0ade1b068945381e64290f5df98/README.md" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
     </section>
 
     <section class="case-section case-technology">
@@ -109,7 +115,7 @@
   </main>
 
   <footer class="case-footer"><span>© <span id="case-year-current"></span> ptrkxlord</span><a href="index.html#contact" data-copy="contact" data-cursor="Contact">Contact</a></footer>
-  <script src="js/project.js?v=1.4.1"></script>
+  <script src="js/project.js?v=1.4.2"></script>
   <script src="js/cursor.js?v=2"></script>
   <script src="js/gestalt-init.js?v=8"></script>
 </body>

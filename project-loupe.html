@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/preview-case.css?v=28">
+  <link rel="stylesheet" href="css/preview-case.css?v=29">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 </head>
 <body data-project="loupe">
@@ -73,15 +73,21 @@
       </div>
     </section>
 
-    <section class="case-section case-architecture" id="case-architecture" hidden>
-      <div class="case-section-label"><span data-copy="architecture">Architecture</span><i></i></div>
-      <p class="architecture-intro" id="architecture-intro"></p>
-      <div class="architecture-grid" id="architecture-grid"></div>
-      <div class="architecture-flow">
-        <h3 data-copy="dataFlow">Data flow</h3>
-        <p id="architecture-flow"></p>
+    <section class="case-section case-architecture" id="case-architecture">
+      <div class="case-section-label"><span data-copy="architecture">System architecture</span><i></i></div>
+      <p class="architecture-intro" id="architecture-intro">Loupe is a Windows desktop application with a native capture engine, managed analysis libraries and a separate HTTP proxy module.</p>
+      <div class="architecture-grid" id="architecture-grid">
+        <article><h3>Native capture</h3><p>C++ wraps Npcap capture and BPF filtering behind a C ABI. Loupe.Capture connects it to C# and maps Windows sockets to processes.</p></article>
+        <article><h3>Packet analysis</h3><p>Loupe.Core parses protocol fields, reconstructs TCP streams and learns host names from observed DNS, TLS and HTTP data.</p></article>
+        <article><h3>HTTP proxy</h3><p>Loupe.Proxy handles explicitly routed HTTP(S) traffic, local certificates and request replay. HTTPS inspection requires installing the local CA and configuring routing.</p></article>
+        <article><h3>Desktop UI</h3><p>WPF views bind to C# view models for packet lists, host groups, proxy requests and saved sessions.</p></article>
+        <article><h3>Portable sessions</h3><p>Capture files use classic PCAP. Proxy sessions can export HTTP exchanges to HAR for other debugging tools.</p></article>
       </div>
-      <a class="architecture-source" id="architecture-source" href="#" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
+      <div class="architecture-flow">
+        <h3 data-copy="dataFlow">How data moves</h3>
+        <p id="architecture-flow">Npcap delivers frames to the capture layer. Core parses and groups them, then the WPF interface displays packet and host rows.</p>
+      </div>
+      <a class="architecture-source" id="architecture-source" href="https://github.com/aferapokitaysky/Loupe/blob/7b7a27eebf0ae3d8474935785338c4f1c5eac256/README.md" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
     </section>
 
     <section class="case-section case-technology">
@@ -109,7 +115,7 @@
   </main>
 
   <footer class="case-footer"><span>© <span id="case-year-current"></span> ptrkxlord</span><a href="index.html#contact" data-copy="contact" data-cursor="Contact">Contact</a></footer>
-  <script src="js/project.js?v=1.4.1"></script>
+  <script src="js/project.js?v=1.4.2"></script>
   <script src="js/cursor.js?v=2"></script>
   <script src="js/gestalt-init.js?v=8"></script>
 </body>

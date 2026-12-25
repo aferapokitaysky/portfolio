@@ -117,6 +117,26 @@ test('architecture sections describe the actual messaging systems and expose sou
   assert.ok(!projects.poruch.tech.includes('BullMQ'));
 });
 
+test('every case includes a localized architecture and data flow', () => {
+  for (const [slug, project] of Object.entries(projects)) {
+    const architecture = project.architecture;
+    assert.ok(architecture, `${slug} has architecture`);
+    assert.ok(architecture.cards.length >= 5, `${slug} describes its components`);
+    for (const language of ['en', 'ru', 'uk']) {
+      assert.ok(architecture.intro[language]);
+      assert.ok(architecture.flow[language]);
+      for (const card of architecture.cards) {
+        assert.ok(card.title[language]);
+        assert.ok(card.body[language]);
+      }
+    }
+    const page = fs.readFileSync(path.join(root, `project-${slug}.html`), 'utf8');
+    assert.match(page, /id="case-architecture">/);
+    if (architecture.source) assert.ok(page.includes(architecture.source));
+  }
+  assert.ok(!projects['anonymous-creo'].architecture.source);
+});
+
 test('Anonymous Creo links directly to its Telegram bot', () => {
   const project = projects['anonymous-creo'];
   assert.equal(project.liveUrl, `https://t.me/${project.botUsername}`);

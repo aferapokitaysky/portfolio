@@ -45,7 +45,7 @@ function renderArchitecture(architecture) {
         <h3 data-copy="dataFlow">How data moves</h3>
         <p id="architecture-flow">${escapeHtml(english(architecture.flow))}</p>
       </div>
-      <a class="architecture-source" id="architecture-source" href="${escapeHtml(architecture.source)}" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
+      <a class="architecture-source" id="architecture-source" ${architecture.source ? `href="${escapeHtml(architecture.source)}"` : 'hidden'} target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
     </section>`;
 }
 
