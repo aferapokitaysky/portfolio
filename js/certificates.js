@@ -21,7 +21,7 @@
       title.textContent = card.querySelector("strong").textContent;
       link.href = card.href;
       dialog.showModal();
-      dialog.focus();
+      title.focus();
     });
   });
 
