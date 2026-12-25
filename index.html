@@ -94,7 +94,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/preview.css?v=38" />
+    <link rel="stylesheet" href="css/preview.css?v=39" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
   </head>
   <body>
@@ -1042,11 +1042,11 @@
           <span class="credly-arrow" aria-hidden="true">↗</span>
         </a>
         <dialog class="certificate-dialog" id="certificate-dialog" aria-labelledby="certificate-dialog-title">
-          <button class="certificate-close" type="button" aria-label="Закрыть" data-en-label="Close" data-ru-label="Закрыть" data-uk-label="Закрити"><span aria-hidden="true">×</span></button>
+          <button class="certificate-close" type="button" aria-label="Закрыть" data-en-label="Close" data-ru-label="Закрыть" data-uk-label="Закрити"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           <div class="certificate-preview"><img id="certificate-dialog-image" alt="" /></div>
           <div class="certificate-details">
             <small id="certificate-dialog-issuer"></small>
-            <h3 id="certificate-dialog-title"></h3>
+            <h3 id="certificate-dialog-title" tabindex="-1"></h3>
             <a id="certificate-dialog-link" href="#" target="_blank" rel="noopener" data-en="Verify certificate ↗" data-ru="Проверить сертификат ↗" data-uk="Перевірити сертифікат ↗">Проверить сертификат ↗</a>
           </div>
         </dialog>
@@ -1133,7 +1133,7 @@
       >
     </footer>
     <script src="js/preview.js?v=8"></script>
-    <script src="js/certificates.js"></script>
+    <script src="js/certificates.js?v=2"></script>
     <script src="js/gestalt-init.js?v=8"></script>
     <script src="js/cursor.js?v=2"></script>
   </body>
