@@ -23,19 +23,19 @@
   <div class="case-progress" id="case-progress" aria-hidden="true"></div>
 
   <header class="case-header header">
-    <a class="identity" href="index.html#top" aria-label="Back to home" data-cursor="Top"><img src="assets/brand-mark.svg" alt=""><span>ptrkxlord</span></a>
+    <a class="identity" href="./#top" aria-label="Back to home" data-cursor="Top"><img src="assets/brand-mark.svg" alt=""><span>ptrkxlord</span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html#work" data-copy="navWork">Work</a>
-      <a href="index.html#stack" data-copy="navStack">Stack</a>
-      <a href="index.html#security" data-copy="navSecurity">Security</a>
-      <a href="index.html#about" data-copy="navAbout">About</a>
+      <a href="./#work" data-copy="navWork">Work</a>
+      <a href="./#stack" data-copy="navStack">Stack</a>
+      <a href="./#security" data-copy="navSecurity">Security</a>
+      <a href="./#about" data-copy="navAbout">About</a>
     </nav>
-    <a class="case-return" href="index.html#top" data-cursor="Home"><span aria-hidden="true">←</span><span data-copy="return">Back to portfolio</span></a>
+    <a class="case-return" href="./#top" data-cursor="Home"><span aria-hidden="true">←</span><span data-copy="return">Back to portfolio</span></a>
     <div class="header-end">
       <div class="languages" id="case-lang-switch" aria-label="Language">
         <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="uk">UA</button>
       </div>
-      <a class="header-contact" href="index.html#contact" data-copy="contact">Contact</a>
+      <a class="header-contact" href="./#contact" data-copy="contact">Contact</a>
     </div>
   </header>
 
@@ -73,9 +73,10 @@
       </div>
     </section>
 
-    <section class="case-section case-architecture" id="case-architecture">
+    <section class="case-section case-architecture"  id="case-architecture">
       <div class="case-section-label"><span data-copy="architecture">System architecture</span><i></i></div>
       <p class="architecture-intro" id="architecture-intro">A single Express application serves the public site, admin pages and API. PostgreSQL stores offers and admin accounts.</p>
+      <div class="architecture-diagram" id="architecture-diagram"><p class="diagram-heading">How it works</p><ol class="diagram-steps"><li>Editor</li><li>Admin panel</li><li>Express API</li><li>PostgreSQL</li><li>Public site</li></ol></div>
       <div class="architecture-grid" id="architecture-grid">
         <article><h3>Public site</h3><p>HTML, CSS and JavaScript render the bilingual landing and offer cards. The client switches between Russian and English.</p></article>
         <article><h3>Admin API</h3><p>Express routes manage offers and authentication. JWT sessions in httpOnly cookies and bcrypt password hashes protect admin actions.</p></article>
@@ -114,7 +115,7 @@
     </nav>
   </main>
 
-  <footer class="case-footer"><span>© <span id="case-year-current"></span> ptrkxlord</span><a href="index.html#contact" data-copy="contact" data-cursor="Contact">Contact</a></footer>
+  <footer class="case-footer"><span>© <span id="case-year-current"></span> ptrkxlord</span><a href="./#contact" data-copy="contact" data-cursor="Contact">Contact</a></footer>
   <script src="js/project.js?v=1.4.2"></script>
   <script src="js/cursor.js?v=2"></script>
   <script src="js/gestalt-init.js?v=8"></script>

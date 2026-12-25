@@ -45,12 +45,12 @@ test("home routes, security reports and local assets remain connected", () => {
 });
 
 test("translations and contact priority are preserved", () => {
-  assert.match(home, /js\/preview\.js\?v=7/);
+  assert.match(home, /js\/preview\.js\?v=8/);
   for (const tag of home.matchAll(/<[^>]+data-en="[^"]+"[^>]*>/g)) {
     assert.match(tag[0], /data-ru="[^"]+"/);
     assert.match(tag[0], /data-uk="[^"]+"/);
   }
-  assert.match(home, /Ищу первую junior-позицию/);
+  assert.doesNotMatch(home, /Ищу первую junior-позицию/);
   assert.match(home, /Также изучаю кибербезопасность/);
   assert.match(home, /Проще всего написать мне в Telegram/);
   assert.match(home, /class="certificate-close"[^>]+data-en-label="Close"[^>]*><span aria-hidden="true">×<\/span>/);
@@ -180,14 +180,14 @@ test("case pages share the typography and provide a visible home link", () => {
   assert.match(caseTemplate, /family=IBM\+Plex\+Sans\+Condensed/);
   assert.match(caseTemplate, /class="case-header header"/);
   for (const section of ["work", "stack", "security", "about"]) {
-    assert.ok(caseTemplate.includes(`index.html#${section}`));
+    assert.ok(caseTemplate.includes(`./#${section}`));
   }
-  assert.match(caseTemplate, /class="case-return" href="index\.html#top"/);
+  assert.match(caseTemplate, /class="case-return" href="\.\/#top"/);
   assert.match(caseScript, /return: localized\('Back to portfolio', 'Вернуться', 'Повернутися'\)/);
   assert.match(caseTemplate, /<script src="js\/cursor\.js\?v=2"><\/script>/);
   assert.doesNotMatch(caseTemplate, /id="case-live"/);
   assert.match(caseScript, /nextImage\.closest\('\.case-next-thumb'\)\.className/);
-  assert.match(caseTemplate, /href="index\.html#contact"/);
+  assert.match(caseTemplate, /href="\.\/#contact"/);
   assert.match(
     caseScript,
     /back: localized\('Home', 'На главную', 'На головну'\)/,
@@ -208,7 +208,7 @@ test("top navigation anchors align sections to the viewport start", () => {
   assert.doesNotMatch(caseCss, /scroll-padding-top/);
   for (const section of ["work", "stack", "security", "about"]) {
     assert.match(home, new RegExp(`id="${section}"`));
-    assert.ok(caseTemplate.includes(`index.html#${section}`));
+    assert.ok(caseTemplate.includes(`./#${section}`));
   }
 });
 

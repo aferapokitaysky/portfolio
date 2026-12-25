@@ -1,3 +1,8 @@
+if (window.location.pathname.endsWith("/index.html")) {
+  const cleanPath = window.location.pathname.slice(0, -"index.html".length);
+  window.history.replaceState(window.history.state, "", cleanPath + window.location.search + window.location.hash);
+}
+
 (() => {
   const supported = ['en', 'ru', 'uk'];
   const buttons = [...document.querySelectorAll('[data-lang]')];

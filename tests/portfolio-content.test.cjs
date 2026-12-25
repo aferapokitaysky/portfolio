@@ -145,3 +145,14 @@ test('Anonymous Creo links directly to its Telegram bot', () => {
   assert.ok(page.includes('@anoncreo_bot'));
   assert.ok(page.includes('case-action-bot'));
 });
+
+test('each project has a localized architecture flow', () => {
+  for (const [slug, project] of Object.entries(projects)) {
+    assert.equal(project.architecture.diagram.length, 5, slug);
+    for (const step of project.architecture.diagram) {
+      for (const language of ['en', 'ru', 'uk']) assert.ok(step[language], `${slug}: ${language}`);
+    }
+    const page = fs.readFileSync(path.join(root, `project-${slug}.html`), 'utf8');
+    assert.ok(page.includes('class="diagram-steps"'), slug);
+  }
+});

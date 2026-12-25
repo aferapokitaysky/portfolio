@@ -106,6 +106,7 @@ const projects = {
     }
   ],
   "architecture": {
+    diagram: [{"en": "Analyst", "ru": "Аналитик", "uk": "Аналітик"}, {"en": "Next.js board", "ru": "Доска Next.js", "uk": "Дошка Next.js"}, {"en": "NestJS API", "ru": "NestJS API", "uk": "NestJS API"}, {"en": "BullMQ / Redis", "ru": "BullMQ / Redis", "uk": "BullMQ / Redis"}, {"en": "Providers + PostgreSQL", "ru": "Источники + PostgreSQL", "uk": "Джерела + PostgreSQL"}],
     "intro": {
       "en": "A modular NestJS backend and a separate Next.js frontend share a TypeScript monorepo. Background processors run inside the API deployment.",
       "ru": "Модульный backend на NestJS и отдельный frontend на Next.js находятся в TypeScript-монорепозитории. Фоновые обработчики работают в составе API.",
@@ -324,6 +325,7 @@ const projects = {
     }
   ],
   "architecture": {
+    diagram: [{"en": "Participant", "ru": "Участник", "uk": "Учасник"}, {"en": "Next.js", "ru": "Next.js", "uk": "Next.js"}, {"en": "Core API + outbox", "ru": "Core API + outbox", "uk": "Core API + outbox"}, {"en": "RabbitMQ", "ru": "RabbitMQ", "uk": "RabbitMQ"}, {"en": "Realtime / SignalR", "ru": "Realtime / SignalR", "uk": "Realtime / SignalR"}],
     "intro": {
       "en": "Poruch separates a modular Core API from Realtime and AI services. Core owns business data; the other services communicate through HTTP or broker events.",
       "ru": "В Poruch модульный Core API отделён от сервисов Realtime и AI. Core владеет бизнес-данными, остальные сервисы взаимодействуют по HTTP или через события брокера.",
@@ -482,6 +484,7 @@ const projects = {
       localized('Structured Telegram notifications for every submission, plus a token-protected endpoint to review stored requests.', 'Структурированные Telegram-уведомления по каждой заявке и защищённый токеном эндпоинт для просмотра сохранённых заявок.', 'Структуровані Telegram-сповіщення про кожну заявку та захищений токеном ендпоінт для перегляду збережених заявок.')
     ],
     architecture: {
+    diagram: [{"en": "Visitor", "ru": "Посетитель", "uk": "Відвідувач"}, {"en": "React form", "ru": "Форма React", "uk": "Форма React"}, {"en": "Express API", "ru": "Express API", "uk": "Express API"}, {"en": "JSON storage", "ru": "JSON-хранилище", "uk": "JSON-сховище"}, {"en": "Telegram notification", "ru": "Уведомление Telegram", "uk": "Сповіщення Telegram"}],
       "intro": {
         "en": "A React client and an Express API share a TypeScript repository. The API serves both enquiry forms and the content editor.",
         "ru": "Клиент React и API Express находятся в одном TypeScript-репозитории. API принимает заявки и обслуживает редактор контента.",
@@ -580,6 +583,7 @@ const projects = {
       localized('A separate manager view of the order queue, balances and uploaded media.', 'Отдельный интерфейс менеджера для очереди заказов, балансов и загруженных материалов.', 'Окремий інтерфейс менеджера для черги замовлень, балансів і завантажених матеріалів.')
     ],
     architecture: {
+    diagram: [{"en": "Customer", "ru": "Клиент", "uk": "Клієнт"}, {"en": "Telegram Mini App", "ru": "Telegram Mini App", "uk": "Telegram Mini App"}, {"en": "Fastify API", "ru": "Fastify API", "uk": "Fastify API"}, {"en": "PostgreSQL", "ru": "PostgreSQL", "uk": "PostgreSQL"}, {"en": "Bot notification", "ru": "Уведомление бота", "uk": "Сповіщення бота"}],
       "intro": {
         "en": "Anonymous Creo combines a Telegram Mini App, a bot process and a modular Fastify API. PostgreSQL and Redis support the application; Nginx serves the web entry points.",
         "ru": "Anonymous Creo объединяет Telegram Mini App, процесс бота и модульный API Fastify. PostgreSQL и Redis обслуживают приложение, Nginx принимает веб-запросы.",
@@ -677,6 +681,7 @@ const projects = {
       localized('JWT + bcrypt admin auth over httpOnly cookies, with PostgreSQL storage that falls back to an in-memory store when the database is unreachable.', 'JWT + bcrypt аутентификация админки через httpOnly cookies и хранение в PostgreSQL с автоматическим переходом на in-memory режим, если база недоступна.', 'JWT + bcrypt автентифікація адмінки через httpOnly cookies і зберігання в PostgreSQL з автоматичним переходом на in-memory режим, якщо база недоступна.')
     ],
     architecture: {
+    diagram: [{"en": "Editor", "ru": "Редактор", "uk": "Редактор"}, {"en": "Admin panel", "ru": "Админка", "uk": "Адмінка"}, {"en": "Express API", "ru": "Express API", "uk": "Express API"}, {"en": "PostgreSQL", "ru": "PostgreSQL", "uk": "PostgreSQL"}, {"en": "Public site", "ru": "Публичный сайт", "uk": "Публічний сайт"}],
       "intro": {
         "en": "A single Express application serves the public site, admin pages and API. PostgreSQL stores offers and admin accounts.",
         "ru": "Одно приложение Express обслуживает сайт, админку и API. PostgreSQL хранит предложения и учётные записи администратора.",
@@ -775,6 +780,7 @@ const projects = {
       localized('An experimental Tauri and Svelte Windows shell that mirrors the interface; playback and visualizer data are still simulated.', 'Экспериментальная Windows-оболочка на Tauri и Svelte, повторяющая интерфейс; воспроизведение и данные визуализатора пока симулируются.', 'Експериментальна Windows-оболонка на Tauri і Svelte, що повторює інтерфейс; відтворення та дані візуалізатора поки що симулюються.')
     ],
     architecture: {
+    diagram: [{"en": "Listener", "ru": "Слушатель", "uk": "Слухач"}, {"en": "SwiftUI controls", "ru": "Интерфейс SwiftUI", "uk": "Інтерфейс SwiftUI"}, {"en": "PlayerViewModel", "ru": "PlayerViewModel", "uk": "PlayerViewModel"}, {"en": "AVPlayer", "ru": "AVPlayer", "uk": "AVPlayer"}, {"en": "Playback state", "ru": "Состояние плеера", "uk": "Стан плеєра"}],
       "intro": {
         "en": "The macOS application uses a Swift view model for playback and library state. A separate Windows prototype uses Tauri and Svelte.",
         "ru": "В macOS-приложении состояние плеера и библиотеки хранит Swift view model. Отдельный прототип Windows использует Tauri и Svelte.",
@@ -873,6 +879,7 @@ const projects = {
       localized('Named sessions keep packet captures as standard PCAP files and proxy requests with their bodies, so the capture can also be opened in Wireshark or tcpdump.', 'Именованные сессии сохраняют захват в обычном PCAP и запросы прокси с телами. PCAP можно открыть в Wireshark или tcpdump.', 'Іменовані сесії зберігають захоплення у звичайному PCAP і запити проксі з тілами. PCAP можна відкрити у Wireshark або tcpdump.')
     ],
     architecture: {
+    diagram: [{"en": "Network traffic", "ru": "Сетевой трафик", "uk": "Мережевий трафік"}, {"en": "Npcap / C++", "ru": "Npcap / C++", "uk": "Npcap / C++"}, {"en": "Capture layer", "ru": "Слой захвата", "uk": "Шар захоплення"}, {"en": "Loupe.Core", "ru": "Loupe.Core", "uk": "Loupe.Core"}, {"en": "WPF interface", "ru": "Интерфейс WPF", "uk": "Інтерфейс WPF"}],
       "intro": {
         "en": "Loupe is a Windows desktop application with a native capture engine, managed analysis libraries and a separate HTTP proxy module.",
         "ru": "Loupe — настольное приложение Windows с нативным захватом, управляемыми библиотеками анализа и отдельным модулем HTTP-прокси.",
@@ -971,6 +978,7 @@ const projects = {
       localized('PostgreSQL for shared system data, plus an audit log for operator and device activity.', 'PostgreSQL для общих данных системы и журнал действий операторов и устройств.', 'PostgreSQL для спільних даних системи та журнал дій операторів і пристроїв.')
     ],
     architecture: {
+    diagram: [{"en": "Operator", "ru": "Оператор", "uk": "Оператор"}, {"en": "Watcher API", "ru": "Watcher API", "uk": "Watcher API"}, {"en": "PostgreSQL / outbox", "ru": "PostgreSQL / outbox", "uk": "PostgreSQL / outbox"}, {"en": "Windows Edge Agent", "ru": "Windows Edge Agent", "uk": "Windows Edge Agent"}, {"en": "Playback receipt", "ru": "Подтверждение звука", "uk": "Підтвердження звуку"}],
       "intro": {
         "en": "Watcher runs centrally while Windows Edge Agents operate beside the audio equipment. The operator PWA communicates with Watcher over HTTPS.",
         "ru": "Watcher работает централизованно, Windows Edge Agent — рядом с аудиооборудованием. Операторская PWA обращается к Watcher по HTTPS.",
@@ -1057,6 +1065,7 @@ const projects = {
 
 const copy = {
   openBot: localized('Open bot', 'Открыть бота', 'Відкрити бота'),
+  diagram: localized('How it works', 'Как устроено', 'Як влаштовано'),
   architecture: localized('System architecture', 'Архитектура системы', 'Архітектура системи'),
   dataFlow: localized('How data moves', 'Как проходят данные', 'Як проходять дані'),
   architectureSource: localized('Architecture documentation ↗', 'Документация архитектуры ↗', 'Документація архітектури ↗'),
@@ -1065,7 +1074,7 @@ const copy = {
   role: localized('Role', 'Роль', 'Роль'), scope: localized('Scope', 'Объём', 'Обсяг'), status: localized('Status', 'Статус', 'Статус'), inside: localized('Inside the project', 'О проекте', 'Про проєкт'),
   task: localized('The task', 'Задача', 'Задача'), built: localized('What I built', 'Что сделано', 'Що зроблено'), technology: localized('Technology', 'Технологии', 'Технології'),
   stackHeading: localized('Tools used in this project.', 'Инструменты, использованные в проекте.', 'Інструменти, використані в проєкті.'), stackBody: localized('Only the technologies that had a clear job in the product.', 'Только технологии, у которых была конкретная задача в продукте.', 'Лише технології, які мали конкретне завдання в продукті.'),
-  notes: localized('Implementation notes', 'Детали реализации', 'Деталі реалізації'), next: localized('Another project', 'Другой проект', 'Інший проєкт'), nextAction: localized('View case', 'Открыть кейс', 'Відкрити кейс'), contact: localized('Contact', 'Связаться', 'Зв’язатися'),
+  notes: localized('Technical decisions', 'Технические решения', 'Технічні рішення'), next: localized('Another project', 'Другой проект', 'Інший проєкт'), nextAction: localized('View case', 'Открыть кейс', 'Відкрити кейс'), contact: localized('Contact', 'Связаться', 'Зв’язатися'),
   github: localized('Source on GitHub', 'Код на GitHub', 'Код на GitHub'), detailsUnavailable: localized('Private project', 'Закрытый проект', 'Закритий проєкт'), projectTool: localized('PROJECT TOOL', 'ТЕХНОЛОГИЯ ПРОЕКТА', 'ТЕХНОЛОГІЯ ПРОЄКТУ')
 };
 
@@ -1181,6 +1190,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const source = byId('architecture-source');
       source.hidden = !architecture.source;
       if (architecture.source) source.href = architecture.source;
+      const diagram = byId('architecture-diagram');
+      diagram.replaceChildren();
+      const heading = document.createElement('p');
+      heading.className = 'diagram-heading';
+      heading.textContent = pick(copy.diagram);
+      const list = document.createElement('ol');
+      list.className = 'diagram-steps';
+      architecture.diagram.forEach((step) => {
+        const item = document.createElement('li');
+        item.textContent = pick(step);
+        list.appendChild(item);
+      });
+      diagram.append(heading, list);
       const grid = byId('architecture-grid');
       grid.replaceChildren();
       architecture.cards.forEach((component) => {
