@@ -1051,7 +1051,7 @@ footer :focus-visible { outline-color: #fff; }
 }
 
 /* Сертификаты и профиль Credly */
-.credentials-list { gap: 10px; border: 0; background: none; overflow: visible; backdrop-filter: none; }
+.credentials-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; border: 0; background: none; overflow: visible; backdrop-filter: none; }
 .credential, .credential:nth-child(n) {
   min-height: 315px;
   border: 1px solid rgba(255,255,255,.8);
@@ -1109,3 +1109,6 @@ footer :focus-visible { outline-color: #fff; }
   .credential-media { width: 86px; height: 86px; margin: 0; }
   .credly-brand span { display: none; }
 }
+
+@media (max-width: 900px) { .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .credentials-list { grid-template-columns: 1fr; } }
