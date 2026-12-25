@@ -177,7 +177,7 @@ html.has-reveal .reveal:not(.visible) {
 }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.22fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 650px;
   max-width: 1720px;
   margin: auto;
@@ -1113,5 +1113,11 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 900px) { .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .credentials-list { grid-template-columns: 1fr; } }
 
-/* Длинный заголовок сохраняет читаемость на любом экране. */
-.hero h1 { max-width: 1000px; font-size: clamp(48px, 7.2vw, 116px); line-height: .94; overflow-wrap: anywhere; }
+/* Заголовок занимает ширину первого экрана и переносится по словам. */
+.hero h1 {
+  max-width: 1500px;
+  font-size: clamp(38px, 5.9vw, 100px);
+  line-height: .97;
+  letter-spacing: -.025em;
+  overflow-wrap: normal;
+}
