@@ -1,9 +1,9 @@
 :root {
-  --ink: #171b19;
-  --muted: #4b524d;
-  --paper: #e8e9e5;
+  --ink: #181818;
+  --muted: #505050;
+  --paper: #e9e9e9;
   --line: rgba(23, 27, 25, 0.25);
-  --accent: #263b32;
+  --accent: #303030;
   --sans: "IBM Plex Sans", Arial, sans-serif;
   --display: "IBM Plex Sans Condensed", var(--sans);
   --mono: "IBM Plex Mono", monospace;
@@ -177,7 +177,7 @@ html.has-reveal .reveal:not(.visible) {
 }
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.22fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 650px;
   max-width: 1720px;
   margin: auto;
@@ -227,7 +227,7 @@ html.has-reveal .reveal:not(.visible) {
   color: #fff;
 }
 .button-primary:hover {
-  background: #364b40;
+  background: #444444;
 }
 .button-outline {
   background: rgba(255, 255, 255, 0.48);
@@ -605,7 +605,7 @@ html.has-reveal .reveal:not(.visible) {
 .credential:hover,
 .credential:focus-visible {
   background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 0 0 2px rgba(29, 47, 36, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(40, 40, 40, 0.55);
 }
 .credential-media {
   display: grid;
@@ -698,8 +698,8 @@ html.has-reveal .reveal:not(.visible) {
   min-height: 610px;
   padding: 75px var(--pad) 55px;
   overflow: hidden;
-  background: #e5e8e4;
-  color: #171b18;
+  background: #e7e7e7;
+  color: #181818;
 }
 .contact-orbs {
   position: absolute;
@@ -723,7 +723,7 @@ html.has-reveal .reveal:not(.visible) {
 }
 .contact .eyebrow {
   grid-column: 1;
-  color: #39433d;
+  color: #404040;
 }
 .contact h2 {
   grid-column: 1;
@@ -1090,12 +1090,12 @@ footer :focus-visible { outline-color: #fff; }
   background: #f5f6f3;
 }
 .certificate-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .85fr); }
-.certificate-preview { min-height: 360px; max-height: 65dvh; padding: 35px; background: #e6eae6; }
+.certificate-preview { min-height: 360px; max-height: 65dvh; padding: 35px; background: #e8e8e8; }
 .certificate-preview img { max-width: 100%; max-height: min(48dvh, 350px); }
 .certificate-details { align-content: center; gap: 14px; padding: 60px 32px 36px; }
 .certificate-details h3 { font-size: clamp(27px, 3vw, 40px); }
 .certificate-details a { width: fit-content; padding: 13px 16px; border: 1px solid var(--ink); border-radius: 4px; background: var(--ink); color: #fff; }
-.certificate-details a:hover { background: #364b40; }
+.certificate-details a:hover { background: #444444; }
 @media (max-width: 700px) {
   .certificate-dialog[open] { grid-template-columns: 1fr; }
   .certificate-preview { min-height: 180px; max-height: 38dvh; padding: 24px; }
@@ -1113,5 +1113,11 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 900px) { .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .credentials-list { grid-template-columns: 1fr; } }
 
-/* Длинный заголовок сохраняет читаемость на любом экране. */
-.hero h1 { max-width: 1000px; font-size: clamp(48px, 7.2vw, 116px); line-height: .94; overflow-wrap: anywhere; }
+/* Заголовок занимает ширину первого экрана и переносится по словам. */
+.hero h1 {
+  max-width: 1500px;
+  font-size: clamp(38px, 5.9vw, 100px);
+  line-height: .97;
+  letter-spacing: -.025em;
+  overflow-wrap: normal;
+}
