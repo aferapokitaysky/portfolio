@@ -31,6 +31,24 @@ function replaceMeta(html, id, value) {
   return html.replace(pattern, (_, before, after) => `${before}${escapeHtml(value)}${after}`);
 }
 
+function renderArchitecture(architecture) {
+  const cards = architecture.cards.map(({ title, body }) =>
+    `<article><h3>${escapeHtml(english(title))}</h3><p>${escapeHtml(english(body))}</p></article>`
+  ).join('\n        ');
+  return `<section class="case-section case-architecture" id="case-architecture">
+      <div class="case-section-label"><span data-copy="architecture">System architecture</span><i></i></div>
+      <p class="architecture-intro" id="architecture-intro">${escapeHtml(english(architecture.intro))}</p>
+      <div class="architecture-grid" id="architecture-grid">
+        ${cards}
+      </div>
+      <div class="architecture-flow">
+        <h3 data-copy="dataFlow">How data moves</h3>
+        <p id="architecture-flow">${escapeHtml(english(architecture.flow))}</p>
+      </div>
+      <a class="architecture-source" id="architecture-source" href="${escapeHtml(architecture.source)}" target="_blank" rel="noopener" data-copy="architectureSource">Architecture documentation ↗</a>
+    </section>`;
+}
+
 function renderCase(slug, project) {
   const url = `${siteUrl}/project-${slug}.html`;
   const image = `${siteUrl}/${project.image}`;
@@ -58,6 +76,9 @@ function renderCase(slug, project) {
   html = replaceOne(html, /<h1 id="case-title">[^<]*<\/h1>/, `<h1 id="case-title">${escapeHtml(project.title)}</h1>`);
   html = replaceOne(html, /<p class="case-summary" id="case-summary"><\/p>/, `<p class="case-summary" id="case-summary">${escapeHtml(description)}</p>`);
   html = replaceOne(html, /<img id="case-image" src="[^"]*" alt="[^"]*">/, `<img id="case-image" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)} preview">`);
+  if (project.architecture) {
+    html = replaceOne(html, /<section class="case-section case-architecture" id="case-architecture" hidden>[\s\S]*?<\/section>/, renderArchitecture(project.architecture));
+  }
   return html;
 }
 

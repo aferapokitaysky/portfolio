@@ -105,6 +105,93 @@ const projects = {
       "uk": "Облікові записи, ролі, керування сесіями, додаткова перевірка TOTP і журнал дій."
     }
   ],
+  "architecture": {
+    "intro": {
+      "en": "A modular NestJS backend and a separate Next.js frontend share a TypeScript monorepo. Background processors run inside the API deployment.",
+      "ru": "Модульный backend на NestJS и отдельный frontend на Next.js находятся в TypeScript-монорепозитории. Фоновые обработчики работают в составе API.",
+      "uk": "Модульний backend на NestJS та окремий frontend на Next.js розміщені в TypeScript-монорепозиторії. Фонові обробники працюють у складі API."
+    },
+    "cards": [
+      {
+        "title": {
+          "en": "Web workspace",
+          "ru": "Веб-интерфейс",
+          "uk": "Вебінтерфейс"
+        },
+        "body": {
+          "en": "Next.js and React render the investigation board, graph and maps. The client calls the versioned REST API to save changes and request enrichment.",
+          "ru": "Next.js и React показывают доску расследования, граф и карты. Клиент сохраняет изменения и запускает проверки через версионированный REST API.",
+          "uk": "Next.js і React показують дошку розслідування, граф і мапи. Клієнт зберігає зміни та запускає перевірки через версійований REST API."
+        }
+      },
+      {
+        "title": {
+          "en": "API modules",
+          "ru": "Модули API",
+          "uk": "Модулі API"
+        },
+        "body": {
+          "en": "NestJS separates authentication, investigations, entities, providers, evidence and activity into modules. Shared DTOs and Zod schemas live in a workspace package.",
+          "ru": "NestJS разделяет авторизацию, расследования, сущности, провайдеров, материалы и журнал действий на модули. Общие DTO и схемы Zod находятся в пакете монорепозитория.",
+          "uk": "NestJS розділяє авторизацію, розслідування, сутності, провайдерів, матеріали й журнал дій на модулі. Спільні DTO та схеми Zod містяться в пакеті монорепозиторію."
+        }
+      },
+      {
+        "title": {
+          "en": "BullMQ and Redis",
+          "ru": "BullMQ и Redis",
+          "uk": "BullMQ і Redis"
+        },
+        "body": {
+          "en": "The API enqueues enrichment and file-analysis jobs in BullMQ backed by Redis. Processors select providers, run checks and persist results. Redis holds queue state and is not the primary case database.",
+          "ru": "API ставит задачи обогащения и анализа файлов в BullMQ поверх Redis. Обработчики выбирают провайдеров, выполняют проверки и сохраняют результаты. Redis хранит состояние очереди, основная база расследований находится в PostgreSQL.",
+          "uk": "API ставить завдання збагачення й аналізу файлів у BullMQ поверх Redis. Обробники обирають провайдерів, виконують перевірки та зберігають результати. Redis зберігає стан черги, основна база розслідувань міститься в PostgreSQL."
+        }
+      },
+      {
+        "title": {
+          "en": "Data and search",
+          "ru": "Данные и поиск",
+          "uk": "Дані й пошук"
+        },
+        "body": {
+          "en": "Prisma maps PostgreSQL records for cases, entities, relations and provider results. The Compose stack also includes OpenSearch for search infrastructure and a volume for uploaded evidence.",
+          "ru": "Prisma связывает PostgreSQL с записями расследований, сущностей, связей и результатов проверок. В Compose также предусмотрены OpenSearch для поиска и том для загруженных материалов.",
+          "uk": "Prisma пов’язує PostgreSQL із записами розслідувань, сутностей, зв’язків і результатів перевірок. У Compose також передбачено OpenSearch для пошуку й том для завантажених матеріалів."
+        }
+      },
+      {
+        "title": {
+          "en": "Provider SDK",
+          "ru": "SDK провайдеров",
+          "uk": "SDK провайдерів"
+        },
+        "body": {
+          "en": "The shared BaseProvider SDK defines a common result format and helpers for rate limits and retries. The registry selects providers by entity type; checks start only on an analyst request.",
+          "ru": "Общий SDK BaseProvider задаёт формат результата и средства для ограничения частоты и повторных попыток. Реестр выбирает провайдеров по типу сущности. Проверки запускает аналитик.",
+          "uk": "Спільний SDK BaseProvider задає формат результату й засоби обмеження частоти та повторних спроб. Реєстр обирає провайдерів за типом сутності. Перевірки запускає аналітик."
+        }
+      },
+      {
+        "title": {
+          "en": "Deployment and access",
+          "ru": "Развёртывание и доступ",
+          "uk": "Розгортання й доступ"
+        },
+        "body": {
+          "en": "Nginx routes web and API traffic in Docker Compose. API guards check case access before graph and enrichment requests; JWT sessions, roles and an activity log support access control.",
+          "ru": "Nginx направляет трафик к веб-клиенту и API в Docker Compose. Перед запросами графа и проверок API контролирует доступ к делу. JWT-сессии, роли и журнал действий помогают управлять доступом.",
+          "uk": "Nginx спрямовує трафік до вебклієнта й API в Docker Compose. Перед запитами графа та перевірок API контролює доступ до справи. JWT-сесії, ролі й журнал дій допомагають керувати доступом."
+        }
+      }
+    ],
+    "flow": {
+      "en": "The analyst requests a check. NestJS verifies access and enqueues a BullMQ job. The processor queries the selected sources, saves results and related entities in PostgreSQL, and the board reads the updated graph through the API.",
+      "ru": "Аналитик запускает проверку. NestJS проверяет доступ и ставит задачу в BullMQ. Обработчик обращается к выбранным источникам, сохраняет результаты и связанные сущности в PostgreSQL. Доска получает обновлённый граф через API.",
+      "uk": "Аналітик запускає перевірку. NestJS перевіряє доступ і ставить завдання в BullMQ. Обробник звертається до обраних джерел, зберігає результати та пов’язані сутності в PostgreSQL. Дошка отримує оновлений граф через API."
+    },
+    "source": "https://github.com/aferapokitaysky/0xDash-OSINT-tool/blob/d4557c53e0363cf3b8da5bdb05df6aedab7791dd/docs/architecture.md"
+  },
   "tech": [
     "TypeScript",
     "React",
@@ -114,6 +201,8 @@ const projects = {
     "PostgreSQL",
     "Prisma",
     "Redis",
+    "BullMQ",
+    "Nginx",
     "Docker"
   ],
   "notes": [
@@ -234,6 +323,93 @@ const projects = {
       "uk": "Реєстрація, вхід, налаштовуваний Google OAuth, зберігання аватарів і черга скарг для модерації."
     }
   ],
+  "architecture": {
+    "intro": {
+      "en": "Poruch separates a modular Core API from Realtime and AI services. Core owns business data; the other services communicate through HTTP or broker events.",
+      "ru": "В Poruch модульный Core API отделён от сервисов Realtime и AI. Core владеет бизнес-данными, остальные сервисы взаимодействуют по HTTP или через события брокера.",
+      "uk": "У Poruch модульний Core API відокремлено від сервісів Realtime та AI. Core володіє бізнес-даними, решта сервісів взаємодіють через HTTP або події брокера."
+    },
+    "cards": [
+      {
+        "title": {
+          "en": "Core API",
+          "ru": "Core API",
+          "uk": "Core API"
+        },
+        "body": {
+          "en": "ASP.NET Core handles identity, profiles, events, participation and moderation as modules in one process. Domain models and EF Core persistence are separate projects; controllers still contain some application logic.",
+          "ru": "ASP.NET Core объединяет модули аккаунтов, профилей, событий, участия и модерации в одном процессе. Доменная модель и EF Core вынесены в отдельные проекты, часть прикладной логики остаётся в контроллерах.",
+          "uk": "ASP.NET Core об’єднує модулі облікових записів, профілів, подій, участі й модерації в одному процесі. Доменна модель та EF Core винесені в окремі проєкти, частина прикладної логіки залишається в контролерах."
+        }
+      },
+      {
+        "title": {
+          "en": "RabbitMQ and outbox",
+          "ru": "RabbitMQ и outbox",
+          "uk": "RabbitMQ й outbox"
+        },
+        "body": {
+          "en": "Core writes participation decisions, revocations and event cancellations to a transactional outbox alongside the data change. A publisher sends them to RabbitMQ with confirms and retries. Delivery is at least once.",
+          "ru": "Core записывает решения по заявкам, отзыв участия и отмену события в transactional outbox вместе с изменением данных. Фоновый publisher отправляет события в RabbitMQ с подтверждениями и повторами. Доставка выполняется как минимум один раз.",
+          "uk": "Core записує рішення щодо заявок, відкликання участі та скасування події в transactional outbox разом зі зміною даних. Фоновий publisher надсилає події в RabbitMQ із підтвердженнями й повторами. Доставка відбувається щонайменше один раз."
+        }
+      },
+      {
+        "title": {
+          "en": "Realtime and SignalR",
+          "ru": "Realtime и SignalR",
+          "uk": "Realtime і SignalR"
+        },
+        "body": {
+          "en": "A separate service checks membership with Core before chat access and sends messages to event groups. Chat history lives in its own PostgreSQL database. Redis acts as the SignalR backplane across instances and supports distributed rate limits.",
+          "ru": "Отдельный сервис проверяет участие через Core перед доступом к чату и рассылает сообщения группам события. История хранится в отдельной базе PostgreSQL. Redis связывает экземпляры SignalR через backplane и поддерживает распределённые ограничения запросов.",
+          "uk": "Окремий сервіс перевіряє участь через Core перед доступом до чату й розсилає повідомлення групам події. Історія зберігається в окремій базі PostgreSQL. Redis зв’язує екземпляри SignalR через backplane і підтримує розподілені обмеження запитів."
+        }
+      },
+      {
+        "title": {
+          "en": "Recommendations",
+          "ru": "Рекомендации",
+          "uk": "Рекомендації"
+        },
+        "body": {
+          "en": "Core selects visible candidates and calls the Python FastAPI service with a service token. The service ranks candidates for recommendations and search. Core validates returned IDs and visibility and falls back to local ranking when needed.",
+          "ru": "Core выбирает доступные события и вызывает Python/FastAPI с сервисным токеном. Сервис ранжирует кандидатов для рекомендаций и поиска. Core проверяет ID и видимость результатов, при сбое использует локальное ранжирование.",
+          "uk": "Core обирає доступні події та викликає Python/FastAPI із сервісним токеном. Сервіс ранжує кандидатів для рекомендацій і пошуку. Core перевіряє ID та видимість результатів, у разі збою використовує локальне ранжування."
+        }
+      },
+      {
+        "title": {
+          "en": "Storage and gateway",
+          "ru": "Хранилище и шлюз",
+          "uk": "Сховище й шлюз"
+        },
+        "body": {
+          "en": "PostgreSQL stores Core data and a separate Realtime database with separate credentials. Garage provides private S3-compatible avatar storage. Nginx routes requests to the web, Core and Realtime services.",
+          "ru": "PostgreSQL хранит данные Core и отдельную базу Realtime с собственными учётными данными. Garage предоставляет закрытое S3-совместимое хранилище аватаров. Nginx направляет запросы к веб-клиенту, Core и Realtime.",
+          "uk": "PostgreSQL зберігає дані Core та окрему базу Realtime із власними обліковими даними. Garage надає приватне S3-сумісне сховище аватарів. Nginx спрямовує запити до вебклієнта, Core і Realtime."
+        }
+      },
+      {
+        "title": {
+          "en": "Web and operations",
+          "ru": "Веб и инфраструктура",
+          "uk": "Веб та інфраструктура"
+        },
+        "body": {
+          "en": "The Next.js client uses REST for events and profiles and SignalR for chat. MapLibre renders the map in the browser. Docker Compose runs the services and their dependencies with health checks.",
+          "ru": "Клиент Next.js использует REST для событий и профилей, SignalR для чата. MapLibre рисует карту в браузере. Docker Compose запускает сервисы и зависимости с проверками состояния.",
+          "uk": "Клієнт Next.js використовує REST для подій і профілів, SignalR для чату. MapLibre малює мапу в браузері. Docker Compose запускає сервіси й залежності з перевірками стану."
+        }
+      }
+    ],
+    "flow": {
+      "en": "An organizer decides on a request. Core commits the new status and outbox record together. RabbitMQ delivers the event to Realtime, which notifies the connected recipient through SignalR. Offline notification history is not yet available.",
+      "ru": "Организатор решает по заявке. Core одной транзакцией сохраняет статус и запись outbox. RabbitMQ доставляет событие в Realtime, который уведомляет подключённого адресата через SignalR. Истории офлайн-уведомлений пока нет.",
+      "uk": "Організатор ухвалює рішення щодо заявки. Core однією транзакцією зберігає статус і запис outbox. RabbitMQ доставляє подію в Realtime, який сповіщає підключеного адресата через SignalR. Історії офлайн-сповіщень поки немає."
+    },
+    "source": "https://github.com/aferapokitaysky/poruch/blob/04e2ba01299867c8a6853e8cdf733adf138b5a09/docs/architecture.md"
+  },
   "tech": [
     "TypeScript",
     "React",
@@ -242,6 +418,10 @@ const projects = {
     "ASP.NET Core",
     "PostgreSQL",
     "Redis",
+    "RabbitMQ",
+    "SignalR",
+    "FastAPI",
+    "Nginx",
     "Docker"
   ],
   "notes": [
@@ -427,6 +607,9 @@ const projects = {
 };
 
 const copy = {
+  architecture: localized('System architecture', 'Архитектура системы', 'Архітектура системи'),
+  dataFlow: localized('How data moves', 'Как проходят данные', 'Як проходять дані'),
+  architectureSource: localized('Architecture documentation ↗', 'Документация архитектуры ↗', 'Документація архітектури ↗'),
   back: localized('Home', 'На главную', 'На головну'), open: localized('Open site', 'Открыть сайт', 'Відкрити сайт'), projectFile: localized('Project file', 'Карточка проекта', 'Картка проєкту'),
   navWork: localized('Work', 'Работы', 'Роботи'), navStack: localized('Stack', 'Стек', 'Стек'), navSecurity: localized('Security', 'Безопасность', 'Безпека'), navAbout: localized('About', 'Обо мне', 'Про мене'), return: localized('Back to portfolio', 'Вернуться', 'Повернутися'),
   role: localized('Role', 'Роль', 'Роль'), scope: localized('Scope', 'Объём', 'Обсяг'), status: localized('Status', 'Статус', 'Статус'), inside: localized('Inside the project', 'О проекте', 'Про проєкт'),
@@ -523,6 +706,25 @@ document.addEventListener('DOMContentLoaded', () => {
       row.innerHTML = `<p>${pick(item)}</p>`;
       builtList.appendChild(row);
     });
+
+    const architecture = project.architecture;
+    byId('case-architecture').hidden = !architecture;
+    if (architecture) {
+      byId('architecture-intro').textContent = pick(architecture.intro);
+      byId('architecture-flow').textContent = pick(architecture.flow);
+      byId('architecture-source').href = architecture.source;
+      const grid = byId('architecture-grid');
+      grid.replaceChildren();
+      architecture.cards.forEach((component) => {
+        const article = document.createElement('article');
+        const title = document.createElement('h3');
+        const body = document.createElement('p');
+        title.textContent = pick(component.title);
+        body.textContent = pick(component.body);
+        article.append(title, body);
+        grid.appendChild(article);
+      });
+    }
 
     const techGrid = byId('case-tech-grid');
     techGrid.replaceChildren();

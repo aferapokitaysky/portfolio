@@ -147,6 +147,22 @@ const run = async () => {
     assert.equal(metrics.imageFit, "contain", `${name}: artwork is cropped`);
     assert.ok(metrics.imageLoaded, `${name}: artwork did not load`);
     assert.ok(metrics.videoReady >= 2, `${name}: cloth video did not load`);
+    if (file === "project-0xdash.html" || file === "project-poruch.html") {
+      const architecture = await evaluate(`(() => {
+        const section = document.querySelector('#case-architecture');
+        const original = document.querySelector('#case-lang-switch .active')?.dataset.lang;
+        const titles = {};
+        for (const lang of ['en', 'ru', 'uk']) {
+          document.querySelector('#case-lang-switch [data-lang="' + lang + '"]').click();
+          titles[lang] = section.querySelector('[data-copy="architecture"]').textContent;
+        }
+        if (original) document.querySelector('#case-lang-switch [data-lang="' + original + '"]').click();
+        return { hidden: section.hidden, cards: section.querySelectorAll('article').length, titles };
+      })()`);
+      assert.equal(architecture.hidden, false);
+      assert.ok(architecture.cards >= 5);
+      assert.equal(new Set(Object.values(architecture.titles)).size, 3);
+    }
     if (name.startsWith("case-")) {
       assert.equal(metrics.caseHeader.links, 4, `${name}: home navigation is incomplete`);
       if (name === "case-desktop") {

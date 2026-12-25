@@ -102,3 +102,17 @@ test('0xDash leads the portfolio and Poruch has a complete case', () => {
     assert.ok(fs.existsSync(path.join(root, project.logo)));
   }
 });
+
+test('architecture sections describe the actual messaging systems and expose sources', () => {
+  for (const [slug, technology] of [['0xdash', 'BullMQ'], ['poruch', 'RabbitMQ']]) {
+    const architecture = projects[slug].architecture;
+    assert.ok(architecture.cards.length >= 5);
+    assert.ok(architecture.source.startsWith('https://github.com/'));
+    assert.ok(projects[slug].tech.includes(technology));
+    const page = fs.readFileSync(path.join(root, `project-${slug}.html`), 'utf8');
+    assert.match(page, /id="case-architecture">/);
+    assert.ok(page.includes(architecture.source));
+    assert.ok(page.includes(technology));
+  }
+  assert.ok(!projects.poruch.tech.includes('BullMQ'));
+});
