@@ -89,6 +89,11 @@ test('0xDash leads the portfolio and Poruch has a complete case', () => {
   assert.ok(first?.[1].includes('project-0xdash.html'));
   assert.equal(projects['0xdash'].next, 'poruch');
   assert.equal(projects.poruch.repoUrl, 'https://github.com/aferapokitaysky/poruch');
+  assert.equal(projects.poruch.logo, 'assets/poruch/logo.png');
+  const poruchLogo = fs.readFileSync(path.join(root, projects.poruch.logo));
+  assert.equal(poruchLogo.subarray(1, 4).toString(), 'PNG');
+  assert.equal(poruchLogo.readUInt32BE(16), 2172);
+  assert.equal(poruchLogo.readUInt32BE(20), 724);
   assert.ok(!projects.taskhunt);
   for (const slug of ['0xdash', 'poruch']) {
     const project = projects[slug];

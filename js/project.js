@@ -166,8 +166,8 @@ const projects = {
     "uk": "Платформа локальних подій"
   },
   "year": "2026",
-  "image": "assets/poruch/banner.png",
-  "logo": "assets/poruch/mark.svg",
+  "image": "assets/poruch/cover.png",
+  "logo": "assets/poruch/logo.png",
   "visualClass": "poruch",
   "liveUrl": null,
   "repoUrl": "https://github.com/aferapokitaysky/poruch",
