@@ -214,7 +214,7 @@ const run = async () => {
         imagesVisible: [...document.querySelectorAll('.credential-media img')].every(image => getComputedStyle(image.parentElement).opacity !== '0' && image.getBoundingClientRect().height > 60),
         overflow: document.documentElement.scrollWidth > innerWidth,
       }))()`);
-      assert.equal(certificates.count, 5);
+      assert.equal(certificates.count, 6);
       assert.ok(certificates.imagesVisible, `${name}: certificate images are hidden`);
       assert.ok(!certificates.overflow, `${name}: certificate layout overflows`);
       const certificatesShot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });

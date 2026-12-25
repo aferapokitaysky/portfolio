@@ -152,6 +152,7 @@ test("certificates stay visible and open an accessible verification dialog", () 
     "ethical-hacker",
     "forensics",
     "ai-fluency",
+    "google-ai",
   ]);
   for (const id of order) {
     assert.match(home, new RegExp(`data-credential="${id}"[\\s\\S]*?credential-media`));
