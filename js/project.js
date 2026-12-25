@@ -490,7 +490,7 @@ const projects = {
   },
   'anonymous-creo': {
     title: 'Anonymous Creo', type: 'TELEGRAM MINI APP', year: 'PRIVATE', image: 'assets/anoncreo-logo.png', visualClass: 'creo', logo: 'assets/anoncreo-logo.png',
-    liveUrl: 'https://t.me/anoncreo_bot', repoUrl: null, next: 'slate-capital',
+    liveUrl: 'https://t.me/anoncreo_bot', botUsername: 'anoncreo_bot', repoUrl: null, next: 'slate-capital',
     summary: localized('A Telegram Mini App for ordering advertising images and short videos. Customers place a brief, pay from their balance and follow the job; managers work from a separate order queue.', 'Telegram Mini App для продакшена рекламных креативов под арбитраж трафика — заказ, оплата и выдача материалов в одном боте.', 'Telegram Mini App, який виробляє рекламні креативи на замовлення для команд арбітражу трафіку — замовлення, оплата та видача матеріалів в одному боті.'),
     role: localized('Full-stack Mini App development', 'Full-stack разработка Mini App', 'Full-stack розробка Mini App'),
     scope: localized('Telegram / creative orders / admin', 'Telegram / заказы на креативы / админка', 'Telegram / замовлення на креативи / адмінка'),
@@ -607,6 +607,7 @@ const projects = {
 };
 
 const copy = {
+  openBot: localized('Open bot', 'Открыть бота', 'Відкрити бота'),
   architecture: localized('System architecture', 'Архитектура системы', 'Архітектура системи'),
   dataFlow: localized('How data moves', 'Как проходят данные', 'Як проходять дані'),
   architectureSource: localized('Architecture documentation ↗', 'Документация архитектуры ↗', 'Документація архітектури ↗'),
@@ -690,7 +691,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const actions = byId('case-actions');
     actions.replaceChildren();
-    if (project.liveUrl) actions.appendChild(createLink(project.liveUrl, `${pick(copy.open)} ↗`, 'case-action case-action-primary', 'Open'));
+    if (project.botUsername) {
+      const link = createLink(project.liveUrl, '', 'case-action case-action-primary case-action-bot', 'Telegram');
+      const icon = document.createElement('img');
+      icon.src = 'assets/icons/telegram.svg';
+      icon.alt = '';
+      const label = document.createElement('span');
+      label.textContent = pick(copy.openBot);
+      const username = document.createElement('small');
+      username.textContent = `@${project.botUsername}`;
+      const arrow = document.createElement('span');
+      arrow.textContent = '↗';
+      arrow.setAttribute('aria-hidden', 'true');
+      link.append(icon, label, username, arrow);
+      actions.appendChild(link);
+    } else if (project.liveUrl) {
+      actions.appendChild(createLink(project.liveUrl, `${pick(copy.open)} ↗`, 'case-action case-action-primary', 'Open'));
+    }
     if (project.repoUrl) actions.appendChild(createLink(project.repoUrl, `${pick(copy.github)} ↗`, 'case-action', 'GitHub'));
     if (!project.liveUrl && !project.repoUrl) {
       const privateLabel = document.createElement('span');

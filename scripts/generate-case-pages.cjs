@@ -79,6 +79,10 @@ function renderCase(slug, project) {
   if (project.architecture) {
     html = replaceOne(html, /<section class="case-section case-architecture" id="case-architecture" hidden>[\s\S]*?<\/section>/, renderArchitecture(project.architecture));
   }
+  if (project.botUsername) {
+    html = replaceOne(html, /<div class="case-actions" id="case-actions"><\/div>/,
+      `<div class="case-actions" id="case-actions"><a class="case-action case-action-primary case-action-bot" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener" data-cursor="Telegram"><img src="assets/icons/telegram.svg" alt=""><span>Open bot</span><small>@${escapeHtml(project.botUsername)}</small><span aria-hidden="true">↗</span></a></div>`);
+  }
   return html;
 }
 

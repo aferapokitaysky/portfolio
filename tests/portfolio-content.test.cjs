@@ -116,3 +116,12 @@ test('architecture sections describe the actual messaging systems and expose sou
   }
   assert.ok(!projects.poruch.tech.includes('BullMQ'));
 });
+
+test('Anonymous Creo links directly to its Telegram bot', () => {
+  const project = projects['anonymous-creo'];
+  assert.equal(project.liveUrl, `https://t.me/${project.botUsername}`);
+  const page = fs.readFileSync(path.join(root, 'project-anonymous-creo.html'), 'utf8');
+  assert.ok(page.includes('href="https://t.me/anoncreo_bot"'));
+  assert.ok(page.includes('@anoncreo_bot'));
+  assert.ok(page.includes('case-action-bot'));
+});
