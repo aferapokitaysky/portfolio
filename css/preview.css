@@ -677,9 +677,8 @@ html.has-reveal .reveal:not(.visible) {
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 .certificate-close:hover {
-  transform: rotate(90deg);
-  background: var(--ink);
-  color: #fff;
+  background: #dedede;
+  color: var(--ink);
 }
 .certificate-preview {
   display: grid;
@@ -1123,3 +1122,8 @@ footer :focus-visible { outline-color: #fff; }
 }
 
 .credential[data-credential="forensics"] .credential-media { background: transparent; }
+
+.certificate-close svg { display: block; width: 20px; height: 20px; }
+.certificate-close:focus { outline: none; }
+.certificate-close:focus-visible { outline: 2px solid #666; outline-offset: 3px; }
+.certificate-dialog:focus { outline: none; }

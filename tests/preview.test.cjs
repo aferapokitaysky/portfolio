@@ -53,7 +53,7 @@ test("translations and contact priority are preserved", () => {
   assert.doesNotMatch(home, /Ищу первую junior-позицию/);
   assert.match(home, /Также изучаю кибербезопасность/);
   assert.match(home, /Проще всего написать мне в Telegram/);
-  assert.match(home, /class="certificate-close"[^>]+data-en-label="Close"[^>]*><span aria-hidden="true">×<\/span>/);
+  assert.match(home, /class="certificate-close"[^>]+data-en-label="Close"[^>]*><svg aria-hidden="true"/);
   assert.doesNotMatch(home, /class="certificate-close"[^>]+data-en="/);
   assert.match(homeScript, /element\.setAttribute\('aria-label', element\.dataset\[`\$\{selected\}Label`\]\)/);
   assert.match(
