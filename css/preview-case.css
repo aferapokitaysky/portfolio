@@ -753,3 +753,24 @@ main,
 @media (max-width: 600px) {
   .architecture-grid { grid-template-columns: 1fr; }
 }
+
+.architecture-diagram {
+  max-width: 1720px;
+  margin: 0 auto 18px;
+  padding: clamp(24px, 4vw, 54px);
+  color: #eef3ef;
+  background: #1b2923;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.diagram-heading { margin: 0 0 26px; color: #c1d1c6; font: 600 12px var(--mono); }
+.diagram-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: diagram; }
+.diagram-steps li { position: relative; min-width: 0; min-height: 116px; padding: 18px; border: 1px solid #637a6b; border-radius: 5px; background: #263a30; font: 600 16px/1.35 var(--sans); overflow-wrap: anywhere; }
+.diagram-steps li::before { display: block; margin-bottom: 18px; color: #adc9b5; font: 11px var(--mono); counter-increment: diagram; content: '0' counter(diagram); }
+.diagram-steps li:not(:last-child)::after { content: '→'; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); color: #c4d7c9; }
+@media (max-width: 900px) {
+  .diagram-steps { grid-template-columns: 1fr; gap: 14px; }
+  .diagram-steps li { min-height: 0; display: flex; align-items: center; gap: 18px; }
+  .diagram-steps li::before { margin: 0; }
+  .diagram-steps li:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -19px; transform: none; }
+}

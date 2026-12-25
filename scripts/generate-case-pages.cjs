@@ -35,9 +35,11 @@ function renderArchitecture(architecture) {
   const cards = architecture.cards.map(({ title, body }) =>
     `<article><h3>${escapeHtml(english(title))}</h3><p>${escapeHtml(english(body))}</p></article>`
   ).join('\n        ');
-  return `<section class="case-section case-architecture" id="case-architecture">
+  const steps = architecture.diagram.map((step) => `<li>${escapeHtml(english(step))}</li>`).join('');
+  return `<section class="case-section case-architecture"  id="case-architecture">
       <div class="case-section-label"><span data-copy="architecture">System architecture</span><i></i></div>
       <p class="architecture-intro" id="architecture-intro">${escapeHtml(english(architecture.intro))}</p>
+      <div class="architecture-diagram" id="architecture-diagram"><p class="diagram-heading">How it works</p><ol class="diagram-steps">${steps}</ol></div>
       <div class="architecture-grid" id="architecture-grid">
         ${cards}
       </div>
