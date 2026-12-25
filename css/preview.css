@@ -1049,3 +1049,63 @@ footer :focus-visible { outline-color: #fff; }
 .has-custom-cursor:has(.certificate-dialog[open]) .certificate-dialog :is(a, button) {
   cursor: pointer;
 }
+
+/* Сертификаты и профиль Credly */
+.credentials-list { gap: 10px; border: 0; background: none; overflow: visible; backdrop-filter: none; }
+.credential, .credential:nth-child(n) {
+  min-height: 315px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 8px;
+  background: rgba(248,249,246,.72);
+}
+.credential-media { height: 165px; padding: 12px; border-radius: 5px; background: rgba(255,255,255,.5); }
+.credential-media img { max-height: 145px; }
+.credential b { align-self: flex-end; }
+.credly-profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1720px;
+  margin: 14px auto 0;
+  padding: 20px 24px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 8px;
+  background: rgba(248,249,246,.78);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+.credly-profile:hover, .credly-profile:focus-visible { background: #fff; }
+.credly-brand { display: flex; align-items: center; gap: 10px; font: 700 20px var(--sans); }
+.credly-brand img { width: 29px; height: 29px; }
+.credly-copy { display: grid; gap: 4px; padding-left: 24px; border-left: 1px solid var(--line); }
+.credly-copy strong { font: 700 18px var(--display); }
+.credly-copy small { color: var(--muted); font: 12px var(--sans); }
+.credly-arrow { margin-left: auto; font-size: 24px; }
+.certificate-dialog {
+  width: min(850px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border-radius: 12px;
+  background: #f5f6f3;
+}
+.certificate-dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .85fr); }
+.certificate-preview { min-height: 360px; max-height: 65dvh; padding: 35px; background: #e6eae6; }
+.certificate-preview img { max-width: 100%; max-height: min(48dvh, 350px); }
+.certificate-details { align-content: center; gap: 14px; padding: 60px 32px 36px; }
+.certificate-details h3 { font-size: clamp(27px, 3vw, 40px); }
+.certificate-details a { width: fit-content; padding: 13px 16px; border: 1px solid var(--ink); border-radius: 4px; background: var(--ink); color: #fff; }
+.certificate-details a:hover { background: #364b40; }
+@media (max-width: 700px) {
+  .certificate-dialog[open] { grid-template-columns: 1fr; }
+  .certificate-preview { min-height: 180px; max-height: 38dvh; padding: 24px; }
+  .certificate-preview img { max-height: 31dvh; }
+  .certificate-details { padding: 24px; }
+  .credly-profile { gap: 14px; padding: 16px; }
+  .credly-copy { padding-left: 14px; }
+}
+@media (max-width: 420px) {
+  .credential:nth-child(n) { min-height: 120px; }
+  .credential-media { width: 86px; height: 86px; margin: 0; }
+  .credly-brand span { display: none; }
+}
