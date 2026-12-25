@@ -163,7 +163,7 @@ const run = async () => {
       assert.equal(bot.username, '@anoncreo_bot');
       assert.equal(new Set(Object.values(bot.labels)).size, 3);
     }
-    if (file === "project-0xdash.html" || file === "project-poruch.html") {
+    if (file.startsWith("project-")) {
       const architecture = await evaluate(`(() => {
         const section = document.querySelector('#case-architecture');
         const original = document.querySelector('#case-lang-switch .active')?.dataset.lang;
