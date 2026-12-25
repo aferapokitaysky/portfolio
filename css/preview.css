@@ -1077,7 +1077,7 @@ footer :focus-visible { outline-color: #fff; }
 }
 .credly-profile:hover, .credly-profile:focus-visible { background: #fff; }
 .credly-brand { display: flex; align-items: center; gap: 10px; font: 700 20px var(--sans); }
-.credly-brand img { width: 29px; height: 29px; }
+.credly-brand img { width: 70px; height: 48px; object-fit: contain; }
 .credly-copy { display: grid; gap: 4px; padding-left: 24px; border-left: 1px solid var(--line); }
 .credly-copy strong { font: 700 18px var(--display); }
 .credly-copy small { color: var(--muted); font: 12px var(--sans); }
@@ -1107,7 +1107,7 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 420px) {
   .credential:nth-child(n) { min-height: 120px; }
   .credential-media { width: 86px; height: 86px; margin: 0; }
-  .credly-brand span { display: none; }
+  .credly-brand img { width: 56px; height: 40px; }
 }
 
 @media (max-width: 900px) { .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1121,3 +1121,5 @@ footer :focus-visible { outline-color: #fff; }
   letter-spacing: -.025em;
   overflow-wrap: normal;
 }
+
+.credential[data-credential="forensics"] .credential-media { background: transparent; }
