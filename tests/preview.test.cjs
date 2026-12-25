@@ -18,7 +18,8 @@ const sceneBuilder = read("scripts/build-gestalt-scenes.cjs");
 
 test("home routes, security reports and local assets remain connected", () => {
   for (const slug of [
-    "taskhunt",
+    "0xdash",
+    "poruch",
     "sho-events",
     "anonymous-creo",
     "slate-capital",
@@ -182,7 +183,7 @@ test("case pages share the typography and provide a visible home link", () => {
   }
   assert.match(caseTemplate, /class="case-return" href="index\.html#top"/);
   assert.match(caseScript, /return: localized\('Back to portfolio', 'Вернуться', 'Повернутися'\)/);
-  assert.match(caseTemplate, /<script src="js\/cursor\.js"><\/script>/);
+  assert.match(caseTemplate, /<script src="js\/cursor\.js\?v=2"><\/script>/);
   assert.doesNotMatch(caseTemplate, /id="case-live"/);
   assert.match(caseScript, /nextImage\.closest\('\.case-next-thumb'\)\.className/);
   assert.match(caseTemplate, /href="index\.html#contact"/);

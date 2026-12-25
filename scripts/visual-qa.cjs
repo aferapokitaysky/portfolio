@@ -11,6 +11,7 @@ const chrome = spawn(
     "--headless=new",
     "--disable-gpu",
     "--no-first-run",
+    "--allow-file-access-from-files",
     "--hide-scrollbars",
     `--remote-debugging-port=${port}`,
     "--user-data-dir=/tmp/portfolio-visual-qa-profile",
@@ -69,7 +70,8 @@ const run = async () => {
 
   await send("Page.enable");
   const cases = [
-    "taskhunt",
+    "0xdash",
+    "poruch",
     "sho-events",
     "anonymous-creo",
     "slate-capital",
@@ -196,6 +198,14 @@ const run = async () => {
       assert.ok(selected.open, `${name}: certificate dialog did not open`);
       assert.equal(selected.title, "Junior Cybersecurity Analyst Career Path");
       assert.ok(selected.link.includes("931dc900-4c0d-485c-9cfc-d1d644aea320"));
+      const modalCursor = await evaluate(`(() => ({
+        dialog: getComputedStyle(document.querySelector('#certificate-dialog')).cursor,
+        close: getComputedStyle(document.querySelector('.certificate-close')).cursor,
+        custom: document.querySelector('.custom-cursor') && getComputedStyle(document.querySelector('.custom-cursor')).visibility
+      }))()`);
+      assert.equal(modalCursor.dialog, "auto", `${name}: modal cursor is hidden`);
+      assert.equal(modalCursor.close, "pointer", `${name}: close cursor is hidden`);
+      if (modalCursor.custom) assert.equal(modalCursor.custom, "hidden", `${name}: custom cursor overlaps modal`);
       await evaluate("document.querySelector('.certificate-close').click()");
       assert.ok(!(await evaluate("document.querySelector('#certificate-dialog').open")));
       await evaluate(

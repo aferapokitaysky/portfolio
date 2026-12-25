@@ -1034,3 +1034,18 @@ footer :focus-visible { outline-color: #fff; }
     transform: none;
   }
 }
+
+/* Модальное окно находится в верхнем слое браузера. В нём доступен системный курсор. */
+.has-custom-cursor:has(.certificate-dialog[open]) {
+  cursor: auto;
+}
+.has-custom-cursor:has(.certificate-dialog[open]) .custom-cursor {
+  visibility: hidden;
+}
+.has-custom-cursor:has(.certificate-dialog[open]) .certificate-dialog,
+.has-custom-cursor:has(.certificate-dialog[open]) .certificate-dialog * {
+  cursor: auto;
+}
+.has-custom-cursor:has(.certificate-dialog[open]) .certificate-dialog :is(a, button) {
+  cursor: pointer;
+}

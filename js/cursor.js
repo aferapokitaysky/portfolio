@@ -32,7 +32,7 @@
     targetX = event.clientX;
     targetY = event.clientY;
     cursor.classList.add("is-visible");
-    cursor.classList.toggle("is-link", Boolean(event.target.closest("a, button, summary")));
+    cursor.classList.toggle("is-link", Boolean(event.target instanceof Element && event.target.closest("a, button, summary")));
     if (!frame) frame = requestAnimationFrame(animate);
   }, { passive: true });
   document.addEventListener("pointerleave", () => {

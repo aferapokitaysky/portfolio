@@ -7,7 +7,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://portfolio.aferapokitaysky.app/project-taskhunt.html</loc>
+    <loc>https://portfolio.aferapokitaysky.app/project-0xdash.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -47,5 +47,8 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio.aferapokitaysky.app/project-poruch.html</loc>
   </url>
 </urlset>
