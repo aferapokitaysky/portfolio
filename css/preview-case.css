@@ -228,6 +228,21 @@ main,
   background: #364b40;
   color: #fff;
 }
+.case-action-bot {
+  gap: 10px;
+  min-height: 48px;
+}
+.case-action-bot img {
+  width: 22px;
+  height: 22px;
+  filter: grayscale(1);
+}
+.case-action-bot small {
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  font: 400 11px var(--mono);
+  color: rgba(255, 255, 255, 0.78);
+}
 .case-private {
   color: var(--muted);
 }

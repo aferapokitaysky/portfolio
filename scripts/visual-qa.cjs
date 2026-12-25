@@ -147,6 +147,22 @@ const run = async () => {
     assert.equal(metrics.imageFit, "contain", `${name}: artwork is cropped`);
     assert.ok(metrics.imageLoaded, `${name}: artwork did not load`);
     assert.ok(metrics.videoReady >= 2, `${name}: cloth video did not load`);
+    if (file === "project-anonymous-creo.html") {
+      const bot = await evaluate(`(() => {
+        const original = document.querySelector('#case-lang-switch .active')?.dataset.lang;
+        const labels = {};
+        for (const lang of ['en', 'ru', 'uk']) {
+          document.querySelector('#case-lang-switch [data-lang="' + lang + '"]').click();
+          labels[lang] = document.querySelector('.case-action-bot span').textContent;
+        }
+        if (original) document.querySelector('#case-lang-switch [data-lang="' + original + '"]').click();
+        const link = document.querySelector('.case-action-bot');
+        return { href: link.href, labels, username: link.querySelector('small').textContent };
+      })()`);
+      assert.equal(bot.href, 'https://t.me/anoncreo_bot');
+      assert.equal(bot.username, '@anoncreo_bot');
+      assert.equal(new Set(Object.values(bot.labels)).size, 3);
+    }
     if (file === "project-0xdash.html" || file === "project-poruch.html") {
       const architecture = await evaluate(`(() => {
         const section = document.querySelector('#case-architecture');
