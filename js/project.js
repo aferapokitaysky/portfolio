@@ -14,29 +14,278 @@ const technologyIcons = {
 };
 
 const projects = {
-  taskhunt: {
-    title: 'TaskHunt', type: 'MARKETPLACE', year: '2026', image: 'assets/taskhunt-og.jpg', visualClass: 'taskhunt',
-    liveUrl: 'https://taskhunt.lol', repoUrl: 'https://github.com/aferapokitaysky/taskhuntweb', next: 'sho-events',
-    summary: localized('Clients and freelancers manage orders, milestones, file handoff, chat and NOWPayments escrow in one place. The platform also includes payment tracking and tools for handling disputes.', 'Фриланс-платформа, где заказчик и фрилансер работают в одном потоке: заказы, этапы, чат и крипто-эскроу через NOWPayments.', 'Фриланс-платформа, де замовник і фрилансер працюють в одному потоці: замовлення, етапи, чат і крипто-ескроу через NOWPayments.'),
-    role: localized('Full-stack: client, API, data and deployment', 'Full-stack: клиент, API, данные и деплой', 'Full-stack: клієнт, API, дані та деплой'),
-    scope: localized('Web app / admin / payment flow', 'Веб-приложение / админка / платежи', 'Веб-застосунок / адмінка / платежі'),
-    status: localized('Public project', 'Публичный проект', 'Публічний проєкт'),
-    problemTitle: localized('Keep the work process and money state understandable for both sides.', 'Сделать процесс работы и состояние денег понятными обеим сторонам.', 'Зробити процес роботи та стан грошей зрозумілими для обох сторін.'),
-    problemBody: localized('A client creates an order, a freelancer bids, and both need one place for milestones, files, chat, invoices and acceptance. The admin needs role-based access, dispute tools and a separate way to flag risky orders and users.', 'Заказчик создаёт заказ, исполнитель откликается, а дальше обоим нужен один понятный поток: этапы, файлы, чат, инвойсы и приёмка. Администратору нужны разграничение прав, инструменты для споров и отдельный механизм для выявления подозрительных заказов и пользователей.', 'Замовник створює замовлення, виконавець відгукується, а далі обом потрібен один зрозумілий потік: етапи, файли, чат, інвойси та приймання. Адміністратору потрібні розмежування прав, інструменти для спорів і окремий механізм для виявлення підозрілих замовлень і користувачів.'),
-    built: [
-      localized('Google, GitHub and Apple OAuth alongside email sign-up, with role selection and an onboarding questionnaire.', 'Вход через Google, GitHub и Apple вместе с регистрацией по email, выбором роли и анкетой при онбординге.', 'Вхід через Google, GitHub та Apple разом із реєстрацією по email, вибором ролі та анкетою під час онбордингу.'),
-      localized('Orders, bids, milestones, work submission, reviews and disputes, plus catalog search and matching.', 'Заказы, отклики, этапы, сдача работы, отзывы и споры, а также каталог, поиск и подбор заказов.', 'Замовлення, відгуки, етапи, здача роботи, оцінки та спори, а також каталог, пошук і підбір замовлень.'),
-      localized('WebSocket order chat with automatic invoice and receipt cards.', 'Чат заказа по WebSocket с автоматическими карточками инвойсов и чеков.', 'Чат замовлення через WebSocket з автоматичними картками інвойсів і чеків.'),
-      localized('A double-entry wallet ledger with escrow lock, release and refund through NOWPayments.', 'Учёт баланса на основе двойной записи и сценарии блокировки, выплаты и возврата эскроу через NOWPayments.', 'Облік балансу на основі подвійного запису та сценарії блокування, виплати й повернення ескроу через NOWPayments.'),
-      localized('Admin RBAC, configurable commissions, feature flags and support tickets with their own chat.', 'RBAC в админке, настраиваемые комиссии, feature flags и тикеты поддержки со своим чатом.', 'RBAC в адмінці, налаштовувані комісії, feature flags і тікети підтримки з власним чатом.')
-    ],
-    tech: ['TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'Docker'],
-    notes: [
-      { label: 'BACKEND', title: localized('Money logic stays together', 'Денежная логика собрана вместе', 'Грошова логіка зібрана разом'), body: localized('Transactions and core business rules live in the main NestJS monolith; notifications and fraud scoring run as separate event-driven workers.', 'Транзакции и основные бизнес-правила находятся в главном NestJS-монолите; уведомления и риск-скоринг выполняются отдельными событийными воркерами.', 'Транзакції та основні бізнес-правила знаходяться в головному NestJS-моноліті; сповіщення та фрод-скоринг виконуються окремими подієвими воркерами.') },
-      { label: 'DATA', title: localized('Ledger before balance', 'Сначала журнал, потом баланс', 'Спочатку журнал, потім баланс'), body: localized('Balance changes are recorded as ledger entries so payment history can be checked instead of inferred from one number.', 'Изменения баланса записываются отдельными проводками, поэтому историю платежей можно проверить, а не восстанавливать по одному числу.', 'Зміни балансу записуються окремими проводками, тому історію платежів можна перевірити, а не відновлювати за одним числом.') },
-      { label: 'SECURITY', title: localized('Uploads are scanned before they land', 'Загруженные файлы проверяются заранее', 'Завантажені файли перевіряються заздалегідь'), body: localized('Files go to S3-compatible storage through a ClamAV antivirus scan, and every payment route sits behind role-based access checks.', 'Файлы попадают в S3-совместимое хранилище через антивирусную проверку ClamAV, а каждый платёжный маршрут закрыт проверкой прав по ролям.', 'Файли потрапляють у S3-сумісне сховище через антивірусну перевірку ClamAV, а кожен платіжний маршрут закритий перевіркою прав за ролями.') }
-    ]
+  '0xdash': {
+  "title": "0xDash",
+  "type": {
+    "en": "OSINT WORKSPACE",
+    "ru": "OSINT-платформа",
+    "uk": "OSINT-платформа"
   },
+  "year": "2026",
+  "image": "assets/0xdash/banner.jpg",
+  "logo": "assets/0xdash/logo.png",
+  "visualClass": "xdash",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/aferapokitaysky/0xDash-OSINT-tool",
+  "next": "poruch",
+  "summary": {
+    "en": "An OSINT workspace for collecting public information, connecting entities on a whiteboard and exporting investigation results.",
+    "ru": "OSINT-платформа для сбора данных из открытых источников, связи сущностей на доске и экспорта результатов расследования.",
+    "uk": "OSINT-платформа для збору даних із відкритих джерел, зв’язування сутностей на дошці та експорту результатів розслідування."
+  },
+  "role": {
+    "en": "Full-stack development",
+    "ru": "Full-stack разработка",
+    "uk": "Full-stack розробка"
+  },
+  "scope": {
+    "en": "Investigation workspace / API / background jobs",
+    "ru": "Доска расследований / API / фоновые задачи",
+    "uk": "Дошка розслідувань / API / фонові завдання"
+  },
+  "status": {
+    "en": "Public repository",
+    "ru": "Публичный репозиторий",
+    "uk": "Публічний репозиторій"
+  },
+  "problemTitle": {
+    "en": "Keep evidence and relationships in one workspace.",
+    "ru": "Собрать данные и связи в одном рабочем пространстве.",
+    "uk": "Зібрати дані та зв’язки в одному робочому просторі."
+  },
+  "problemBody": {
+    "en": "An investigation can start with a domain, IP address or file. 0xDash lets an analyst place indicators on a board, choose which public sources to query, inspect the results and follow related entities. Checks run on request.",
+    "ru": "Расследование может начаться с домена, IP-адреса или файла. Аналитик добавляет индикаторы на доску, выбирает открытые источники, изучает результаты и переходит к связанным сущностям. Проверки запускаются вручную.",
+    "uk": "Розслідування може початися з домену, IP-адреси чи файлу. Аналітик додає індикатори на дошку, обирає відкриті джерела, вивчає результати й переходить до пов’язаних сутностей. Перевірки запускаються вручну."
+  },
+  "built": [
+    {
+      "en": "An infinite board with notes, drawing, grouped movement, linked cards, undo and redo, a minimap and command search.",
+      "ru": "Бесконечная доска с заметками, рисованием, групповым перемещением, связями, отменой действий, мини-картой и поиском команд.",
+      "uk": "Нескінченна дошка з нотатками, малюванням, груповим переміщенням, зв’язками, скасуванням дій, мінікартою та пошуком команд."
+    },
+    {
+      "en": "Provider integrations for DNS, registration records, certificates, web headers, archives, IP location and public threat intelligence. Optional sources require API keys.",
+      "ru": "Интеграции для DNS, регистрационных записей, сертификатов, веб-заголовков, архивов, геолокации IP и открытых данных об угрозах. Для части источников нужны API-ключи.",
+      "uk": "Інтеграції для DNS, реєстраційних записів, сертифікатів, вебзаголовків, архівів, геолокації IP та відкритих даних про загрози. Для частини джерел потрібні API-ключі."
+    },
+    {
+      "en": "Lookups for usernames, email infrastructure, public profiles, companies and blockchain addresses; related results become linked entities.",
+      "ru": "Поиск по именам пользователей, почтовой инфраструктуре, публичным профилям, компаниям и блокчейн-адресам. Связанные результаты добавляются как сущности.",
+      "uk": "Пошук за іменами користувачів, поштовою інфраструктурою, публічними профілями, компаніями та блокчейн-адресами. Пов’язані результати додаються як сутності."
+    },
+    {
+      "en": "File analysis for images, PDF and Office documents, including hashes and metadata. GPS coordinates can create map cards.",
+      "ru": "Анализ изображений, PDF и Office-файлов: хеши и метаданные. Координаты GPS позволяют создать карточку карты.",
+      "uk": "Аналіз зображень, PDF та Office-файлів: хеші й метадані. Координати GPS дають змогу створити картку мапи."
+    },
+    {
+      "en": "2D and 3D views of relationships and locations, shortest paths, central nodes and correlations across accessible cases.",
+      "ru": "2D- и 3D-представления связей и местоположений, кратчайшие пути, центральные узлы и совпадения между доступными расследованиями.",
+      "uk": "2D- і 3D-подання зв’язків і місць, найкоротші шляхи, центральні вузли та збіги між доступними розслідуваннями."
+    },
+    {
+      "en": "Text extraction of indicators, board snapshots and exports to Markdown, printable HTML, STIX 2.1, SVG and JSON.",
+      "ru": "Извлечение индикаторов из текста, снимки доски и экспорт в Markdown, HTML для печати, STIX 2.1, SVG и JSON.",
+      "uk": "Виділення індикаторів із тексту, знімки дошки та експорт у Markdown, HTML для друку, STIX 2.1, SVG і JSON."
+    },
+    {
+      "en": "The provider catalog includes RDAP, crt.sh, Wayback Machine, RIPEstat, Shodan InternetDB, URLhaus and urlscan.io. Blockchain lookups cover Bitcoin, Ethereum, TRON and Solana.",
+      "ru": "В каталоге есть RDAP, crt.sh, Wayback Machine, RIPEstat, Shodan InternetDB, URLhaus и urlscan.io. Поиск по блокчейну охватывает Bitcoin, Ethereum, TRON и Solana.",
+      "uk": "У каталозі є RDAP, crt.sh, Wayback Machine, RIPEstat, Shodan InternetDB, URLhaus і urlscan.io. Пошук у блокчейні охоплює Bitcoin, Ethereum, TRON і Solana."
+    },
+    {
+      "en": "A reverse image search launcher opens Google Lens, TinEye, Bing Visual Search or Yandex Images. A shared map connects locations and calculates distances between points.",
+      "ru": "Для обратного поиска изображений можно открыть Google Lens, TinEye, Bing Visual Search или Яндекс Картинки. Общая карта связывает точки и считает расстояния между ними.",
+      "uk": "Для зворотного пошуку зображень можна відкрити Google Lens, TinEye, Bing Visual Search або Яндекс Картинки. Спільна мапа зв’язує точки й обчислює відстані між ними."
+    },
+    {
+      "en": "Accounts, roles, session management, optional TOTP and an activity log for investigation work.",
+      "ru": "Аккаунты, роли, управление сессиями, дополнительная проверка TOTP и журнал действий.",
+      "uk": "Облікові записи, ролі, керування сесіями, додаткова перевірка TOTP і журнал дій."
+    }
+  ],
+  "tech": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "NestJS",
+    "PostgreSQL",
+    "Prisma",
+    "Redis",
+    "Docker"
+  ],
+  "notes": [
+    {
+      "label": "QUEUES",
+      "title": {
+        "en": "Enrichment runs in background jobs",
+        "ru": "Обогащение выполняется в фоне",
+        "uk": "Збагачення виконується у фоні"
+      },
+      "body": {
+        "en": "NestJS schedules provider and file work through BullMQ and Redis. Results and related entities are stored in PostgreSQL through Prisma.",
+        "ru": "NestJS ставит задачи провайдеров и анализа файлов в BullMQ и Redis. Результаты и связанные сущности сохраняются в PostgreSQL через Prisma.",
+        "uk": "NestJS ставить завдання провайдерів і аналізу файлів у BullMQ та Redis. Результати й пов’язані сутності зберігаються в PostgreSQL через Prisma."
+      }
+    },
+    {
+      "label": "BOARD",
+      "title": {
+        "en": "Results connect to the board",
+        "ru": "Результаты связаны с доской",
+        "uk": "Результати пов’язані з дошкою"
+      },
+      "body": {
+        "en": "The graph API combines stored provider results and entity relations. The Next.js workspace displays these as cards and links.",
+        "ru": "API графа объединяет сохранённые результаты провайдеров и связи сущностей. Интерфейс Next.js показывает их в виде карточек и связей.",
+        "uk": "API графа об’єднує збережені результати провайдерів і зв’язки сутностей. Інтерфейс Next.js показує їх як картки та зв’язки."
+      }
+    },
+    {
+      "label": "ACCESS",
+      "title": {
+        "en": "Access is checked on the API",
+        "ru": "Доступ проверяется в API",
+        "uk": "Доступ перевіряється в API"
+      },
+      "body": {
+        "en": "Investigation access is checked before enrichment and graph requests. The API also exposes an activity log and health checks.",
+        "ru": "Доступ к расследованию проверяется перед обогащением и запросами графа. API также предоставляет журнал действий и проверки состояния сервисов.",
+        "uk": "Доступ до розслідування перевіряється перед збагаченням і запитами графа. API також надає журнал дій і перевірки стану сервісів."
+      }
+    }
+  ]
+},
+  poruch: {
+  "title": "Poruch",
+  "type": {
+    "en": "LOCAL EVENTS PLATFORM",
+    "ru": "Платформа локальных событий",
+    "uk": "Платформа локальних подій"
+  },
+  "year": "2026",
+  "image": "assets/poruch/banner.png",
+  "logo": "assets/poruch/mark.svg",
+  "visualClass": "poruch",
+  "liveUrl": null,
+  "repoUrl": "https://github.com/aferapokitaysky/poruch",
+  "next": "sho-events",
+  "summary": {
+    "en": "A social platform for finding nearby events, organizing meetups and talking with participants. The repository contains a working MVP with some features still in development.",
+    "ru": "Социальная платформа для поиска событий поблизости, организации встреч и общения участников. В репозитории реализована часть MVP.",
+    "uk": "Соціальна платформа для пошуку подій поблизу, організації зустрічей і спілкування учасників. У репозиторії реалізовано частину MVP."
+  },
+  "role": {
+    "en": "Full-stack development",
+    "ru": "Full-stack разработка",
+    "uk": "Full-stack розробка"
+  },
+  "scope": {
+    "en": "Web / Core API / realtime / recommendations",
+    "ru": "Веб / Core API / чат / рекомендации",
+    "uk": "Веб / Core API / чат / рекомендації"
+  },
+  "status": {
+    "en": "Partially implemented MVP",
+    "ru": "Частично реализованный MVP",
+    "uk": "Частково реалізований MVP"
+  },
+  "problemTitle": {
+    "en": "Help people find and join local events.",
+    "ru": "Помочь людям находить местные события и участвовать в них.",
+    "uk": "Допомогти людям знаходити місцеві події та долучатися до них."
+  },
+  "problemBody": {
+    "en": "People need to discover events on a map, decide what to attend and coordinate with organizers. The platform brings event listings, participation requests, profiles and chat into one web client.",
+    "ru": "Пользователям нужно находить события на карте, выбирать встречи и связываться с организаторами. Веб-клиент объединяет каталог, заявки на участие, профили и чат.",
+    "uk": "Користувачам потрібно знаходити події на мапі, обирати зустрічі й зв’язуватися з організаторами. Вебклієнт об’єднує каталог, заявки на участь, профілі та чат."
+  },
+  "built": [
+    {
+      "en": "An event catalog and map with filters, event creation and editing, saved events and participation requests.",
+      "ru": "Каталог и карта событий с фильтрами, создание и редактирование событий, сохранённые события и заявки на участие.",
+      "uk": "Каталог і мапа подій із фільтрами, створення та редагування подій, збережені події й заявки на участь."
+    },
+    {
+      "en": "Profiles with interests and privacy settings, follows, friend requests and invitations to events.",
+      "ru": "Профили с интересами и настройками приватности, подписки, заявки в друзья и приглашения на события.",
+      "uk": "Профілі з інтересами й налаштуваннями приватності, підписки, заявки в друзі та запрошення на події."
+    },
+    {
+      "en": "Organizers can review participation requests. SignalR delivers chat messages and live decisions to connected users.",
+      "ru": "Организаторы рассматривают заявки. SignalR доставляет сообщения чата и решения по заявкам подключённым пользователям.",
+      "uk": "Організатори розглядають заявки. SignalR доставляє повідомлення чату й рішення щодо заявок підключеним користувачам."
+    },
+    {
+      "en": "A FastAPI service ranks public event candidates for recommendations and semantic search. Core applies access rules and can fall back to local search.",
+      "ru": "Сервис FastAPI ранжирует публичные события для рекомендаций и семантического поиска. Core проверяет права доступа и может перейти к локальному поиску.",
+      "uk": "Сервіс FastAPI ранжує публічні події для рекомендацій і семантичного пошуку. Core перевіряє права доступу й може перейти до локального пошуку."
+    },
+    {
+      "en": "Participation decisions are delivered to connected recipients through SignalR. Offline notification history is still unavailable, and some outbox event types remain unimplemented.",
+      "ru": "Решения по заявкам приходят подключённым пользователям через SignalR. Истории офлайн-уведомлений пока нет, часть типов событий outbox ещё не реализована.",
+      "uk": "Рішення щодо заявок надходять підключеним користувачам через SignalR. Історії офлайн-сповіщень поки немає, частину типів подій outbox ще не реалізовано."
+    },
+    {
+      "en": "Registration, login, configurable Google OAuth, avatar storage and a moderation queue for reports.",
+      "ru": "Регистрация, вход, настраиваемый Google OAuth, хранение аватаров и очередь жалоб для модерации.",
+      "uk": "Реєстрація, вхід, налаштовуваний Google OAuth, зберігання аватарів і черга скарг для модерації."
+    }
+  ],
+  "tech": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "C#",
+    "ASP.NET Core",
+    "PostgreSQL",
+    "Redis",
+    "Docker"
+  ],
+  "notes": [
+    {
+      "label": "EVENTS",
+      "title": {
+        "en": "Core owns event and membership data",
+        "ru": "Core хранит данные событий и участников",
+        "uk": "Core зберігає дані подій та учасників"
+      },
+      "body": {
+        "en": "ASP.NET Core uses EF Core and PostgreSQL for profiles, events and participation. A transactional outbox publishes decisions and cancellations through RabbitMQ.",
+        "ru": "ASP.NET Core использует EF Core и PostgreSQL для профилей, событий и участия. Транзакционный outbox передаёт решения и отмены через RabbitMQ.",
+        "uk": "ASP.NET Core використовує EF Core і PostgreSQL для профілів, подій та участі. Транзакційний outbox передає рішення й скасування через RabbitMQ."
+      }
+    },
+    {
+      "label": "REALTIME",
+      "title": {
+        "en": "Chat runs in a separate service",
+        "ru": "Чат работает в отдельном сервисе",
+        "uk": "Чат працює в окремому сервісі"
+      },
+      "body": {
+        "en": "The SignalR service checks event membership through Core and stores chat history separately. Decision notifications reach connected recipients in real time.",
+        "ru": "Сервис SignalR проверяет участие через Core и отдельно хранит историю чата. Уведомления о решениях получают подключённые пользователи в реальном времени.",
+        "uk": "Сервіс SignalR перевіряє участь через Core й окремо зберігає історію чату. Сповіщення про рішення отримують підключені користувачі в реальному часі."
+      }
+    },
+    {
+      "label": "SEARCH",
+      "title": {
+        "en": "Recommendations respect visibility",
+        "ru": "Рекомендации учитывают видимость",
+        "uk": "Рекомендації враховують видимість"
+      },
+      "body": {
+        "en": "Core filters candidates before calling the Python service. Public event embeddings support semantic search; local ranking remains available when AI is unavailable.",
+        "ru": "Core фильтрует кандидатов перед вызовом Python-сервиса. Эмбеддинги публичных событий поддерживают семантический поиск, при недоступности AI остаётся локальное ранжирование.",
+        "uk": "Core фільтрує кандидатів перед викликом Python-сервісу. Ембеддинги публічних подій підтримують семантичний пошук, за недоступності AI залишається локальне ранжування."
+      }
+    }
+  ]
+},
   'sho-events': {
     title: 'SHO Events', type: 'EVENT WEBSITE', year: '2026', image: 'assets/shoeven-og.jpg', visualClass: 'sho',
     liveUrl: 'https://shoevents.org', repoUrl: 'https://github.com/aferapokitaysky/sho-events', next: 'anonymous-creo',
@@ -153,7 +402,7 @@ const projects = {
   },
   'kpk-alert': {
     title: 'KGTA Alert', type: localized('CAMPUS ALERT SYSTEM', 'СИСТЕМА ОПОВЕЩЕНИЯ', 'СИСТЕМА ОПОВІЩЕННЯ'), year: '2026', image: 'assets/kpk-logo-512.png', visualClass: 'alert', logo: 'assets/kpk-logo-512.png',
-    liveUrl: null, repoUrl: 'https://github.com/aferapokitaysky/kpk-alert', next: 'taskhunt', internal: true,
+    liveUrl: null, repoUrl: 'https://github.com/aferapokitaysky/kpk-alert', next: '0xdash', internal: true,
     summary: localized('An announcement system for Kremenchuk College. Operators send messages to each building; Windows services beside the audio equipment report when a command arrives and playback starts.', 'Система оповещения для Кременчугского колледжа. Оператор отправляет объявление в нужный корпус, а Windows-служба рядом с аудиооборудованием подтверждает получение команды и начало воспроизведения.', 'Система оповіщення для Кременчуцького коледжу. Оператор надсилає оголошення до потрібного корпусу, а Windows-служба біля аудіообладнання підтверджує отримання команди й початок відтворення.'),
     role: localized('Full-stack system development', 'Разработка системы целиком', 'Розробка системи повного циклу'),
     scope: localized('Operator PWA / API / Windows service', 'Пульт оператора / API / Windows-служба', 'Пульт оператора / API / Windows-служба'),
@@ -189,7 +438,7 @@ const copy = {
 
 document.addEventListener('DOMContentLoaded', () => {
   const requestedKey = document.body.dataset.project || new URLSearchParams(window.location.search).get('project');
-  const key = Object.hasOwn(projects, requestedKey) ? requestedKey : 'taskhunt';
+  const key = Object.hasOwn(projects, requestedKey) ? requestedKey : '0xdash';
   const project = projects[key];
   let language = 'en';
   try {

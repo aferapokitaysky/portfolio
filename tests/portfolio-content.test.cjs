@@ -83,3 +83,17 @@ test('the home social image is a full-size PNG and matches the metadata', () => 
   assert.match(bannerSource, /color: #000/);
   assert.match(indexHtml, /og-banner\.png\?v=2/);
 });
+
+test('0xDash leads the portfolio and Poruch has a complete case', () => {
+  const first = indexHtml.match(/<article class="project project-wide reveal">([\s\S]*?)<\/article>/);
+  assert.ok(first?.[1].includes('project-0xdash.html'));
+  assert.equal(projects['0xdash'].next, 'poruch');
+  assert.equal(projects.poruch.repoUrl, 'https://github.com/aferapokitaysky/poruch');
+  assert.ok(!projects.taskhunt);
+  for (const slug of ['0xdash', 'poruch']) {
+    const project = projects[slug];
+    assert.ok(project.built.length >= 5);
+    assert.ok(project.notes.length >= 3);
+    assert.ok(fs.existsSync(path.join(root, project.logo)));
+  }
+});
